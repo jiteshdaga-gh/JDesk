@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<link rel="manifest" href="manifest.json" />
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JDesk — Quantitative Swing Backtester</title>
+  <title>JDesk — Personal Quant & MF Dashboard</title>
+  <link rel="manifest" href="manifest.json" />
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background: #090d16; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
@@ -22,7 +22,7 @@
       <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-400">J</div>
       <div>
         <h1 class="text-base font-semibold tracking-tight text-white leading-none">JDesk</h1>
-        <p class="text-[11px] text-slate-400 mt-0.5">Mean-Reversion & Swing Engine</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Zerodha Swing & MF Valuation Engine</p>
       </div>
       <span id="feedStatus" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Ready</span>
     </div>
@@ -35,23 +35,27 @@
   </header>
 
   <main class="flex-1 p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 max-w-[1600px] w-full mx-auto">
-    <!-- Left Sidebar: Watchlist -->
-    <aside class="lg:col-span-3 glass rounded-xl p-3 flex flex-col gap-3 max-h-[82vh]">
+    <!-- Left Sidebar: Full Zerodha Watchlist -->
+    <aside class="lg:col-span-3 glass rounded-xl p-3 flex flex-col gap-3 max-h-[85vh]">
       <div class="flex items-center justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Watchlist</h2>
-        <span id="regimePill" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Regime: ON</span>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Watchlist (<span id="wlCount">0</span>)</h2>
+        <button id="resetWlBtn" class="text-[10px] text-slate-400 hover:text-emerald-400 underline">Sync Zerodha</button>
       </div>
 
       <div class="flex gap-1.5">
-        <input id="tickerInput" type="text" placeholder="e.g. RELIANCE.NS or MF code" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
+        <input id="tickerInput" type="text" placeholder="Add TCS.NS or MF code" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
         <button id="addTickerBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium">+ Add</button>
       </div>
-      <p class="text-[10px] text-slate-500 -mt-1.5">NSE: add <code class="text-slate-300">.NS</code> • Indian MF: enter AMFI code (e.g. <code class="text-slate-300">122639</code>)</p>
+      <div class="flex gap-1 text-[10px]">
+        <button onclick="setFilter('all')" id="tabAll" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40">All</button>
+        <button onclick="setFilter('stock')" id="tabStock" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Stocks (37)</button>
+        <button onclick="setFilter('mf')" id="tabMf" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">MFs (19)</button>
+      </div>
 
-      <div id="watchlistContainer" class="flex-1 overflow-y-auto flex flex-col gap-1.5 pr-1"></div>
+      <div id="watchlistContainer" class="flex-1 overflow-y-auto flex flex-col gap-1 pr-1"></div>
 
       <!-- Quick Params -->
-      <div class="border-t border-slate-800 pt-3 flex flex-col gap-2 text-xs">
+      <div class="border-t border-slate-800 pt-2.5 flex flex-col gap-1.5 text-xs">
         <label class="flex items-center justify-between text-slate-300">
           <span>Regime Filter (Close &gt; SMA200)</span>
           <input id="regimeToggle" type="checkbox" checked class="accent-emerald-500" />
@@ -76,15 +80,41 @@
     </aside>
 
     <!-- Main Content -->
-    <section class="lg:col-span-9 flex flex-col gap-4">
+    <section class="lg:col-span-9 flex flex-col gap-3">
+      <!-- Nifty 50 P/E vs Historic P/E (MF Valuation Card) -->
+      <div class="glass rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-emerald-500">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">MF Valuation Check — Nifty 50 P/E</span>
+            <span id="peBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ATTRACTIVE</span>
+          </div>
+          <p id="peNote" class="text-[11px] text-slate-400">Comparing consolidated TTM P/E against historical median (as of Dec 24, 2026 baseline).</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs flex-wrap">
+          <label class="flex items-center gap-1.5 text-slate-300">
+            Current:
+            <input id="currentPeInput" type="number" step="0.01" value="20.59" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs font-mono text-white" />
+          </label>
+          <label class="flex items-center gap-1.5 text-slate-300">
+            Benchmark:
+            <select id="historicPeSelect" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-slate-200">
+              <option value="21.84" selected>5Y Median (21.84)</option>
+              <option value="23.21">10Y Median (23.21)</option>
+              <option value="20.88">Full History (20.88)</option>
+            </select>
+          </label>
+          <span id="peDiffText" class="font-mono font-semibold text-emerald-400">-5.7%</span>
+        </div>
+      </div>
+
       <!-- KPI Strip -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-        <div class="glass rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Total Trades</div><div id="kpiTrades" class="text-lg font-semibold mt-0.5">—</div></div>
-        <div class="glass rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Win Rate</div><div id="kpiWinRate" class="text-lg font-semibold mt-0.5 text-emerald-400">—</div></div>
-        <div class="glass rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Avg Win / Loss</div><div id="kpiAvgWL" class="text-sm font-semibold mt-1">—</div></div>
-        <div class="glass rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Expectancy</div><div id="kpiExp" class="text-lg font-semibold mt-0.5">—</div></div>
-        <div class="glass rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Profit Factor</div><div id="kpiPF" class="text-lg font-semibold mt-0.5">—</div></div>
-        <div class="glass rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Max Drawdown</div><div id="kpiDD" class="text-lg font-semibold mt-0.5 text-rose-400">—</div></div>
+        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Total Trades</div><div id="kpiTrades" class="text-lg font-semibold mt-0.5">—</div></div>
+        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Win Rate</div><div id="kpiWinRate" class="text-lg font-semibold mt-0.5 text-emerald-400">—</div></div>
+        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Avg Win / Loss</div><div id="kpiAvgWL" class="text-xs font-semibold mt-1">—</div></div>
+        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Expectancy</div><div id="kpiExp" class="text-lg font-semibold mt-0.5">—</div></div>
+        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Profit Factor</div><div id="kpiPF" class="text-lg font-semibold mt-0.5">—</div></div>
+        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Max Drawdown</div><div id="kpiDD" class="text-lg font-semibold mt-0.5 text-rose-400">—</div></div>
       </div>
 
       <!-- Main Chart + RSI(2) -->
@@ -94,12 +124,12 @@
             <span id="chartTitle" class="font-semibold text-white text-sm">RELIANCE.NS</span>
             <span id="chartMeta" class="text-slate-400 text-[11px]"></span>
           </div>
-          <div id="crosshairInfo" class="text-[11px] font-mono text-slate-300">Hover chart for OHLC & indicators</div>
+          <span class="text-[10px] text-slate-400">Gold: SMA200 • Purple: SMA5 • Shaded: BB(20,2)</span>
         </div>
-        <div class="relative w-full h-[340px]">
+        <div class="relative w-full h-[320px]">
           <canvas id="mainChart" class="w-full h-full block"></canvas>
         </div>
-        <div class="relative w-full h-[95px] border-t border-slate-800 pt-1">
+        <div class="relative w-full h-[90px] border-t border-slate-800 pt-1">
           <canvas id="rsiChart" class="w-full h-full block"></canvas>
         </div>
       </div>
@@ -108,523 +138,12 @@
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <div class="xl:col-span-5 glass rounded-xl p-3 flex flex-col">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Cumulative Equity Curve (%)</h3>
-          <div class="relative w-full h-[200px]">
+          <div class="relative w-full h-[190px]">
             <canvas id="equityChart" class="w-full h-full block"></canvas>
           </div>
         </div>
         <div class="xl:col-span-7 glass rounded-xl p-3 flex flex-col">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Trade Log</h3>
-          <div class="overflow-x-auto max-h-[200px] overflow-y-auto">
+          <div class="overflow-x-auto max-h-[190px] overflow-y-auto">
             <table class="w-full text-left text-[11px] font-mono">
-              <thead class="text-slate-400 border-b border-slate-800 sticky top-0 bg-slate-900">
-                <tr>
-                  <th class="py-1.5 px-2">Entry</th>
-                  <th class="py-1.5 px-2">Price</th>
-                  <th class="py-1.5 px-2">Exit</th>
-                  <th class="py-1.5 px-2">Price</th>
-                  <th class="py-1.5 px-2">Reason</th>
-                  <th class="py-1.5 px-2 text-right">Days</th>
-                  <th class="py-1.5 px-2 text-right">Net %</th>
-                </tr>
-              </thead>
-              <tbody id="tradeLogBody" class="divide-y divide-slate-800/60"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Strategy Studio Modal -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
-    <div class="glass rounded-2xl w-full max-w-md p-5 flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-white">Strategy Studio</h2>
-        <button id="closeStudioBtn" class="text-slate-400 hover:text-white text-lg">&times;</button>
-      </div>
-      <div id="studioList" class="flex flex-col gap-2 max-h-48 overflow-y-auto"></div>
-      <div class="border-t border-slate-800 pt-3 flex flex-col gap-2">
-        <input id="newStratName" type="text" placeholder="New strategy name (e.g. Aggressive Pullback)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
-        <button id="saveStratBtn" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-medium text-white">Save Current Sliders as Preset</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ---------- Persistent State ----------
-    const defaultWatchlist = [
-      { symbol: "RELIANCE.NS", type: "stock", label: "Reliance Industries" },
-      { symbol: "TCS.NS", type: "stock", label: "Tata Consultancy" },
-      { symbol: "HDFCBANK.NS", type: "stock", label: "HDFC Bank" },
-      { symbol: "INFY.NS", type: "stock", label: "Infosys" },
-      { symbol: "122639", type: "mf", label: "Parag Parikh Flexi Cap (MF)" }
-    ];
-    const defaultStrategies = [
-      { id: "connors_std", name: "Connors RSI(2) Standard", rsi: 10, hold: 7, atrMult: 2.5, fee: 0.1, regime: true },
-      { id: "connors_agg", name: "Aggressive Pullback", rsi: 18, hold: 5, atrMult: 2.0, fee: 0.1, regime: true },
-      { id: "connors_cons", name: "Deep Value Dip", rsi: 6, hold: 10, atrMult: 3.0, fee: 0.1, regime: true }
-    ];
-
-    let watchlist = JSON.parse(localStorage.getItem("jdesk_watchlist")) || defaultWatchlist;
-    let strategies = JSON.parse(localStorage.getItem("jdesk_strategies")) || defaultStrategies;
-    let activeSymbol = watchlist[0].symbol;
-    let bars = [];
-    let indicators = {};
-    let backtestResult = { trades: [], equity: [] };
-
-    const $ = id => document.getElementById(id);
-
-    // ---------- Sample Fallback Data Generator ----------
-    function generateFallbackBars(seedStr) {
-      let seed = 0;
-      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) % 100000;
-      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-      const out = [];
-      let price = seedStr.includes("TCS") ? 3600 : seedStr.includes("INFY") ? 1550 : 2500;
-      const start = new Date(); start.setDate(start.getDate() - 520);
-      for (let i = 0; i < 420; i++) {
-        const d = new Date(start); d.setDate(start.getDate() + i);
-        if (d.getDay() === 0 || d.getDay() === 6) continue;
-        const drift = 0.00055 + (rand() - 0.5) * 0.028;
-        const open = price;
-        const close = Math.max(50, open * (1 + drift));
-        const high = Math.max(open, close) * (1 + rand() * 0.012);
-        const low = Math.min(open, close) * (1 - rand() * 0.012);
-        const volume = Math.round(1.5e6 + rand() * 3e6);
-        out.push({ date: d.toISOString().slice(0, 10), open, high, low, close, volume });
-        price = close;
-      }
-      return out;
-    }
-
-    // ---------- Live Data Fetchers ----------
-    async function fetchData(item) {
-      $("feedStatus").textContent = "Loading…";
-      $("feedStatus").className = "text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
-      try {
-        if (item.type === "mf") {
-          const res = await fetch(`https://api.mfapi.in/mf/${item.symbol}`);
-          const json = await res.json();
-          if (!json.data || json.data.length < 210) throw new Error("Insufficient MF data");
-          const parsed = json.data.slice(0, 500).reverse().map(row => {
-            const [dd, mm, yyyy] = row.date.split("-");
-            const nav = parseFloat(row.nav);
-            return { date: `${yyyy}-${mm}-${dd}`, open: nav, high: nav, low: nav, close: nav, volume: 1e7 };
-          });
-          $("feedStatus").textContent = "Live MFAPI";
-          $("feedStatus").className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
-          return parsed;
-        } else {
-          const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=2y&interval=1d`;
-          const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-          const res = await fetch(proxyUrl);
-          const json = await res.json();
-          const r = json.chart.result[0];
-          const ts = r.timestamp;
-          const q = r.indicators.quote[0];
-          const parsed = ts.map((t, i) => ({
-            date: new Date(t * 1000).toISOString().slice(0, 10),
-            open: q.open[i], high: q.high[i], low: q.low[i], close: q.close[i], volume: q.volume[i] || 0
-          })).filter(b => b.close != null && b.open != null);
-          if (parsed.length < 205) throw new Error("Short series");
-          $("feedStatus").textContent = "Live Yahoo";
-          $("feedStatus").className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
-          return parsed;
-        }
-      } catch (e) {
-        $("feedStatus").textContent = "Fallback Data";
-        $("feedStatus").className = "text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-500/40";
-        return generateFallbackBars(item.symbol);
-      }
-    }
-
-    // ---------- Technical Indicators ----------
-    function computeIndicators(data) {
-      const n = data.length;
-      const sma200 = new Array(n).fill(null);
-      const sma5 = new Array(n).fill(null);
-      const bbUpper = new Array(n).fill(null);
-      const bbLower = new Array(n).fill(null);
-      const rsi2 = new Array(n).fill(null);
-      const atr14 = new Array(n).fill(null);
-
-      let sum200 = 0, sum5 = 0;
-      for (let i = 0; i < n; i++) {
-        sum200 += data[i].close;
-        if (i >= 200) sum200 -= data[i - 200].close;
-        if (i >= 199) sma200[i] = sum200 / 200;
-
-        sum5 += data[i].close;
-        if (i >= 5) sum5 -= data[i - 5].close;
-        if (i >= 4) sma5[i] = sum5 / 5;
-
-        if (i >= 19) {
-          let mean = 0;
-          for (let j = i - 19; j <= i; j++) mean += data[j].close;
-          mean /= 20;
-          let variance = 0;
-          for (let j = i - 19; j <= i; j++) variance += (data[j].close - mean) ** 2;
-          const std = Math.sqrt(variance / 20);
-          bbUpper[i] = mean + 2 * std;
-          bbLower[i] = mean - 2 * std;
-        }
-      }
-
-      // Wilder RSI(2)
-      let avgGain = 0, avgLoss = 0;
-      for (let i = 1; i < n; i++) {
-        const diff = data[i].close - data[i - 1].close;
-        const g = Math.max(diff, 0), l = Math.max(-diff, 0);
-        if (i === 1) { avgGain = g; avgLoss = l; }
-        else { avgGain = (avgGain * 1 + g) / 2; avgLoss = (avgLoss * 1 + l) / 2; }
-        rsi2[i] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
-      }
-
-      // Wilder ATR(14)
-      let prevAtr = 0;
-      for (let i = 1; i < n; i++) {
-        const tr = Math.max(
-          data[i].high - data[i].low,
-          Math.abs(data[i].high - data[i - 1].close),
-          Math.abs(data[i].low - data[i - 1].close)
-        );
-        if (i < 14) prevAtr += tr;
-        else if (i === 14) { prevAtr = (prevAtr + tr) / 14; atr14[i] = prevAtr; }
-        else { prevAtr = (prevAtr * 13 + tr) / 14; atr14[i] = prevAtr; }
-      }
-      return { sma200, sma5, bbUpper, bbLower, rsi2, atr14 };
-    }
-
-    // ---------- Backtest Engine (T+1 Open, Zero Look-Ahead) ----------
-    function runBacktest() {
-      const rsiMax = parseFloat($("rsiSlider").value);
-      const maxHold = parseInt($("holdSlider").value, 10);
-      const atrMult = parseFloat($("atrSlider").value);
-      const feePct = parseFloat($("feeSlider").value);
-      const useRegime = $("regimeToggle").checked;
-
-      const trades = [];
-      let inPos = false, entryIdx = 0, entryPrice = 0, stopPrice = 0;
-      let equity = 100;
-      const equityCurve = [{ date: bars[0]?.date, eq: 100 }];
-
-      for (let i = 200; i < bars.length - 1; i++) {
-        if (!inPos) {
-          const condRegime = !useRegime || bars[i].close > indicators.sma200[i];
-          const condTrend = bars[i].close > indicators.sma200[i];
-          const condRsi = indicators.rsi2[i] !== null && indicators.rsi2[i] < rsiMax;
-          const condBB = indicators.bbLower[i] !== null && bars[i].close < indicators.bbLower[i];
-
-          if (condRegime && condTrend && condRsi && condBB) {
-            inPos = true;
-            entryIdx = i + 1;
-            entryPrice = bars[entryIdx].open;
-            stopPrice = entryPrice - atrMult * (indicators.atr14[i] || 0);
-          }
-        } else {
-          const holdDays = i - entryIdx + 1;
-          let exitReason = null, exitPrice = null;
-
-          if (bars[i].low <= stopPrice) { exitReason = "Stop-Loss"; exitPrice = stopPrice; }
-          else if (bars[i].close > indicators.sma5[i]) { exitReason = "Profit Target"; exitPrice = bars[i].close; }
-          else if (holdDays >= maxHold) { exitReason = "Time Stop"; exitPrice = bars[i].close; }
-
-          if (exitReason) {
-            const rawRet = ((exitPrice - entryPrice) / entryPrice) * 100;
-            const netRet = rawRet - feePct;
-            equity *= (1 + netRet / 100);
-            trades.push({
-              entryIdx, exitIdx: i,
-              entryDate: bars[entryIdx].date, entryPrice,
-              exitDate: bars[i].date, exitPrice,
-              reason: exitReason, days: holdDays, netRet
-            });
-            equityCurve.push({ date: bars[i].date, eq: equity });
-            inPos = false;
-          }
-        }
-      }
-      return { trades, equityCurve };
-    }
-
-    // ---------- Rendering ----------
-    function renderAll() {
-      indicators = computeIndicators(bars);
-      backtestResult = runBacktest();
-      updateKPIs();
-      renderTradeLog();
-      drawCharts();
-      $("chartTitle").textContent = activeSymbol;
-      const last = bars[bars.length - 1];
-      if (last) $("chartMeta").textContent = `Last: ${last.date} @ ${last.close.toFixed(2)} | RSI(2): ${(indicators.rsi2[bars.length - 1] || 0).toFixed(1)}`;
-    }
-
-    function updateKPIs() {
-      const t = backtestResult.trades;
-      $("kpiTrades").textContent = t.length;
-      if (!t.length) {
-        ["kpiWinRate","kpiAvgWL","kpiExp","kpiPF","kpiDD"].forEach(id => $(id).textContent = "0");
-        return;
-      }
-      const wins = t.filter(x => x.netRet > 0);
-      const losses = t.filter(x => x.netRet <= 0);
-      const wr = (wins.length / t.length) * 100;
-      const avgW = wins.length ? wins.reduce((a, b) => a + b.netRet, 0) / wins.length : 0;
-      const avgL = losses.length ? losses.reduce((a, b) => a + b.netRet, 0) / losses.length : 0;
-      const exp = t.reduce((a, b) => a + b.netRet, 0) / t.length;
-      const grossW = wins.reduce((a, b) => a + b.netRet, 0);
-      const grossL = Math.abs(losses.reduce((a, b) => a + b.netRet, 0));
-      const pf = grossL === 0 ? grossW.toFixed(1) : (grossW / grossL).toFixed(2);
-
-      let peak = 100, maxDD = 0;
-      backtestResult.equityCurve.forEach(p => {
-        if (p.eq > peak) peak = p.eq;
-        const dd = ((peak - p.eq) / peak) * 100;
-        if (dd > maxDD) maxDD = dd;
-      });
-
-      $("kpiWinRate").textContent = wr.toFixed(1) + "%";
-      $("kpiAvgWL").innerHTML = `<span class="text-emerald-400">+${avgW.toFixed(2)}%</span> / <span class="text-rose-400">${avgL.toFixed(2)}%</span>`;
-      $("kpiExp").textContent = (exp >= 0 ? "+" : "") + exp.toFixed(2) + "%";
-      $("kpiExp").className = `text-lg font-semibold mt-0.5 ${exp >= 0 ? "text-emerald-400" : "text-rose-400"}`;
-      $("kpiPF").textContent = pf;
-      $("kpiDD").textContent = "-" + maxDD.toFixed(2) + "%";
-    }
-
-    function renderTradeLog() {
-      const tb = $("tradeLogBody");
-      tb.innerHTML = backtestResult.trades.slice().reverse().map(tr => `
-        <tr class="hover:bg-slate-800/50">
-          <td class="py-1.5 px-2 text-slate-300">${tr.entryDate}</td>
-          <td class="py-1.5 px-2">${tr.entryPrice.toFixed(2)}</td>
-          <td class="py-1.5 px-2 text-slate-300">${tr.exitDate}</td>
-          <td class="py-1.5 px-2">${tr.exitPrice.toFixed(2)}</td>
-          <td class="py-1.5 px-2"><span class="px-1.5 py-0.5 rounded text-[10px] ${tr.reason==="Profit Target"?"bg-emerald-500/20 text-emerald-300":tr.reason==="Stop-Loss"?"bg-rose-500/20 text-rose-300":"bg-amber-500/20 text-amber-300"}">${tr.reason}</span></td>
-          <td class="py-1.5 px-2 text-right">${tr.days}</td>
-          <td class="py-1.5 px-2 text-right font-semibold ${tr.netRet>=0?"text-emerald-400":"text-rose-400"}">${tr.netRet>=0?"+":""}${tr.netRet.toFixed(2)}%</td>
-        </tr>`).join("");
-    }
-
-    function prepCanvas(canvas) {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-      return { ctx, w: rect.width, h: rect.height };
-    }
-
-    function drawCharts() {
-      const visible = Math.min(180, bars.length);
-      const startIdx = Math.max(0, bars.length - visible);
-      const slice = bars.slice(startIdx);
-
-      // Main Candlestick Chart
-      const { ctx, w, h } = prepCanvas($("mainChart"));
-      ctx.clearRect(0, 0, w, h);
-      let minP = Infinity, maxP = -Infinity;
-      slice.forEach((b, k) => {
-        const i = startIdx + k;
-        minP = Math.min(minP, b.low, indicators.bbLower[i] ?? b.low, indicators.sma200[i] ?? b.low);
-        maxP = Math.max(maxP, b.high, indicators.bbUpper[i] ?? b.high, indicators.sma200[i] ?? b.high);
-      });
-      const pad = 12, range = maxP - minP || 1;
-      const yMap = p => h - pad - ((p - minP) / range) * (h - pad * 2);
-      const xStep = w / slice.length;
-
-      // Bollinger Band Fill
-      ctx.beginPath();
-      slice.forEach((_, k) => {
-        const i = startIdx + k;
-        const val = indicators.bbUpper[i];
-        if (val != null) { if (k === 0) ctx.moveTo(k * xStep, yMap(val)); else ctx.lineTo(k * xStep, yMap(val)); }
-      });
-      for (let k = slice.length - 1; k >= 0; k--) {
-        const i = startIdx + k;
-        const val = indicators.bbLower[i];
-        if (val != null) ctx.lineTo(k * xStep, yMap(val));
-      }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
-      ctx.fill();
-
-      // Candles
-      slice.forEach((b, k) => {
-        const x = k * xStep + xStep / 2;
-        const up = b.close >= b.open;
-        ctx.strokeStyle = up ? "#10b981" : "#f43f5e";
-        ctx.fillStyle = up ? "#10b981" : "#f43f5e";
-        ctx.beginPath(); ctx.moveTo(x, yMap(b.high)); ctx.lineTo(x, yMap(b.low)); ctx.stroke();
-        const top = yMap(Math.max(b.open, b.close));
-        const bot = yMap(Math.min(b.open, b.close));
-        ctx.fillRect(x - Math.max(1, xStep * 0.3), top, Math.max(2, xStep * 0.6), Math.max(1, bot - top));
-      });
-
-      const drawLine = (arr, color, lw) => {
-        ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.beginPath();
-        let started = false;
-        slice.forEach((_, k) => {
-          const v = arr[startIdx + k];
-          if (v != null) {
-            const x = k * xStep + xStep / 2;
-            if (!started) { ctx.moveTo(x, yMap(v)); started = true; } else ctx.lineTo(x, yMap(v));
-          }
-        });
-        ctx.stroke();
-      };
-      drawLine(indicators.sma200, "#f59e0b", 2);
-      drawLine(indicators.sma5, "#a78bfa", 1.2);
-
-      // Markers
-      backtestResult.trades.forEach(tr => {
-        if (tr.entryIdx >= startIdx) {
-          const k = tr.entryIdx - startIdx, x = k * xStep + xStep / 2;
-          ctx.fillStyle = "#10b981";
-          ctx.beginPath(); ctx.moveTo(x, yMap(bars[tr.entryIdx].low) + 6); ctx.lineTo(x - 5, yMap(bars[tr.entryIdx].low) + 15); ctx.lineTo(x + 5, yMap(bars[tr.entryIdx].low) + 15); ctx.fill();
-        }
-        if (tr.exitIdx >= startIdx) {
-          const k = tr.exitIdx - startIdx, x = k * xStep + xStep / 2;
-          ctx.fillStyle = tr.reason === "Stop-Loss" ? "#f43f5e" : "#38bdf8";
-          ctx.beginPath(); ctx.arc(x, yMap(bars[tr.exitIdx].high) - 8, 4, 0, Math.PI * 2); ctx.fill();
-        }
-      });
-
-      // RSI(2) Sub-pane
-      const r = prepCanvas($("rsiChart"));
-      r.ctx.clearRect(0, 0, r.w, r.h);
-      const rY = v => r.h - 6 - (v / 100) * (r.h - 12);
-      const thresh = parseFloat($("rsiSlider").value);
-      r.ctx.strokeStyle = "rgba(244,63,94,0.5)"; r.ctx.setLineDash([4, 4]);
-      r.ctx.beginPath(); r.ctx.moveTo(0, rY(thresh)); r.ctx.lineTo(r.w, rY(thresh)); r.ctx.stroke();
-      r.ctx.setLineDash([]);
-      r.ctx.strokeStyle = "#38bdf8"; r.ctx.lineWidth = 1.4; r.ctx.beginPath();
-      slice.forEach((_, k) => {
-        const v = indicators.rsi2[startIdx + k] ?? 50;
-        const x = k * (r.w / slice.length) + (r.w / slice.length) / 2;
-        if (k === 0) r.ctx.moveTo(x, rY(v)); else r.ctx.lineTo(x, rY(v));
-      });
-      r.ctx.stroke();
-
-      // Equity Curve
-      const eq = prepCanvas($("equityChart"));
-      eq.ctx.clearRect(0, 0, eq.w, eq.h);
-      const pts = backtestResult.equityCurve;
-      if (pts.length > 1) {
-        const minE = Math.min(...pts.map(p => p.eq)) * 0.98;
-        const maxE = Math.max(...pts.map(p => p.eq)) * 1.02;
-        const eY = v => eq.h - 10 - ((v - minE) / (maxE - minE || 1)) * (eq.h - 20);
-        eq.ctx.strokeStyle = "#10b981"; eq.ctx.lineWidth = 2; eq.ctx.beginPath();
-        pts.forEach((p, i) => {
-          const x = (i / (pts.length - 1)) * eq.w;
-          if (i === 0) eq.ctx.moveTo(x, eY(p.eq)); else eq.ctx.lineTo(x, eY(p.eq));
-        });
-        eq.ctx.stroke();
-      }
-    }
-
-    // ---------- UI Wiring ----------
-    function renderWatchlist() {
-      $("watchlistContainer").innerHTML = watchlist.map(item => `
-        <div class="flex items-center justify-between px-2.5 py-2 rounded-lg cursor-pointer border text-xs ${item.symbol===activeSymbol?"bg-emerald-500/15 border-emerald-500/40 text-white":"bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800"}">
-          <div class="flex-1 truncate" onclick="selectSymbol('${item.symbol}')">
-            <span class="font-mono font-medium">${item.symbol}</span>
-            <span class="ml-1.5 text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 uppercase">${item.type}</span>
-          </div>
-          <button onclick="removeSymbol('${item.symbol}')" class="text-slate-500 hover:text-rose-400 ml-2">&times;</button>
-        </div>`).join("");
-    }
-
-    async function selectSymbol(sym) {
-      activeSymbol = sym;
-      renderWatchlist();
-      const item = watchlist.find(x => x.symbol === sym) || watchlist[0];
-      bars = await fetchData(item);
-      renderAll();
-    }
-
-    function removeSymbol(sym) {
-      if (watchlist.length <= 1) return;
-      watchlist = watchlist.filter(x => x.symbol !== sym);
-      localStorage.setItem("jdesk_watchlist", JSON.stringify(watchlist));
-      if (activeSymbol === sym) selectSymbol(watchlist[0].symbol);
-      else renderWatchlist();
-    }
-
-    $("addTickerBtn").onclick = () => {
-      const val = $("tickerInput").value.trim().toUpperCase();
-      if (!val) return;
-      const type = /^\d{5,7}$/.test(val) ? "mf" : "stock";
-      if (!watchlist.find(x => x.symbol === val)) {
-        watchlist.push({ symbol: val, type, label: val });
-        localStorage.setItem("jdesk_watchlist", JSON.stringify(watchlist));
-      }
-      $("tickerInput").value = "";
-      selectSymbol(val);
-    };
-
-    function renderStrategies() {
-      $("strategySelect").innerHTML = strategies.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
-      $("studioList").innerHTML = strategies.map(s => `
-        <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs">
-          <span>${s.name} <span class="text-slate-500">(RSI&lt;${s.rsi}, ${s.hold}d)</span></span>
-          <button onclick="deleteStrategy('${s.id}')" class="text-slate-500 hover:text-rose-400">Delete</button>
-        </div>`).join("");
-    }
-
-    window.deleteStrategy = id => {
-      if (strategies.length <= 1) return;
-      strategies = strategies.filter(s => s.id !== id);
-      localStorage.setItem("jdesk_strategies", JSON.stringify(strategies));
-      renderStrategies();
-    };
-
-    $("strategySelect").onchange = e => {
-      const s = strategies.find(x => x.id === e.target.value);
-      if (!s) return;
-      $("rsiSlider").value = s.rsi; $("rsiVal").textContent = s.rsi;
-      $("holdSlider").value = s.hold; $("holdVal").textContent = s.hold;
-      $("atrSlider").value = s.atrMult; $("atrVal").textContent = s.atrMult;
-      $("feeSlider").value = s.fee; $("feeVal").textContent = s.fee;
-      $("regimeToggle").checked = s.regime;
-      renderAll();
-    };
-
-    ["rsiSlider","holdSlider","atrSlider","feeSlider","regimeToggle"].forEach(id => {
-      $(id).oninput = () => {
-        $("rsiVal").textContent = $("rsiSlider").value;
-        $("holdVal").textContent = $("holdSlider").value;
-        $("atrVal").textContent = $("atrSlider").value;
-        $("feeVal").textContent = $("feeSlider").value;
-        $("regimePill").textContent = $("regimeToggle").checked ? "Regime: ON" : "Regime: OFF";
-        renderAll();
-      };
-    });
-
-    $("refreshBtn").onclick = () => selectSymbol(activeSymbol);
-    $("openStudioBtn").onclick = () => { $("studioModal").classList.remove("hidden"); $("studioModal").classList.add("flex"); };
-    $("closeStudioBtn").onclick = () => { $("studioModal").classList.add("hidden"); $("studioModal").classList.remove("flex"); };
-    $("saveStratBtn").onclick = () => {
-      const name = $("newStratName").value.trim() || "Custom Strategy";
-      strategies.push({
-        id: "custom_" + Date.now(), name,
-        rsi: parseFloat($("rsiSlider").value),
-        hold: parseInt($("holdSlider").value, 10),
-        atrMult: parseFloat($("atrSlider").value),
-        fee: parseFloat($("feeSlider").value),
-        regime: $("regimeToggle").checked
-      });
-      localStorage.setItem("jdesk_strategies", JSON.stringify(strategies));
-      $("newStratName").value = "";
-      renderStrategies();
-    };
-
-    window.addEventListener("resize", () => { if (bars.length) drawCharts(); });
-
-    // Init
-    renderStrategies();
-    renderWatchlist();
-    selectSymbol(activeSymbol);
-  </script>
-</body>
-</html>
+              <thead class="text-slate-400 border-b border-slate-
