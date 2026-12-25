@@ -8,9 +8,7 @@
   <link rel="manifest" href="manifest.json" />
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     :root {
@@ -49,7 +47,7 @@
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <!-- Skip Link for Keyboard/Screen Reader Users -->
+  <!-- Skip Link -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-600 focus:text-white focus:text-xs focus:font-semibold">
     Skip to main content
   </a>
@@ -62,9 +60,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight leading-none">JDesk</h1>
-            <span id="syncPill" class="text-[11px] px-2 py-0.5 rounded-md surface-2 muted font-medium" aria-live="polite">Syncing…</span>
+            <span id="regimePill" class="text-[10px] px-2 py-0.5 rounded-md surface-2 muted font-bold" aria-live="polite">SYNCING…</span>
           </div>
-          <p class="text-[11px] muted mt-0.5">Personal Quant & MF Desk</p>
+          <p id="updatedTxt" class="text-[11px] muted mt-0.5">Loading signals…</p>
         </div>
       </div>
 
@@ -72,9 +70,9 @@
         <button id="themeToggleBtn" aria-label="Toggle light and dark theme" class="min-h-[40px] min-w-[40px] px-2.5 rounded-xl surface-2 hover:border-emerald-500/50 flex items-center justify-center text-xs font-medium transition">
           <span id="themeIcon" aria-hidden="true">☀️</span>
         </button>
-        <button id="globalRefreshBtn" aria-label="Re-scan all stocks" class="min-h-[40px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+        <button id="globalRefreshBtn" aria-label="Refresh signals" class="min-h-[40px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span>Scan</span>
+          <span>Refresh</span>
         </button>
       </div>
     </div>
@@ -88,9 +86,9 @@
     <!-- ==================== VIEW 1: SIGNALS ==================== -->
     <section id="view-signals" role="tabpanel" aria-labelledby="nav-signals" class="flex flex-col gap-4">
 
-      <!-- Top Row: MF Valuation + Scanner Progress -->
+      <!-- Top Row: MF Valuation + Summary Counters -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- MF Valuation Card -->
+        <!-- Nifty 50 P/E Valuation Gauge -->
         <div class="surface rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -126,56 +124,65 @@
           </div>
         </div>
 
-        <!-- Scanner Summary Card -->
+        <!-- Summary Counters Card -->
         <div class="surface rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider muted">Connors RSI(2) Scanner</h2>
-            <span id="scanProgressText" class="text-xs muted tabular" aria-live="polite">Ready</span>
+            <h2 id="summaryTitle" class="text-[11px] font-semibold uppercase tracking-wider muted">Portfolio Signals</h2>
+            <span id="dataSourcePill" class="text-[11px] muted tabular" aria-live="polite">Loading…</span>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5">
             <button onclick="setSignalFilter('BUY')" class="min-h-[68px] surface-2 rounded-xl p-2.5 text-center hover:border-emerald-500/50 transition">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Buy Now</div>
-              <div id="cntBuy" class="text-2xl font-bold tabular mt-0.5">0</div>
+              <div id="lblCnt1" class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Buy Now</div>
+              <div id="cnt1" class="text-2xl font-bold tabular mt-0.5">0</div>
             </button>
             <button onclick="setSignalFilter('WATCH')" class="min-h-[68px] surface-2 rounded-xl p-2.5 text-center hover:border-amber-500/50 transition">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-500">Near Buy</div>
-              <div id="cntWatch" class="text-2xl font-bold tabular mt-0.5">0</div>
+              <div id="lblCnt2" class="text-[11px] font-bold uppercase tracking-wider text-amber-500">Near Buy</div>
+              <div id="cnt2" class="text-2xl font-bold tabular mt-0.5">0</div>
             </button>
             <button onclick="setSignalFilter('EXIT')" class="min-h-[68px] surface-2 rounded-xl p-2.5 text-center hover:border-rose-500/50 transition">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Exit / Trim</div>
-              <div id="cntExit" class="text-2xl font-bold tabular mt-0.5">0</div>
+              <div id="lblCnt3" class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Exit / Trim</div>
+              <div id="cnt3" class="text-2xl font-bold tabular mt-0.5">0</div>
             </button>
           </div>
 
           <div class="w-full h-1.5 rounded-full surface-2 overflow-hidden">
-            <div id="scanProgressBar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+            <div id="scanProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Filter Bar -->
+      <!-- Segmented Bucket Switcher: My Portfolio | Market Discovery | Mutual Funds -->
+      <div class="surface rounded-2xl p-1.5 grid grid-cols-3 gap-1 text-xs font-semibold" role="tablist" aria-label="Signal categories">
+        <button role="tab" aria-selected="true" onclick="setBucket('portfolio')" id="bkt-portfolio" class="min-h-[40px] rounded-xl bg-emerald-600 text-white transition">
+          My Portfolio <span id="bktCnt-portfolio" class="opacity-80 tabular"></span>
+        </button>
+        <button role="tab" aria-selected="false" onclick="setBucket('discovery')" id="bkt-discovery" class="min-h-[40px] rounded-xl muted hover:text-[var(--text)] transition">
+          Discover <span id="bktCnt-discovery" class="opacity-80 tabular"></span>
+        </button>
+        <button role="tab" aria-selected="false" onclick="setBucket('mf')" id="bkt-mf" class="min-h-[40px] rounded-xl muted hover:text-[var(--text)] transition">
+          Mutual Funds <span id="bktCnt-mf" class="opacity-80 tabular"></span>
+        </button>
+      </div>
+
+      <!-- Filter Pills -->
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-1.5 text-xs" role="group" aria-label="Filter signals">
-          <button onclick="setSignalFilter('ALL')" id="sig-ALL" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 text-white font-semibold">All Actionable</button>
-          <button onclick="setSignalFilter('BUY')" id="sig-BUY" class="min-h-[38px] px-3.5 rounded-xl surface muted font-medium">Buy</button>
-          <button onclick="setSignalFilter('WATCH')" id="sig-WATCH" class="min-h-[38px] px-3.5 rounded-xl surface muted font-medium">Near</button>
-          <button onclick="setSignalFilter('EXIT')" id="sig-EXIT" class="min-h-[38px] px-3.5 rounded-xl surface muted font-medium">Exit</button>
-        </div>
-        <span id="liveCountBadge" class="text-xs muted tabular"></span>
+        <div id="filterPills" class="flex items-center gap-1.5 text-xs flex-wrap" role="group" aria-label="Filter signals"></div>
+        <button id="liveBrowserScanBtn" class="hidden min-h-[36px] px-3 rounded-xl surface-2 text-xs font-semibold text-emerald-500 hover:border-emerald-500/50">
+          ⚡ Run Live Browser Scan
+        </button>
       </div>
 
       <!-- Signals Grid -->
       <div id="signalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3" aria-live="polite">
         <div class="surface rounded-2xl p-8 text-center text-sm muted col-span-full">
-          Loading your Zerodha watchlist and scanning live prices…
+          Loading latest signals…
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: CHART ==================== -->
+    <!-- ==================== VIEW 2: CHART & BACKTEST ==================== -->
     <section id="view-chart" role="tabpanel" aria-labelledby="nav-chart" class="hidden flex-col gap-4">
-      <!-- Ticker Header -->
       <div class="surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -196,55 +203,56 @@
         </div>
       </div>
 
-      <!-- TradingView Candlestick Chart -->
+      <!-- TradingView Chart -->
       <div class="surface rounded-2xl p-3 flex flex-col gap-2">
         <div class="flex items-center justify-between px-1 text-xs muted flex-wrap gap-2">
           <span>Interactive Chart (Pinch / Scroll to Zoom)</span>
-          <div class="flex items-center gap-3 text-[11px]">
+          <div id="chartLegend" class="flex items-center gap-3 text-[11px]">
             <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-amber-500 inline-block"></span>SMA 200</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-violet-500 inline-block"></span>SMA 5</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-sky-500 inline-block"></span>BB Low</span>
           </div>
         </div>
-        <div id="tvChartContainer" class="w-full h-[340px] rounded-xl overflow-hidden" role="img" aria-label="Interactive candlestick price chart"></div>
+        <div id="tvChartContainer" class="w-full h-[340px] rounded-xl overflow-hidden" role="img" aria-label="Interactive price chart"></div>
       </div>
 
       <!-- Backtest KPIs -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="surface rounded-2xl p-3.5">
-          <div class="text-[11px] uppercase tracking-wider muted">Trades / Win Rate</div>
-          <div id="kpiWinRate" class="text-lg font-bold text-emerald-500 tabular mt-0.5">—</div>
+      <div id="backtestSection" class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="surface rounded-2xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider muted">Trades / Win Rate</div>
+            <div id="kpiWinRate" class="text-lg font-bold text-emerald-500 tabular mt-0.5">—</div>
+          </div>
+          <div class="surface rounded-2xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider muted">Expectancy / Trade</div>
+            <div id="kpiExp" class="text-lg font-bold tabular mt-0.5">—</div>
+          </div>
+          <div class="surface rounded-2xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider muted">Profit Factor</div>
+            <div id="kpiPF" class="text-lg font-bold tabular mt-0.5">—</div>
+          </div>
+          <div class="surface rounded-2xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider muted">Max Drawdown</div>
+            <div id="kpiDD" class="text-lg font-bold text-rose-500 tabular mt-0.5">—</div>
+          </div>
         </div>
-        <div class="surface rounded-2xl p-3.5">
-          <div class="text-[11px] uppercase tracking-wider muted">Expectancy / Trade</div>
-          <div id="kpiExp" class="text-lg font-bold tabular mt-0.5">—</div>
-        </div>
-        <div class="surface rounded-2xl p-3.5">
-          <div class="text-[11px] uppercase tracking-wider muted">Profit Factor</div>
-          <div id="kpiPF" class="text-lg font-bold tabular mt-0.5">—</div>
-        </div>
-        <div class="surface rounded-2xl p-3.5">
-          <div class="text-[11px] uppercase tracking-wider muted">Max Drawdown</div>
-          <div id="kpiDD" class="text-lg font-bold text-rose-500 tabular mt-0.5">—</div>
-        </div>
-      </div>
 
-      <!-- Trade Log -->
-      <div class="surface rounded-2xl p-4">
-        <h3 class="text-xs font-semibold uppercase tracking-wider muted mb-3">Historical Backtest Trades (T+1 Open)</h3>
-        <div class="overflow-x-auto max-h-[260px] overflow-y-auto">
-          <table class="w-full text-left text-xs font-mono tabular">
-            <thead class="muted border-b border-[var(--border)] sticky top-0 bg-[var(--surface)]">
-              <tr>
-                <th class="py-2 pr-3">Entry</th>
-                <th class="py-2 pr-3">Exit</th>
-                <th class="py-2 pr-3">Reason</th>
-                <th class="py-2 pr-3 text-right">Days</th>
-                <th class="py-2 text-right">Net %</th>
-              </tr>
-            </thead>
-            <tbody id="tradeLogBody" class="divide-y divide-[var(--border)]"></tbody>
-          </table>
+        <div class="surface rounded-2xl p-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider muted mb-3">Historical Backtest Trades (T+1 Open)</h3>
+          <div class="overflow-x-auto max-h-[260px] overflow-y-auto">
+            <table class="w-full text-left text-xs font-mono tabular">
+              <thead class="muted border-b border-[var(--border)] sticky top-0 bg-[var(--surface)]">
+                <tr>
+                  <th class="py-2 pr-3">Entry</th>
+                  <th class="py-2 pr-3">Exit</th>
+                  <th class="py-2 pr-3">Reason</th>
+                  <th class="py-2 pr-3 text-right">Days</th>
+                  <th class="py-2 text-right">Net %</th>
+                </tr>
+              </thead>
+              <tbody id="tradeLogBody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -260,11 +268,12 @@
           <button id="reloadJsonBtn" class="min-h-[38px] text-xs px-3.5 rounded-xl surface-2 font-medium hover:border-emerald-500/50">↻ Reload JSON</button>
         </div>
 
-        <input id="wlSearchInput" type="search" aria-label="Search stocks or mutual funds" placeholder="Search stocks or mutual funds…" class="w-full min-h-[44px] surface-2 rounded-xl px-3.5 py-2 text-sm placeholder:muted" />
+        <input id="wlSearchInput" type="search" aria-label="Search stocks or mutual funds" placeholder="Search stocks, Nifty 50 discovery, or mutual funds…" class="w-full min-h-[44px] surface-2 rounded-xl px-3.5 py-2 text-sm placeholder:muted" />
 
-        <div class="flex gap-1.5 text-xs" role="group" aria-label="Filter watchlist type">
+        <div class="flex gap-1.5 text-xs flex-wrap" role="group" aria-label="Filter watchlist type">
           <button onclick="setWlFilter('all')" id="wlTab-all" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 text-white font-semibold">All</button>
-          <button onclick="setWlFilter('stock')" id="wlTab-stock" class="min-h-[38px] px-3.5 rounded-xl surface-2 muted font-medium">Stocks</button>
+          <button onclick="setWlFilter('portfolio')" id="wlTab-portfolio" class="min-h-[38px] px-3.5 rounded-xl surface-2 muted font-medium">My Stocks</button>
+          <button onclick="setWlFilter('discovery')" id="wlTab-discovery" class="min-h-[38px] px-3.5 rounded-xl surface-2 muted font-medium">Discovery</button>
           <button onclick="setWlFilter('mf')" id="wlTab-mf" class="min-h-[38px] px-3.5 rounded-xl surface-2 muted font-medium">Mutual Funds</button>
         </div>
 
@@ -276,8 +285,8 @@
     <section id="view-settings" role="tabpanel" aria-labelledby="nav-settings" class="hidden flex-col gap-4">
       <div class="surface rounded-2xl p-5 flex flex-col gap-4 max-w-xl">
         <div>
-          <h2 class="text-sm font-bold">Strategy Parameters</h2>
-          <p class="text-xs muted mt-0.5">Changes immediately re-score your Signals tab and open Chart.</p>
+          <h2 class="text-sm font-bold">Backtest & Chart Strategy Parameters</h2>
+          <p class="text-xs muted mt-0.5">Adjusting these immediately recalculates your open Chart, Backtest KPIs, and any live browser scans.</p>
         </div>
 
         <label class="flex items-center justify-between py-2 border-b border-[var(--border)] text-xs cursor-pointer">
@@ -308,8 +317,8 @@
           <input id="feeSlider" type="range" min="0" max="1.0" step="0.05" value="0.10" class="w-full h-2" />
         </label>
 
-        <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
-          <span class="text-xs muted">Keyboard: <kbd class="px-1.5 py-0.5 rounded surface-2">1-4</kbd> tabs · <kbd class="px-1.5 py-0.5 rounded surface-2">/</kbd> search · <kbd class="px-1.5 py-0.5 rounded surface-2">R</kbd> scan</span>
+        <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs muted">Keyboard: <kbd class="px-1.5 py-0.5 rounded surface-2">1-4</kbd> tabs · <kbd class="px-1.5 py-0.5 rounded surface-2">/</kbd> search · <kbd class="px-1.5 py-0.5 rounded surface-2">R</kbd> refresh</span>
           <button id="clearCacheBtn" class="min-h-[38px] px-3.5 rounded-xl bg-rose-500/15 text-rose-500 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25">Clear Cache</button>
         </div>
       </div>
@@ -344,14 +353,17 @@
     const CACHE_TTL_MS = 5 * 60 * 1000;
 
     let watchlist = [];
-    let scanResults = [];
-    let signalFilter = "ALL";
+    let signalsData = null;
+    let browserFallbackResults = [];
+    let activeBucket = "portfolio"; // 'portfolio' | 'discovery' | 'mf'
+    let signalFilter = "ACTIONABLE"; // 'ACTIONABLE' | 'BUY' | 'WATCH' | 'EXIT' | 'ALL' | 'SIP' | 'TRIM'
     let wlFilter = "all";
     let activeItem = null;
     let activeBars = [];
     let activeSig = null;
     let tvChart = null;
-    let hasScanned = false;
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
     function showToast(msg) {
       const t = $("toast");
@@ -361,7 +373,7 @@
       window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
     }
 
-    // ---------- Theme (Light / Dark like Zerodha Kite) ----------
+    // ---------- Theme ----------
     function applyTheme(mode) {
       document.documentElement.classList.toggle("dark", mode === "dark");
       $("themeIcon").textContent = mode === "dark" ? "☀️" : "🌙";
@@ -382,8 +394,13 @@
         nav.classList.toggle("text-emerald-500", isCurrent);
         nav.classList.toggle("muted", !isCurrent);
       });
-      if (view === "chart" && !activeItem && watchlist.length) openChart(watchlist[0].symbol);
-      else if (view === "chart" && tvChart) tvChart.timeScale().fitContent();
+      if (view === "chart") {
+        if (!activeItem && watchlist.length) openChart(watchlist[0].symbol);
+        else if (tvChart) requestAnimationFrame(() => {
+          tvChart.applyOptions({ width: $("tvChartContainer").clientWidth });
+          tvChart.timeScale().fitContent();
+        });
+      }
     };
 
     document.addEventListener("keydown", e => {
@@ -393,11 +410,11 @@
       else if (e.key === "3") switchView("watchlist");
       else if (e.key === "4") switchView("settings");
       else if (e.key === "/") { e.preventDefault(); switchView("watchlist"); $("wlSearchInput").focus(); }
-      else if (e.key.toLowerCase() === "r") { sessionStorage.clear(); scanAllStocks(); }
+      else if (e.key.toLowerCase() === "r") { sessionStorage.clear(); initApp(true); }
     });
 
     // ---------- Nifty 50 P/E Gauge ----------
-    function updatePE() {
+    function updatePE(saveToStorage = true) {
       const cur = parseFloat($("currentPeInput").value) || 20.59;
       const hist = parseFloat($("historicPeSelect").value) || 21.84;
       const diff = ((cur - hist) / hist) * 100;
@@ -415,36 +432,253 @@
       const pct = Math.max(5, Math.min(95, ((cur - 14) / 16) * 100));
       $("peBar").style.width = pct + "%";
       $("peBar").className = `h-full rounded-full transition-all duration-300 ${expensive ? "bg-amber-500" : "bg-emerald-500"}`;
-      localStorage.setItem("jdesk_pe_cur", cur);
+      if (saveToStorage) localStorage.setItem("jdesk_pe_cur", cur);
     }
     if (localStorage.getItem("jdesk_pe_cur")) $("currentPeInput").value = localStorage.getItem("jdesk_pe_cur");
-    $("currentPeInput").oninput = updatePE;
-    $("historicPeSelect").onchange = updatePE;
+    $("currentPeInput").oninput = () => updatePE(true);
+    $("historicPeSelect").onchange = () => updatePE(false);
 
-    // ---------- Load Single Source of Truth (watchlist.json) ----------
+    // ---------- Load Watchlist JSON (supports v3 & legacy schema) ----------
     async function loadWatchlistJson() {
       try {
         const res = await fetch(`./watchlist.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("Not found");
         const wl = await res.json();
-        const stocks = (wl.stocks || []).map(s => ({ symbol: s, type: "stock", label: s.replace(".NS", "").replace(".BO", "") }));
-        const mfs = (wl.mutual_funds_search || []).map(name => ({ symbol: name, type: "mf", label: name.replace(" DIRECT", "").slice(0, 32) }));
-        watchlist = [...stocks, ...mfs];
-        $("syncPill").textContent = `${watchlist.length} synced`;
+        const portList = wl.portfolio_stocks || wl.stocks || [];
+        const portSet = new Set(portList);
+        const portfolio = portList.map(s => ({ symbol: s, type: "stock", bucket: "portfolio", label: s.replace(".NS", "").replace(".BO", "") }));
+        const discovery = (wl.market_discovery || [])
+          .filter(s => !portSet.has(s))
+          .map(s => ({ symbol: s, type: "stock", bucket: "discovery", label: s.replace(".NS", "").replace(".BO", "") }));
+        const mfs = (wl.mutual_funds_search || []).map(name => ({
+          symbol: name, type: "mf", bucket: "mf", label: name.replace(" DIRECT", "").slice(0, 34)
+        }));
+        watchlist = [...portfolio, ...discovery, ...mfs];
       } catch {
         watchlist = [
-          { symbol: "RELIANCE.NS", type: "stock", label: "RELIANCE" },
-          { symbol: "HDFCBANK.NS", type: "stock", label: "HDFCBANK" },
-          { symbol: "ICICIBANK.NS", type: "stock", label: "ICICIBANK" },
-          { symbol: "INFY.NS", type: "stock", label: "INFY" },
-          { symbol: "SBIN.NS", type: "stock", label: "SBIN" }
+          { symbol: "RELIANCE.NS", type: "stock", bucket: "portfolio", label: "RELIANCE" },
+          { symbol: "HDFCBANK.NS", type: "stock", bucket: "portfolio", label: "HDFCBANK" },
+          { symbol: "ICICIBANK.NS", type: "stock", bucket: "portfolio", label: "ICICIBANK" }
         ];
-        $("syncPill").textContent = "Default list";
       }
       renderWatchlist();
     }
 
-    // ---------- Multi-Proxy Live Data Fetcher ----------
+    // ---------- Load Instant Pre-Computed signals.json ----------
+    async function loadSignalsJson() {
+      try {
+        const res = await fetch(`./signals.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Not generated yet");
+        const json = await res.json();
+        if (!json || typeof json !== "object") throw new Error("Invalid JSON");
+        signalsData = json;
+
+        $("updatedTxt").textContent = `Updated ${json.updated_ist || "recently"}`;
+        const isBull = json.nifty_regime !== "CAUTION";
+        $("regimePill").textContent = json.nifty_regime || "BULLISH";
+        $("regimePill").className = `text-[10px] px-2 py-0.5 rounded-md font-bold ${
+          isBull ? "bg-emerald-500/15 text-emerald-500" : "bg-amber-500/15 text-amber-500"
+        }`;
+        $("dataSourcePill").textContent = "Instant Sync (signals.json)";
+        $("liveBrowserScanBtn").classList.add("hidden");
+
+        if (Number.isFinite(Number(json.nifty_pe))) {
+          $("currentPeInput").value = Number(json.nifty_pe).toFixed(2);
+          updatePE(false);
+        }
+
+        $("bktCnt-portfolio").textContent = `(${(json.portfolio || []).length})`;
+        $("bktCnt-discovery").textContent = `(${(json.discovery || []).length})`;
+        $("bktCnt-mf").textContent = `(${(json.mutual_funds || []).length})`;
+        renderBucket();
+        return true;
+      } catch {
+        signalsData = null;
+        $("updatedTxt").textContent = "Waiting for first signals.json sync";
+        $("regimePill").textContent = "FALLBACK";
+        $("dataSourcePill").textContent = "Run GitHub Action or Live Scan";
+        $("liveBrowserScanBtn").classList.remove("hidden");
+        renderBucket();
+        return false;
+      }
+    }
+
+    // ---------- Bucket & Filter Switching ----------
+    window.setBucket = bucket => {
+      activeBucket = bucket;
+      signalFilter = bucket === "mf" ? "ALL" : "ACTIONABLE";
+      ["portfolio", "discovery", "mf"].forEach(b => {
+        const el = $("bkt-" + b);
+        const on = b === bucket;
+        el.setAttribute("aria-selected", String(on));
+        el.className = on
+          ? "min-h-[40px] rounded-xl bg-emerald-600 text-white transition"
+          : "min-h-[40px] rounded-xl muted hover:text-[var(--text)] transition";
+      });
+      renderBucket();
+    };
+
+    window.setSignalFilter = f => {
+      if (activeBucket === "mf") {
+        if (f === "WATCH") f = "SIP";
+        else if (f === "EXIT") f = "TRIM";
+      }
+      signalFilter = f;
+      renderBucket();
+    };
+
+    function renderFilterPills() {
+      const pills = activeBucket === "mf"
+        ? [["ALL", "All MFs"], ["BUY", "Top-Up (Buy)"], ["SIP", "Continue SIP"], ["TRIM", "Trim"]]
+        : [["ACTIONABLE", "Actionable"], ["BUY", "Buy"], ["WATCH", "Near"], ["EXIT", "Exit"], ["ALL", "All"]];
+
+      $("filterPills").innerHTML = pills.map(([k, lbl]) => `
+        <button onclick="setSignalFilter('${k}')" class="min-h-[36px] px-3.5 rounded-xl transition ${
+          signalFilter === k ? "bg-emerald-600 text-white font-semibold" : "surface muted font-medium"
+        }">${lbl}</button>`).join("");
+    }
+
+    window.copyGttText = (encLabel, price, stop, ev) => {
+      if (ev) ev.stopPropagation();
+      const label = decodeURIComponent(encLabel);
+      const txt = `JDesk GTT | ${label} | Price: ₹${Number(price).toFixed(2)}${stop != null ? ` | Stop-Loss: ₹${Number(stop).toFixed(2)}` : ""}`;
+      navigator.clipboard?.writeText(txt).then(() => showToast("GTT plan copied to clipboard"));
+    };
+
+    function renderStockCard(r) {
+      const sig = r.signal || r.type || "HOLD";
+      const badge = sig === "BUY" ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
+        : sig === "EXIT" ? "bg-rose-500/15 text-rose-500 border-rose-500/30"
+        : sig === "WATCH" ? "bg-amber-500/15 text-amber-500 border-amber-500/30"
+        : "surface-2 muted";
+
+      const price = Number(r.price ?? 0);
+      const rsi = Number(r.rsi2 ?? r.rsi ?? 50);
+      const encSym = encodeURIComponent(r.symbol);
+      const encLbl = encodeURIComponent(r.label);
+
+      const techPills = [
+        `<span class="px-1.5 py-0.5 rounded surface-2">RSI ${rsi.toFixed(1)}</span>`,
+        r.adx != null ? `<span class="px-1.5 py-0.5 rounded surface-2">ADX ${Number(r.adx).toFixed(0)}</span>` : "",
+        r.rvol != null ? `<span class="px-1.5 py-0.5 rounded surface-2">RVOL ${Number(r.rvol).toFixed(1)}x</span>` : "",
+        r.dist52 != null ? `<span class="px-1.5 py-0.5 rounded surface-2">52W ${Number(r.dist52).toFixed(1)}%</span>` : "",
+        r.fundamentals?.roe != null ? `<span class="px-1.5 py-0.5 rounded surface-2">ROE ${r.fundamentals.roe}%</span>` : "",
+        r.fundamentals?.de != null ? `<span class="px-1.5 py-0.5 rounded surface-2">D/E ${r.fundamentals.de}</span>` : ""
+      ].filter(Boolean).join("");
+
+      const aiBlock = r.ai?.score ? `
+        <div class="surface-2 rounded-xl p-2.5 text-[11px] flex flex-col gap-1">
+          <div class="font-bold text-emerald-500">🤖 Gemini Conviction: ${esc(r.ai.score)}/10</div>
+          ${r.ai.bull ? `<div class="text-xs"><strong>Bull:</strong> ${esc(r.ai.bull)}</div>` : ""}
+          ${r.ai.risk ? `<div class="text-xs muted"><strong>Risk:</strong> ${esc(r.ai.risk)}</div>` : ""}
+        </div>` : "";
+
+      const slHtml = r.stop != null
+        ? `<button onclick="copyGttText('${encLbl}', ${price}, ${Number(r.stop)}, event)" class="text-rose-500 hover:underline font-semibold">SL ₹${Number(r.stop).toFixed(1)}${r.risk_pct != null ? ` (-${Number(r.risk_pct).toFixed(1)}%)` : ""}</button>`
+        : `<span class="text-emerald-500 font-semibold">Chart →</span>`;
+
+      return `
+        <article onclick="openChart(decodeURIComponent('${encSym}'))" tabindex="0" onkeydown="if(event.key==='Enter')openChart(decodeURIComponent('${encSym}'))" class="surface rounded-2xl p-4 cursor-pointer hover:border-emerald-500/60 transition flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">${esc(r.label)}</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold border ${badge}">${esc(sig)}</span>
+          </div>
+          <p class="text-xs muted leading-relaxed">${esc(r.reason)}</p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono muted tabular">${techPills}</div>
+          ${aiBlock}
+          <div class="flex items-center justify-between text-xs font-mono tabular pt-2 border-t border-[var(--border)]">
+            <span class="font-bold">₹${price.toFixed(2)}</span>
+            ${slHtml}
+          </div>
+        </article>`;
+    }
+
+    function renderMfCard(m) {
+      const sig = m.signal || "SIP";
+      const badge = sig === "BUY" ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
+        : sig === "TRIM" ? "bg-rose-500/15 text-rose-500 border-rose-500/30"
+        : "surface-2 muted";
+      const encSym = encodeURIComponent(m.symbol);
+      const vs200 = Number(m.vs_200dma ?? 0);
+
+      return `
+        <article onclick="openChart(decodeURIComponent('${encSym}'))" tabindex="0" onkeydown="if(event.key==='Enter')openChart(decodeURIComponent('${encSym}'))" class="surface rounded-2xl p-4 cursor-pointer hover:border-emerald-500/60 transition flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs leading-snug">${esc(m.label)}</span>
+            <span class="shrink-0 text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${badge}">${esc(sig)}</span>
+          </div>
+          <p class="text-xs muted leading-relaxed">${esc(m.reason)}</p>
+          <div class="flex items-center justify-between text-xs font-mono tabular pt-2 border-t border-[var(--border)]">
+            <span class="font-bold">NAV ₹${Number(m.nav ?? 0).toFixed(2)}</span>
+            <span class="muted">52W: ${Number(m.dd_52w ?? 0).toFixed(1)}% · 200D: ${vs200 >= 0 ? "+" : ""}${vs200.toFixed(1)}%</span>
+          </div>
+        </article>`;
+    }
+
+    function renderBucket() {
+      renderFilterPills();
+
+      if (activeBucket === "mf") {
+        $("summaryTitle").textContent = "Mutual Funds (3-Factor Engine)";
+        $("lblCnt1").textContent = "Top-Up";
+        $("lblCnt2").textContent = "SIP";
+        $("lblCnt3").textContent = "Trim";
+
+        const mfs = signalsData?.mutual_funds || [];
+        $("cnt1").textContent = mfs.filter(x => x.signal === "BUY").length;
+        $("cnt2").textContent = mfs.filter(x => x.signal === "SIP").length;
+        $("cnt3").textContent = mfs.filter(x => x.signal === "TRIM").length;
+
+        let list = signalFilter === "ALL" ? mfs : mfs.filter(x => x.signal === signalFilter);
+        const order = { BUY: 0, TRIM: 1, SIP: 2 };
+        list = [...list].sort((a, b) => (order[a.signal] ?? 9) - (order[b.signal] ?? 9));
+
+        $("signalsGrid").innerHTML = list.length
+          ? list.map(renderMfCard).join("")
+          : `<div class="surface rounded-2xl p-8 text-center col-span-full">
+              <div class="text-sm font-semibold">${signalsData ? "No Mutual Funds match this filter" : "Run GitHub Action once to populate 3-Factor MF ratings"}</div>
+              <p class="text-xs muted mt-1">You can still inspect any Mutual Fund chart in the Watchlist tab.</p>
+            </div>`;
+        return;
+      }
+
+      $("summaryTitle").textContent = activeBucket === "discovery" ? "Nifty 50 Market Discovery" : "My Zerodha Portfolio";
+      $("lblCnt1").textContent = "Buy Now";
+      $("lblCnt2").textContent = "Near Buy";
+      $("lblCnt3").textContent = "Exit / Trim";
+
+      const raw = signalsData
+        ? (activeBucket === "discovery" ? (signalsData.discovery || []) : (signalsData.portfolio || []))
+        : (activeBucket === "portfolio" ? browserFallbackResults : []);
+
+      const buys = raw.filter(r => (r.signal || r.type) === "BUY");
+      const watches = raw.filter(r => (r.signal || r.type) === "WATCH");
+      const exits = raw.filter(r => (r.signal || r.type) === "EXIT");
+
+      $("cnt1").textContent = buys.length;
+      $("cnt2").textContent = watches.length;
+      $("cnt3").textContent = exits.length;
+
+      let list = signalFilter === "ACTIONABLE" ? [...buys, ...exits, ...watches]
+        : signalFilter === "ALL" ? raw
+        : raw.filter(r => (r.signal || r.type) === signalFilter);
+
+      const ord = { BUY: 0, EXIT: 1, WATCH: 2, HOLD: 3 };
+      list = [...list].sort((a, b) => (ord[a.signal || a.type] ?? 9) - (ord[b.signal || b.type] ?? 9) || ((b.ai?.score || 0) - (a.ai?.score || 0)) || ((a.rsi2 ?? a.rsi ?? 50) - (b.rsi2 ?? b.rsi ?? 50)));
+
+      if (!list.length) {
+        $("signalsGrid").innerHTML = `
+          <div class="surface rounded-2xl p-8 text-center col-span-full">
+            <div class="text-sm font-semibold">${signalsData || browserFallbackResults.length ? "No setups match this filter right now" : "Waiting for first signals.json sync"}</div>
+            <p class="text-xs muted mt-1">${signalsData ? "Switch filter to All or check the Watchlist tab to inspect any ticker." : "Run your GitHub Action workflow once, or tap 'Run Live Browser Scan' above."}</p>
+          </div>`;
+        return;
+      }
+
+      $("signalsGrid").innerHTML = list.map(renderStockCard).join("");
+    }
+
+    // ---------- Multi-Proxy Live Data Fetcher (for Charts & Fallback Scan) ----------
     async function fetchWithTimeout(url, ms = 7000) {
       const ctrl = new AbortController();
       const id = setTimeout(() => ctrl.abort(), ms);
@@ -468,17 +702,21 @@
 
       if (item.type === "mf") {
         try {
-          const sr = await fetchWithTimeout(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(item.symbol)}`, 8000);
-          const sj = await sr.json();
-          if (!sj.length) throw new Error();
-          const res = await fetchWithTimeout(`https://api.mfapi.in/mf/${sj[0].schemeCode}`, 8000);
+          let code = /^\d{5,7}$/.test(item.symbol) ? item.symbol : null;
+          if (!code) {
+            const sr = await fetchWithTimeout(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(item.symbol)}`, 8000);
+            const sj = await sr.json();
+            if (!sj.length) throw new Error();
+            code = sj[0].schemeCode;
+          }
+          const res = await fetchWithTimeout(`https://api.mfapi.in/mf/${code}`, 8000);
           const json = await res.json();
           const bars = normalizeBars((json.data || []).slice(0, 420).map(r => {
             const [dd, mm, yyyy] = r.date.split("-");
             const nav = parseFloat(r.nav);
             return { date: `${yyyy}-${mm}-${dd}`, open: nav, high: nav, low: nav, close: nav, volume: 1e7 };
           }));
-          if (bars.length >= 205) {
+          if (bars.length >= 200) {
             const out = { bars, live: true, source: "MFAPI", ts: Date.now() };
             sessionStorage.setItem(cacheKey, JSON.stringify(out));
             return out;
@@ -487,12 +725,11 @@
         return { bars: [], live: false, source: "Unavailable", ts: Date.now() };
       }
 
-      const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=1y&interval=1d`;
+      const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=18mo&interval=1d`;
       const proxies = [
         `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
         `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`
       ];
-
       for (const pUrl of proxies) {
         try {
           const res = await fetchWithTimeout(pUrl, 6500);
@@ -515,16 +752,18 @@
       return { bars: [], live: false, source: "Unavailable", ts: Date.now() };
     }
 
-    // ---------- Indicators & Strategy Engine ----------
+    // ---------- Local Technicals & Backtest Engine (for Chart Tab) ----------
     function computeIndicators(data) {
       const n = data.length;
-      const sma200 = Array(n).fill(null), sma5 = Array(n).fill(null);
+      const sma200 = Array(n).fill(null), sma50 = Array(n).fill(null), sma5 = Array(n).fill(null);
       const bbLower = Array(n).fill(null), rsi2 = Array(n).fill(null), atr14 = Array(n).fill(null);
-      let s200 = 0, s5 = 0, ag = 0, al = 0, pat = 0;
+      let s200 = 0, s50 = 0, s5 = 0, ag = 0, al = 0, pat = 0;
 
       for (let i = 0; i < n; i++) {
         s200 += data[i].close; if (i >= 200) s200 -= data[i - 200].close;
         if (i >= 199) sma200[i] = s200 / 200;
+        s50 += data[i].close; if (i >= 50) s50 -= data[i - 50].close;
+        if (i >= 49) sma50[i] = s50 / 50;
         s5 += data[i].close; if (i >= 5) s5 -= data[i - 5].close;
         if (i >= 4) sma5[i] = s5 / 5;
         if (i >= 19) {
@@ -544,7 +783,7 @@
           else { pat = (pat * 13 + tr) / 14; atr14[i] = pat; }
         }
       }
-      return { sma200, sma5, bbLower, rsi2, atr14 };
+      return { sma200, sma50, sma5, bbLower, rsi2, atr14 };
     }
 
     function getParams() {
@@ -557,24 +796,40 @@
       };
     }
 
-    function evaluateSignal(bars, ind) {
+    function evaluateLocalSignal(bars, ind, isMf) {
+      const i = bars.length - 1, c = bars[i].close;
+      if (isMf) {
+        const high52 = Math.max(...bars.slice(-252).map(b => b.close));
+        const dd52 = ((c - high52) / high52) * 100;
+        const s200 = ind.sma200[i] || c, s50 = ind.sma50[i] || c;
+        const above200 = ((c - s200) / s200) * 100;
+        const curPe = parseFloat($("currentPeInput").value) || 20.59;
+        const histPe = parseFloat($("historicPeSelect").value) || 21.84;
+        if (curPe <= histPe && (dd52 <= -5 || c < s50)) {
+          return { signal: "BUY", price: c, rsi: ind.rsi2[i] ?? 50, stop: null, risk_pct: null, reason: `Attractive P/E & ${Math.abs(dd52).toFixed(1)}% off 52W High → Staggered top-up` };
+        }
+        if (curPe > histPe * 1.1 && above200 > 15) {
+          return { signal: "TRIM", price: c, rsi: ind.rsi2[i] ?? 50, stop: null, risk_pct: null, reason: `Expensive P/E & +${above200.toFixed(1)}% above 200-DMA → Rebalance` };
+        }
+        return { signal: "SIP", price: c, rsi: ind.rsi2[i] ?? 50, stop: null, risk_pct: null, reason: `${dd52.toFixed(1)}% from 52W High · ${above200 >= 0 ? "+" : ""}${above200.toFixed(1)}% vs 200-DMA` };
+      }
+
       const p = getParams();
-      const i = bars.length - 1;
-      const c = bars[i].close, s200 = ind.sma200[i], s5 = ind.sma5[i], bbl = ind.bbLower[i], rsi = ind.rsi2[i], atr = ind.atr14[i] || c * 0.02;
+      const s200 = ind.sma200[i], s5 = ind.sma5[i], bbl = ind.bbLower[i], rsi = ind.rsi2[i] ?? 50, atr = ind.atr14[i] || c * 0.02;
       const trendOk = !p.useRegime || (s200 != null && c > s200);
       const stop = c - p.atrMult * atr;
-      const riskPct = ((c - stop) / c) * 100;
+      const risk_pct = ((c - stop) / c) * 100;
 
       if (trendOk && rsi < p.rsiMax && bbl != null && c < bbl) {
-        return { type: "BUY", price: c, rsi, stop, riskPct, reason: `Oversold pullback in uptrend (RSI ${rsi.toFixed(1)} < ${p.rsiMax} & below BB)` };
+        return { signal: "BUY", price: c, rsi, stop, risk_pct, reason: `Oversold pullback in uptrend (RSI ${rsi.toFixed(1)} < ${p.rsiMax} & below BB)` };
       }
       if (trendOk && rsi < p.rsiMax + 15) {
-        return { type: "WATCH", price: c, rsi, stop, riskPct, reason: `Cooling off in uptrend — watch for RSI < ${p.rsiMax}` };
+        return { signal: "WATCH", price: c, rsi, stop, risk_pct, reason: `Cooling off in uptrend — watch for RSI < ${p.rsiMax}` };
       }
       if (s5 != null && c > s5 && bars[i - 1].close <= (ind.sma5[i - 1] ?? c) && rsi > 70) {
-        return { type: "EXIT", price: c, rsi, stop: null, riskPct: null, reason: `Rebounded above SMA(5) (₹${s5.toFixed(1)}) — profit target zone` };
+        return { signal: "EXIT", price: c, rsi, stop: null, risk_pct: null, reason: `Rebounded above SMA(5) (₹${s5.toFixed(1)}) — profit target zone` };
       }
-      return { type: "HOLD", price: c, rsi, stop: null, riskPct: null, reason: trendOk ? "Uptrend — neutral range" : "Below SMA(200) — stay cautious" };
+      return { signal: "HOLD", price: c, rsi, stop: null, risk_pct: null, reason: trendOk ? "Uptrend — neutral range" : "Below SMA(200) — stay cautious" };
     }
 
     function runBacktest(bars, ind) {
@@ -607,115 +862,42 @@
       return { trades, maxDD };
     }
 
-    // ---------- Parallel Scanner ----------
-    async function scanAllStocks() {
-      const stocks = watchlist.filter(x => x.type === "stock");
-      scanResults = [];
-      hasScanned = false;
-      let done = 0, liveCount = 0;
-      $("scanProgressText").textContent = `0 / ${stocks.length}`;
+    // Fallback Browser Scanner (only if user clicks it before signals.json exists)
+    $("liveBrowserScanBtn").onclick = async () => {
+      const stocks = watchlist.filter(x => x.bucket === "portfolio");
+      browserFallbackResults = [];
+      let done = 0;
+      $("dataSourcePill").textContent = `Scanning 0/${stocks.length}`;
       $("scanProgressBar").style.width = "5%";
-
-      const BATCH = 5;
-      for (let i = 0; i < stocks.length; i += BATCH) {
-        const chunk = stocks.slice(i, i + BATCH);
-        await Promise.all(chunk.map(async item => {
+      for (let i = 0; i < stocks.length; i += 5) {
+        await Promise.all(stocks.slice(i, i + 5).map(async item => {
           const res = await fetchMarketData(item);
           done++;
           if (res.live && res.bars.length >= 205) {
-            liveCount++;
             const ind = computeIndicators(res.bars);
-            const sig = evaluateSignal(res.bars, ind);
-            scanResults.push({ item, bars: res.bars, ind, ...sig });
+            const sig = evaluateLocalSignal(res.bars, ind, false);
+            browserFallbackResults.push({ symbol: item.symbol, label: item.label, ...sig, rsi2: sig.rsi });
           }
-          $("scanProgressText").textContent = `${done} / ${stocks.length}`;
+          $("dataSourcePill").textContent = `Live Scan ${done}/${stocks.length}`;
           $("scanProgressBar").style.width = `${Math.round((done / stocks.length) * 100)}%`;
         }));
       }
-
-      hasScanned = true;
-      $("liveCountBadge").textContent = `${liveCount}/${stocks.length} live feeds`;
-      renderSignals();
-    }
-
-    window.setSignalFilter = f => {
-      signalFilter = f;
-      ["ALL", "BUY", "WATCH", "EXIT"].forEach(k => {
-        $("sig-" + k).className = k === f
-          ? "min-h-[38px] px-3.5 rounded-xl bg-emerald-600 text-white font-semibold"
-          : "min-h-[38px] px-3.5 rounded-xl surface muted font-medium";
-      });
-      renderSignals();
+      renderBucket();
     };
 
-    window.copyGttText = (label, price, stop, ev) => {
-      if (ev) ev.stopPropagation();
-      const txt = `JDesk GTT | ${label} | Price: ₹${price.toFixed(2)}${stop ? ` | Stop-Loss: ₹${stop.toFixed(2)}` : ""}`;
-      navigator.clipboard?.writeText(txt).then(() => showToast("GTT plan copied to clipboard"));
-    };
-
-    function renderSignals() {
-      const buys = scanResults.filter(r => r.type === "BUY");
-      const watches = scanResults.filter(r => r.type === "WATCH");
-      const exits = scanResults.filter(r => r.type === "EXIT");
-
-      $("cntBuy").textContent = buys.length;
-      $("cntWatch").textContent = watches.length;
-      $("cntExit").textContent = exits.length;
-
-      if (hasScanned && !scanResults.length) {
-        $("signalsGrid").innerHTML = `
-          <div class="surface rounded-2xl p-8 text-center col-span-full">
-            <div class="text-sm font-semibold text-amber-500">Live feed temporarily rate-limited</div>
-            <p class="text-xs muted mt-1">Free Yahoo CORS proxies timed out. Tap Scan in 30 seconds or open Watchlist to inspect individual tickers.</p>
-          </div>`;
-        return;
-      }
-
-      let list = signalFilter === "ALL" ? [...buys, ...exits, ...watches] : scanResults.filter(r => r.type === signalFilter);
-      list.sort((a, b) => a.rsi - b.rsi);
-
-      if (!list.length) {
-        $("signalsGrid").innerHTML = `
-          <div class="surface rounded-2xl p-8 text-center col-span-full">
-            <div class="text-sm font-semibold">No ${signalFilter === "ALL" ? "urgent" : signalFilter} signals right now</div>
-            <p class="text-xs muted mt-1">All ${scanResults.length} scanned stocks are in a neutral range.</p>
-          </div>`;
-        return;
-      }
-
-      $("signalsGrid").innerHTML = list.map(r => {
-        const badge = r.type === "BUY" ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
-          : r.type === "EXIT" ? "bg-rose-500/15 text-rose-500 border-rose-500/30"
-          : "bg-amber-500/15 text-amber-500 border-amber-500/30";
-        return `
-          <article onclick="openChart('${r.item.symbol}')" tabindex="0" onkeydown="if(event.key==='Enter')openChart('${r.item.symbol}')" class="surface rounded-2xl p-4 cursor-pointer hover:border-emerald-500/60 transition flex flex-col gap-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-sm">${r.item.label}</span>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold border ${badge}">${r.type}</span>
-            </div>
-            <p class="text-xs muted leading-relaxed">${r.reason}</p>
-            <div class="flex items-center justify-between text-xs font-mono tabular pt-2 border-t border-[var(--border)]">
-              <span>₹${r.price.toFixed(2)} <span class="muted">|</span> RSI ${r.rsi.toFixed(1)}</span>
-              ${r.stop
-                ? `<button onclick="copyGttText('${r.item.label}', ${r.price}, ${r.stop}, event)" class="text-rose-500 hover:underline font-semibold">SL ₹${r.stop.toFixed(1)} (-${r.riskPct.toFixed(1)}%)</button>`
-                : `<span class="text-emerald-500 font-semibold">Chart →</span>`}
-            </div>
-          </article>`;
-      }).join("");
-    }
-
-    // ---------- TradingView Chart View ----------
+    // ---------- Chart & Backtest View ----------
     window.openChart = async symbol => {
-      activeItem = watchlist.find(x => x.symbol === symbol) || watchlist[0];
+      activeItem = watchlist.find(x => x.symbol === symbol) || {
+        symbol, type: symbol.endsWith(".NS") || symbol.endsWith(".BO") ? "stock" : "mf", label: symbol.replace(".NS", "")
+      };
       switchView("chart");
       $("chartTitle").textContent = activeItem.label;
       $("chartSubtitle").textContent = "Fetching live price history…";
       $("chartFeedBadge").textContent = "Loading…";
 
       const res = await fetchMarketData(activeItem);
-      if (!res.live || res.bars.length < 205) {
-        $("chartSubtitle").textContent = "Live feed temporarily unavailable. Tap Scan in a moment.";
+      if (!res.live || res.bars.length < 200) {
+        $("chartSubtitle").textContent = "Live feed temporarily busy. Tap Refresh in a moment.";
         $("chartFeedBadge").textContent = "Unavailable";
         return;
       }
@@ -726,45 +908,59 @@
     };
 
     function renderActiveChart() {
-      if (!activeBars.length) return;
+      if (!activeBars.length || !activeItem) return;
+      const isMf = activeItem.type === "mf";
       const ind = computeIndicators(activeBars);
-      activeSig = evaluateSignal(activeBars, ind);
-      const bt = runBacktest(activeBars, ind);
+      activeSig = evaluateLocalSignal(activeBars, ind, isMf);
 
       $("chartPrice").textContent = `₹${activeSig.price.toFixed(2)}`;
-      $("chartRsi").textContent = `RSI(2): ${activeSig.rsi.toFixed(1)}`;
+      $("chartRsi").textContent = isMf ? "Daily NAV" : `RSI(2): ${activeSig.rsi.toFixed(1)}`;
       $("chartSubtitle").textContent = activeSig.reason;
-      $("chartSignalBadge").textContent = activeSig.type;
+      $("chartSignalBadge").textContent = activeSig.signal;
       $("chartSignalBadge").className = `text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
-        activeSig.type === "BUY" ? "bg-emerald-500/20 text-emerald-500" : activeSig.type === "EXIT" ? "bg-rose-500/20 text-rose-500" : activeSig.type === "WATCH" ? "bg-amber-500/20 text-amber-500" : "surface-2 muted"
+        activeSig.signal === "BUY" ? "bg-emerald-500/20 text-emerald-500"
+        : (activeSig.signal === "EXIT" || activeSig.signal === "TRIM") ? "bg-rose-500/20 text-rose-500"
+        : activeSig.signal === "WATCH" ? "bg-amber-500/20 text-amber-500"
+        : "surface-2 muted"
       }`;
+      $("copyGttBtn").classList.toggle("hidden", isMf);
+      $("backtestSection").classList.toggle("hidden", isMf);
 
-      const t = bt.trades;
-      const wins = t.filter(x => x.ret > 0), losses = t.filter(x => x.ret <= 0);
-      const wr = t.length ? ((wins.length / t.length) * 100).toFixed(0) : "0";
-      const exp = t.length ? (t.reduce((a, b) => a + b.ret, 0) / t.length).toFixed(2) : "0.00";
-      const gw = wins.reduce((a, b) => a + b.ret, 0), gl = Math.abs(losses.reduce((a, b) => a + b.ret, 0));
-      $("kpiWinRate").textContent = `${t.length} (${wr}%)`;
-      $("kpiExp").textContent = `${parseFloat(exp) >= 0 ? "+" : ""}${exp}%`;
-      $("kpiPF").textContent = t.length ? (gl === 0 ? gw.toFixed(1) : (gw / gl).toFixed(2)) : "—";
-      $("kpiDD").textContent = `-${bt.maxDD.toFixed(1)}%`;
+      let trades = [];
+      if (!isMf) {
+        const bt = runBacktest(activeBars, ind);
+        trades = bt.trades;
+        const wins = trades.filter(x => x.ret > 0), losses = trades.filter(x => x.ret <= 0);
+        const wr = trades.length ? ((wins.length / trades.length) * 100).toFixed(0) : "0";
+        const exp = trades.length ? (trades.reduce((a, b) => a + b.ret, 0) / trades.length).toFixed(2) : "0.00";
+        const gw = wins.reduce((a, b) => a + b.ret, 0), gl = Math.abs(losses.reduce((a, b) => a + b.ret, 0));
+        $("kpiWinRate").textContent = `${trades.length} (${wr}%)`;
+        $("kpiExp").textContent = `${parseFloat(exp) >= 0 ? "+" : ""}${exp}%`;
+        $("kpiPF").textContent = trades.length ? (gl === 0 ? gw.toFixed(1) : (gw / gl).toFixed(2)) : "—";
+        $("kpiDD").textContent = `-${bt.maxDD.toFixed(1)}%`;
 
-      $("tradeLogBody").innerHTML = t.length ? t.slice().reverse().map(tr => `
-        <tr>
-          <td class="py-2 pr-3">${tr.entryDate}</td>
-          <td class="py-2 pr-3">${tr.exitDate}</td>
-          <td class="py-2 pr-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${tr.rsn==="Target"?"bg-emerald-500/15 text-emerald-500":tr.rsn==="Stop-Loss"?"bg-rose-500/15 text-rose-500":"bg-amber-500/15 text-amber-500"}">${tr.rsn}</span></td>
-          <td class="py-2 pr-3 text-right muted">${tr.days}d</td>
-          <td class="py-2 text-right font-semibold ${tr.ret>=0?"text-emerald-500":"text-rose-500"}">${tr.ret>=0?"+":""}${tr.ret.toFixed(2)}%</td>
-        </tr>`).join("") : `<tr><td colspan="5" class="py-6 text-center muted">No historical triggers under current settings.</td></tr>`;
+        $("tradeLogBody").innerHTML = trades.length ? trades.slice().reverse().map(tr => `
+          <tr>
+            <td class="py-2 pr-3">${tr.entryDate}</td>
+            <td class="py-2 pr-3">${tr.exitDate}</td>
+            <td class="py-2 pr-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${tr.rsn==="Target"?"bg-emerald-500/15 text-emerald-500":tr.rsn==="Stop-Loss"?"bg-rose-500/15 text-rose-500":"bg-amber-500/15 text-amber-500"}">${tr.rsn}</span></td>
+            <td class="py-2 pr-3 text-right muted">${tr.days}d</td>
+            <td class="py-2 text-right font-semibold ${tr.ret>=0?"text-emerald-500":"text-rose-500"}">${tr.ret>=0?"+":""}${tr.ret.toFixed(2)}%</td>
+          </tr>`).join("") : `<tr><td colspan="5" class="py-6 text-center muted">No historical triggers under current settings.</td></tr>`;
+      }
 
-      // Proper TradingView cleanup (fixes memory leak)
+      $("chartLegend").innerHTML = isMf
+        ? `<span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-amber-500 inline-block"></span>200-DMA</span><span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-sky-500 inline-block"></span>50-DMA</span>`
+        : `<span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-amber-500 inline-block"></span>SMA 200</span><span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-violet-500 inline-block"></span>SMA 5</span><span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-sky-500 inline-block"></span>BB Low</span>`;
+
       const container = $("tvChartContainer");
       if (tvChart) { tvChart.remove(); tvChart = null; }
       container.innerHTML = "";
 
       const isDark = document.documentElement.classList.contains("dark");
       tvChart = LightweightCharts.createChart(container, {
+        width: container.clientWidth || 340,
+        height: 340,
         layout: { background: { color: isDark ? "#111827" : "#ffffff" }, textColor: isDark ? "#94a3b8" : "#475569" },
         grid: { vertLines: { color: isDark ? "rgba(51,65,85,0.25)" : "rgba(226,232,240,0.8)" }, horzLines: { color: isDark ? "rgba(51,65,85,0.25)" : "rgba(226,232,240,0.8)" } },
         rightPriceScale: { borderColor: isDark ? "#1f2937" : "#e2e8f0" },
@@ -772,37 +968,46 @@
         crosshair: { mode: LightweightCharts.CrosshairMode.Normal }
       });
 
-      const candles = tvChart.addCandlestickSeries({
-        upColor: "#10b981", downColor: "#f43f5e", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#f43f5e"
-      });
-      candles.setData(activeBars.map(b => ({ time: b.date, open: b.open, high: b.high, low: b.low, close: b.close })));
-
       const addLine = (arr, color, width) => {
         const s = tvChart.addLineSeries({ color, lineWidth: width, priceLineVisible: false, lastValueVisible: false });
         s.setData(activeBars.map((b, i) => arr[i] != null ? { time: b.date, value: arr[i] } : null).filter(Boolean));
       };
-      addLine(ind.sma200, "#f59e0b", 2);
-      addLine(ind.sma5, "#8b5cf6", 1);
-      addLine(ind.bbLower, "#0ea5e9", 1);
 
-      const markers = [];
-      t.forEach(tr => {
-        markers.push({ time: tr.entryDate, position: "belowBar", color: "#10b981", shape: "arrowUp", text: "BUY" });
-        markers.push({ time: tr.exitDate, position: "aboveBar", color: tr.rsn === "Stop-Loss" ? "#f43f5e" : "#0ea5e9", shape: "arrowDown", text: tr.rsn === "Stop-Loss" ? "SL" : "EXIT" });
-      });
-      markers.sort((a, b) => a.time.localeCompare(b.time));
-      candles.setMarkers(markers);
+      if (isMf) {
+        const area = tvChart.addAreaSeries({
+          lineColor: "#10b981", topColor: "rgba(16,185,129,0.28)", bottomColor: "rgba(16,185,129,0.02)", lineWidth: 2
+        });
+        area.setData(activeBars.map(b => ({ time: b.date, value: b.close })));
+        addLine(ind.sma200, "#f59e0b", 2);
+        addLine(ind.sma50, "#0ea5e9", 1.5);
+      } else {
+        const candles = tvChart.addCandlestickSeries({
+          upColor: "#10b981", downColor: "#f43f5e", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#f43f5e"
+        });
+        candles.setData(activeBars.map(b => ({ time: b.date, open: b.open, high: b.high, low: b.low, close: b.close })));
+        addLine(ind.sma200, "#f59e0b", 2);
+        addLine(ind.sma5, "#8b5cf6", 1);
+        addLine(ind.bbLower, "#0ea5e9", 1);
+
+        const markers = [];
+        trades.forEach(tr => {
+          markers.push({ time: tr.entryDate, position: "belowBar", color: "#10b981", shape: "arrowUp", text: "BUY" });
+          markers.push({ time: tr.exitDate, position: "aboveBar", color: tr.rsn === "Stop-Loss" ? "#f43f5e" : "#0ea5e9", shape: "arrowDown", text: tr.rsn === "Stop-Loss" ? "SL" : "EXIT" });
+        });
+        markers.sort((a, b) => a.time.localeCompare(b.time));
+        candles.setMarkers(markers);
+      }
       tvChart.timeScale().fitContent();
     }
 
     $("copyGttBtn").onclick = () => {
-      if (activeItem && activeSig) copyGttText(activeItem.label, activeSig.price, activeSig.stop);
+      if (activeItem && activeSig) copyGttText(encodeURIComponent(activeItem.label), activeSig.price, activeSig.stop);
     };
 
     // ---------- Watchlist UI ----------
     window.setWlFilter = f => {
       wlFilter = f;
-      ["all", "stock", "mf"].forEach(k => {
+      ["all", "portfolio", "discovery", "mf"].forEach(k => {
         $("wlTab-" + k).className = k === f
           ? "min-h-[38px] px-3.5 rounded-xl bg-emerald-600 text-white font-semibold"
           : "min-h-[38px] px-3.5 rounded-xl surface-2 muted font-medium";
@@ -813,41 +1018,43 @@
     function renderWatchlist() {
       const q = ($("wlSearchInput").value || "").trim().toLowerCase();
       $("wlCount").textContent = watchlist.length;
-      const list = watchlist.filter(x => (wlFilter === "all" || x.type === wlFilter) && x.label.toLowerCase().includes(q));
-      $("watchlistGrid").innerHTML = list.map(item => `
-        <button onclick="openChart('${item.symbol.replace(/'/g, "\\'")}')" class="min-h-[46px] surface-2 rounded-xl px-3.5 py-2 text-left hover:border-emerald-500/60 transition flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold truncate">${item.label}</span>
-          <span class="shrink-0 text-[10px] uppercase px-1.5 py-0.5 rounded surface muted font-medium">${item.type}</span>
-        </button>`).join("");
+      const list = watchlist.filter(x => (wlFilter === "all" || x.bucket === wlFilter) && x.label.toLowerCase().includes(q));
+      $("watchlistGrid").innerHTML = list.map(item => {
+        const encSym = encodeURIComponent(item.symbol);
+        const tag = item.bucket === "discovery" ? "Nifty50" : item.type;
+        return `
+          <button onclick="openChart(decodeURIComponent('${encSym}'))" class="min-h-[46px] surface-2 rounded-xl px-3.5 py-2 text-left hover:border-emerald-500/60 transition flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold truncate">${esc(item.label)}</span>
+            <span class="shrink-0 text-[10px] uppercase px-1.5 py-0.5 rounded surface muted font-medium">${esc(tag)}</span>
+          </button>`;
+      }).join("");
     }
     $("wlSearchInput").oninput = renderWatchlist;
 
-    // ---------- Live Strategy Sliders (Updates Chart AND Signals Instantly) ----------
+    // ---------- Strategy Sliders ----------
     ["rsiSlider", "holdSlider", "atrSlider", "feeSlider", "regimeToggle"].forEach(id => {
       $(id).oninput = () => {
         $("rsiVal").textContent = `< ${$("rsiSlider").value}`;
         $("holdVal").textContent = `${$("holdSlider").value} days`;
         $("atrVal").textContent = `${parseFloat($("atrSlider").value).toFixed(1)}×`;
         $("feeVal").textContent = `${parseFloat($("feeSlider").value).toFixed(2)}%`;
-        if (scanResults.length) {
-          scanResults = scanResults.map(r => ({ ...r, ...evaluateSignal(r.bars, r.ind) }));
-          renderSignals();
-        }
         if (activeBars.length) renderActiveChart();
       };
     });
 
-    $("globalRefreshBtn").onclick = () => { sessionStorage.clear(); scanAllStocks(); };
-    $("reloadJsonBtn").onclick = async () => { sessionStorage.clear(); await loadWatchlistJson(); scanAllStocks(); showToast("Watchlist reloaded"); };
+    async function initApp(notify = false) {
+      updatePE(false);
+      await loadWatchlistJson();
+      const ok = await loadSignalsJson();
+      if (notify) showToast(ok ? "Signals refreshed" : "Watchlist reloaded");
+    }
+
+    $("globalRefreshBtn").onclick = () => { sessionStorage.clear(); initApp(true); };
+    $("reloadJsonBtn").onclick = () => { sessionStorage.clear(); initApp(true); };
     $("clearCacheBtn").onclick = () => { sessionStorage.clear(); showToast("Cache cleared"); };
     window.addEventListener("resize", () => { if (tvChart) tvChart.applyOptions({ width: $("tvChartContainer").clientWidth }); });
 
-    // ---------- Init ----------
-    (async () => {
-      updatePE();
-      await loadWatchlistJson();
-      scanAllStocks();
-    })();
+    initApp(false);
   </script>
 </body>
 </html>
