@@ -3,147 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JDesk — Personal Quant & MF Dashboard</title>
+  <title>JDesk — Personal Signals & Portfolio</title>
   <link rel="manifest" href="manifest.json" />
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background: #090d16; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body { background: #090d16; color: #f1f5f9; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .card { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(51, 65, 85, 0.45); backdrop-filter: blur(10px); }
+    .tab-active { background: #10b981; color: #052e16; font-weight: 600; }
     canvas { touch-action: none; }
-    .glass { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(51, 65, 85, 0.6); }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="glass sticky top-0 z-30 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-400">J</div>
+  <!-- Minimal Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#090d16]/90 backdrop-blur border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-400">J</div>
       <div>
-        <h1 class="text-base font-semibold tracking-tight text-white leading-none">JDesk</h1>
-        <p class="text-[11px] text-slate-400 mt-0.5">Zerodha Swing & MF Valuation Engine</p>
+        <h1 class="text-sm font-semibold tracking-tight text-white leading-none">JDesk</h1>
+        <p id="subStatus" class="text-[10px] text-slate-400 mt-0.5">Personal Signals</p>
       </div>
-      <span id="feedStatus" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Ready</span>
     </div>
 
-    <div class="flex items-center gap-2 flex-wrap">
-      <select id="strategySelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"></select>
-      <button id="refreshBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200">↻ Refresh</button>
-      <button id="openStudioBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-medium text-white">Strategy Studio</button>
+    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+      <button onclick="switchTab('signals')" id="nav-signals" class="px-3 py-1.5 rounded-lg tab-active transition">Signals</button>
+      <button onclick="switchTab('chart')" id="nav-chart" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Chart</button>
+      <button onclick="switchTab('watchlist')" id="nav-watchlist" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Watchlist</button>
     </div>
   </header>
 
-  <main class="flex-1 p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 max-w-[1600px] w-full mx-auto">
-    <!-- Left Sidebar: Full Zerodha Watchlist -->
-    <aside class="lg:col-span-3 glass rounded-xl p-3 flex flex-col gap-3 max-h-[85vh]">
+  <main class="flex-1 w-full max-w-5xl mx-auto p-4 flex flex-col gap-4">
+
+    <!-- ================= TAB 1: SIGNALS & RECOMMENDATIONS ================= -->
+    <section id="tab-signals" class="flex flex-col gap-4">
+      <!-- Clean MF Valuation Banner -->
+      <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mutual Fund Stance</span>
+            <span id="peBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ATTRACTIVE</span>
+          </div>
+          <p id="peRec" class="text-sm text-white font-medium mt-1">Favor staggered lump-sum / top-ups on dips</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Nifty 50 TTM P/E <strong id="peCurTxt" class="text-slate-200">20.59</strong> vs. <span id="peHistLbl">5Y Median 21.84</span> (<span id="peDiffTxt" class="text-emerald-400">-5.7%</span>)</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <input id="currentPeInput" type="number" step="0.01" value="20.59" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white" title="Current Nifty P/E" />
+          <select id="historicPeSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
+            <option value="21.84" selected>5Y Med (21.84)</option>
+            <option value="23.21">10Y Med (23.21)</option>
+            <option value="20.88">Full Med (20.88)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Summary Row -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="card rounded-2xl p-3.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">Buy / Add</div>
+          <div id="cntBuy" class="text-2xl font-bold text-white mt-0.5">0</div>
+        </div>
+        <div class="card rounded-2xl p-3.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Watchlist Near</div>
+          <div id="cntWatch" class="text-2xl font-bold text-white mt-0.5">0</div>
+        </div>
+        <div class="card rounded-2xl p-3.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-rose-400 font-semibold">Trim / Exit</div>
+          <div id="cntExit" class="text-2xl font-bold text-white mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Actionable Recommendation Cards -->
       <div class="flex items-center justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Watchlist (<span id="wlCount">0</span>)</h2>
-        <button id="resetWlBtn" class="text-[10px] text-slate-400 hover:text-emerald-400 underline">Sync Zerodha</button>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Actionable Recommendations</h2>
+        <button id="scanAllBtn" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">↻ Re-scan Stocks</button>
       </div>
-
-      <div class="flex gap-1.5">
-        <input id="tickerInput" type="text" placeholder="Add TCS.NS or MF code" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
-        <button id="addTickerBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium">+ Add</button>
+      <div id="recommendationsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="card rounded-2xl p-6 text-center text-sm text-slate-400 col-span-full">Scanning your Zerodha stocks for Connors RSI(2) setups…</div>
       </div>
-      <div class="flex gap-1 text-[10px]">
-        <button onclick="setFilter('all')" id="tabAll" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40">All</button>
-        <button onclick="setFilter('stock')" id="tabStock" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Stocks (37)</button>
-        <button onclick="setFilter('mf')" id="tabMf" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">MFs (19)</button>
-      </div>
+    </section>
 
-      <div id="watchlistContainer" class="flex-1 overflow-y-auto flex flex-col gap-1 pr-1"></div>
-
-      <!-- Quick Params -->
-      <div class="border-t border-slate-800 pt-2.5 flex flex-col gap-1.5 text-xs">
-        <label class="flex items-center justify-between text-slate-300">
-          <span>Regime Filter (Close &gt; SMA200)</span>
-          <input id="regimeToggle" type="checkbox" checked class="accent-emerald-500" />
-        </label>
-        <div class="flex items-center justify-between text-slate-400">
-          <span>RSI(2) Entry &lt; <strong id="rsiVal" class="text-white">10</strong></span>
-          <input id="rsiSlider" type="range" min="2" max="30" value="10" class="w-24 accent-emerald-500" />
-        </div>
-        <div class="flex items-center justify-between text-slate-400">
-          <span>Max Hold: <strong id="holdVal" class="text-white">7</strong>d</span>
-          <input id="holdSlider" type="range" min="3" max="10" value="7" class="w-24 accent-emerald-500" />
-        </div>
-        <div class="flex items-center justify-between text-slate-400">
-          <span>ATR Stop: <strong id="atrVal" class="text-white">2.5</strong>×</span>
-          <input id="atrSlider" type="range" min="1.0" max="5.0" step="0.5" value="2.5" class="w-24 accent-emerald-500" />
-        </div>
-        <div class="flex items-center justify-between text-slate-400">
-          <span>Slippage/Fees: <strong id="feeVal" class="text-white">0.1</strong>%</span>
-          <input id="feeSlider" type="range" min="0" max="1.0" step="0.05" value="0.1" class="w-24 accent-emerald-500" />
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <section class="lg:col-span-9 flex flex-col gap-3">
-      <!-- Nifty 50 P/E vs Historic P/E (MF Valuation Card) -->
-      <div class="glass rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-emerald-500">
-        <div class="flex flex-col gap-0.5">
+    <!-- ================= TAB 2: CLEAN CHART & BACKTEST ================= -->
+    <section id="tab-chart" class="hidden flex-col gap-4">
+      <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">MF Valuation Check — Nifty 50 P/E</span>
-            <span id="peBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ATTRACTIVE</span>
+            <h2 id="chartTitle" class="text-base font-semibold text-white">RELIANCE.NS</h2>
+            <span id="chartRecBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300">HOLD</span>
           </div>
-          <p id="peNote" class="text-[11px] text-slate-400">Comparing consolidated TTM P/E against historical median (as of Dec 24, 2026 baseline).</p>
+          <p id="chartMeta" class="text-xs text-slate-400 mt-0.5"></p>
         </div>
-        <div class="flex items-center gap-3 text-xs flex-wrap">
-          <label class="flex items-center gap-1.5 text-slate-300">
-            Current:
-            <input id="currentPeInput" type="number" step="0.01" value="20.59" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs font-mono text-white" />
-          </label>
-          <label class="flex items-center gap-1.5 text-slate-300">
-            Benchmark:
-            <select id="historicPeSelect" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-slate-200">
-              <option value="21.84" selected>5Y Median (21.84)</option>
-              <option value="23.21">10Y Median (23.21)</option>
-              <option value="20.88">Full History (20.88)</option>
-            </select>
-          </label>
-          <span id="peDiffText" class="font-mono font-semibold text-emerald-400">-5.7%</span>
+        <div class="flex items-center gap-3 text-xs text-slate-300">
+          <span>RSI(2) &lt; <strong id="rsiVal" class="text-white">10</strong> <input id="rsiSlider" type="range" min="2" max="30" value="10" class="w-16 align-middle accent-emerald-500 ml-1" /></span>
+          <span>Hold <strong id="holdVal" class="text-white">7</strong>d <input id="holdSlider" type="range" min="3" max="10" value="7" class="w-16 align-middle accent-emerald-500 ml-1" /></span>
         </div>
       </div>
 
-      <!-- KPI Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Total Trades</div><div id="kpiTrades" class="text-lg font-semibold mt-0.5">—</div></div>
-        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Win Rate</div><div id="kpiWinRate" class="text-lg font-semibold mt-0.5 text-emerald-400">—</div></div>
-        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Avg Win / Loss</div><div id="kpiAvgWL" class="text-xs font-semibold mt-1">—</div></div>
-        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Expectancy</div><div id="kpiExp" class="text-lg font-semibold mt-0.5">—</div></div>
-        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Profit Factor</div><div id="kpiPF" class="text-lg font-semibold mt-0.5">—</div></div>
-        <div class="glass rounded-xl p-2.5"><div class="text-[10px] text-slate-400 uppercase">Max Drawdown</div><div id="kpiDD" class="text-lg font-semibold mt-0.5 text-rose-400">—</div></div>
+      <!-- Compact 4-KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="card rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Win Rate</div><div id="kpiWinRate" class="text-lg font-semibold text-emerald-400">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Expectancy</div><div id="kpiExp" class="text-lg font-semibold text-white">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Profit Factor</div><div id="kpiPF" class="text-lg font-semibold text-white">—</div></div>
+        <div class="card rounded-xl p-3"><div class="text-[10px] text-slate-400 uppercase">Max Drawdown</div><div id="kpiDD" class="text-lg font-semibold text-rose-400">—</div></div>
       </div>
 
-      <!-- Main Chart + RSI(2) -->
-      <div class="glass rounded-xl p-3 flex flex-col gap-2">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span id="chartTitle" class="font-semibold text-white text-sm">RELIANCE.NS</span>
-            <span id="chartMeta" class="text-slate-400 text-[11px]"></span>
-          </div>
-          <span class="text-[10px] text-slate-400">Gold: SMA200 • Purple: SMA5 • Shaded: BB(20,2)</span>
-        </div>
-        <div class="relative w-full h-[320px]">
-          <canvas id="mainChart" class="w-full h-full block"></canvas>
-        </div>
-        <div class="relative w-full h-[90px] border-t border-slate-800 pt-1">
-          <canvas id="rsiChart" class="w-full h-full block"></canvas>
-        </div>
+      <!-- Candlestick + RSI(2) -->
+      <div class="card rounded-2xl p-4 flex flex-col gap-2">
+        <div class="relative w-full h-[300px]"><canvas id="mainChart" class="w-full h-full block"></canvas></div>
+        <div class="relative w-full h-[80px] border-t border-slate-800/80 pt-1"><canvas id="rsiChart" class="w-full h-full block"></canvas></div>
       </div>
 
-      <!-- Equity Curve & Trade Log -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        <div class="xl:col-span-5 glass rounded-xl p-3 flex flex-col">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Cumulative Equity Curve (%)</h3>
-          <div class="relative w-full h-[190px]">
-            <canvas id="equityChart" class="w-full h-full block"></canvas>
-          </div>
+      <!-- Equity + Trade Log -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-5 card rounded-2xl p-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Equity Curve</h3>
+          <div class="relative w-full h-[160px]"><canvas id="equityChart" class="w-full h-full block"></canvas></div>
         </div>
-        <div class="xl:col-span-7 glass rounded-xl p-3 flex flex-col">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Trade Log</h3>
-          <div class="overflow-x-auto max-h-[190px] overflow-y-auto">
-            <table class="w-full text-left text-[11px] font-mono">
-              <thead class="text-slate-400 border-b border-slate-
+        <div class="md:col-span-7 card rounded-2xl p-4 overflow-x-auto max-h-[210px] overflow-y-auto">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Recent Trades</h3>
+          <table class="w-full text-left text-[11px] font-mono">
+            <thead class="text-slate-500 border-b border-slate-800">
+              <tr><th class="py-1 pr-2">Entry</th><th class="py-1 pr-2">Exit</th><th class="py-1 pr-2">Reason</th><th class="py-1 text-right">Net %</th></tr>
+            </thead>
+            <tbody id="tradeLogBody" class="divide-y divide-slate-800/50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: WATCHLIST ================= -->
+    <section id="tab-watchlist" class="hidden flex-col gap-4">
+      <div class="card rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-white">Your Zerodha Watchlist (<span id="wlCount">0</span>)</h2>
+          <button id="resetWlBtn" class="text-xs text-slate-400 hover:text-emerald-400 underline">Reset to Zerodha Holdings</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="tickerInput" type="text" placeholder="Add stock (e.g. TATAMOTORS.NS) or MF code" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+          <button id="addTickerBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">+ Add</button>
+        </div>
+        <div class="flex gap-1.5 text-xs">
+          <button onclick="setFilter('all')" id="tabAll" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">All</button>
+          <button onclick="setFilter('stock')" id="tabStock" class="px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">Stocks</button>
+          <button onclick="setFilter('mf')" id="tabMf" class="px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">Mutual Funds</button>
+        </div>
+        <div id="watchlistContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const ZERODHA_DEFAULT = [
+      "ANANTRAJ.NS","APARINDS.NS","BDL.NS","BEL.NS","BHARATFORG.NS","BHEL.NS","BLUESTARCO.NS",
+      "COCHINSHIP.NS","EXIDEIND.NS","GOLDBEES.NS","HAL.NS","HDFCBANK.NS","ICICIBANK.NS","IDEA.NS",
+      "IDFCFIRSTB.NS","ITC.NS","ITCHOTELS.NS","KEC.NS","LT.NS","MUTHOOTFIN.NS","NATIONALUM.NS",
+      "NETWEB.NS","OIL.NS","ONGC.NS","PATELENG.NS","PINELABS.NS","POLYCAB.NS","RELIANCE.NS",
+      "RVNL.NS","SBIN.NS","SPARC.NS","SUNPHARMA.NS","SUZLON.NS","SWSOLAR.NS","TATACOMM.NS",
+      "TMCV.NS","TMPV.NS"
+    ].map(s => ({ symbol: s, type: "stock", label: s.replace(".NS","") })).concat([
+      "ADITYA BIRLA SUN LIFE PHARMA & HEALTHCARE FUND DIRECT","AXIS ELSS TAX SAVER FUND DIRECT",
+      "AXIS LARGE CAP FUND DIRECT","BANDHAN ELSS TAX SAVER FUND DIRECT","DSP ELSS TAX SAVER FUND DIRECT",
+      "FRANKLIN U.S. OPPORTUNITIES EQUITY ACTIVE FUND OF FUNDS DIRECT","HDFC BALANCED ADVANTAGE FUND DIRECT",
+      "HDFC CREDIT RISK FUND DIRECT","HDFC MID CAP FUND DIRECT","HSBC SMALL CAP FUND DIRECT",
+      "ICICI PRUDENTIAL LARGE CAP FUND DIRECT","ICICI PRUDENTIAL NIFTY ALPHA LOW VOLATILITY 30 ETF FOF DIRECT",
+      "ICICI PRUDENTIAL US BLUECHIP EQUITY FUND DIRECT","MIRAE ASSET LARGE & MIDCAP FUND DIRECT",
+      "MOTILAL OSWAL NIFTY SMALLCAP 250 INDEX FUND DIRECT","NIPPON INDIA SMALL CAP FUND DIRECT",
+      "PGIM INDIA GLOBAL EQUITY OPPORTUNITIES FUND OF FUND DIRECT","TATA DIGITAL INDIA FUND DIRECT",
+      "ZERODHA GOLD ETF FOF DIRECT"
+    ].map(n => ({ symbol: n, type: "mf", label: n.replace(" DIRECT","").slice(0, 28) })));
+
+    const WL_KEY = "jdesk_watchlist_v2";
+    let watchlist = JSON.parse(localStorage.getItem(WL_KEY)) || ZERODHA_DEFAULT;
+    let currentFilter = "all";
+    let activeSymbol = "RELIANCE.NS";
+    let bars = [], indicators = {}, backtestResult = { trades: [], equityCurve: [] };
+    const $ = id => document.getElementById(id);
+
+    // Tabs
+    window.switchTab = t => {
+      ["signals","chart","watchlist"].forEach(name => {
+        $("tab-"+name).classList.toggle("hidden", name !== t);
+        $("tab-"+name).classList.toggle("flex", name === t);
+        $("nav-"+name).className = name === t
+          ? "px-3 py-1.5 rounded-lg tab-active transition"
+          : "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
+      });
+      if (t === "chart" && bars.length) drawCharts();
+    };
+
+    // P/E Check
+    function updatePE() {
+      const cur = parseFloat($("currentPeInput").value) || 20.59;
+      const sel = $("historicPeSelect");
+      const hist = parseFloat(sel.value) || 21.84;
+      const diff = ((cur - hist) / hist) * 100;
+      const exp = cur > hist;
+      $("peCurTxt").textContent = cur.toFixed(2);
+      $("peHistLbl").textContent = sel.options[sel.selectedIndex].text;
+      $("peDiffTxt").textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%`;
+      $("peDiffTxt").className = exp ? "text-amber-400" : "text-emerald-400";
+      $("peBadge").textContent = exp ? "EXPENSIVE" : "ATTRACTIVE";
+      $("peBadge").className = `text-[10px] px-2 py-0.5 rounded-full font-semibold ${exp ? "bg-amber-500/20 text-amber-300 border border-amber-500/30" : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"}`;
+      $("peRec").textContent = exp ? "Stick to regular SIPs — pause extra lump sums" : "Favor staggered lump-sum / top-ups on dips";
+      localStorage.setItem("jdesk_current_pe", cur);
+    }
+    if (localStorage.getItem("jdesk_current_pe")) $("currentPeInput").value = localStorage.getItem("jdesk_current_pe");
+    $("currentPeInput").oninput = updatePE;
+    $("historicPeSelect").onchange = updatePE;
+
+    // Fallback bars (deterministic per ticker)
+    function fallbackBars(seedStr) {
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) % 100000;
+      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      const out = []; let price = 800 + (seed % 2400);
+      const start = new Date(); start.setDate(start.getDate() - 480);
+      for (let i = 0; i < 380; i++) {
+        const d = new Date(start); d.setDate(start.getDate() + i);
+        if (d.getDay() === 0 || d.getDay() === 6) continue;
+        const open = price, close = Math.max(20, open * (1 + 0.0005 + (rand() - 0.5) * 0.032));
+        out.push({ date: d.toISOString().slice(0,10), open, high: Math.max(open,close)*(1+rand()*0.012), low: Math.min(open,close)*(1-rand()*0.012), close, volume: 2e6 });
+        price = close;
+      }
+      return out;
+    }
+
+    async function fetchBars(item) {
+      try {
+        if (item.type === "mf") {
+          const sr = await fetch(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(item.symbol)}`);
+          const sj = await sr.json();
+          if (!sj.length) throw new Error();
+          const res = await fetch(`https://api.mfapi.in/mf/${sj[0].schemeCode}`);
+          const json = await res.json();
+          return json.data.slice(0, 400).reverse().map(r => {
+            const [dd,mm,yy] = r.date.split("-"), nav = parseFloat(r.nav);
+            return { date: `${yy}-${mm}-${dd}`, open: nav, high: nav, low: nav, close: nav, volume: 1e7 };
+          });
+        }
+        const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=1y&interval=1d`;
+        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`);
+        const json = await res.json();
+        const r = json.chart.result[0], q = r.indicators.quote[0];
+        const parsed = r.timestamp.map((t,i) => ({ date: new Date(t*1000).toISOString().slice(0,10), open: q.open[i], high: q.high[i], low: q.low[i], close: q.close[i], volume: q.volume[i]||0 })).filter(b => b.close != null && b.open != null);
+        return parsed.length >= 205 ? parsed : fallbackBars(item.symbol);
+      } catch {
+        return fallbackBars(item.symbol);
+      }
+    }
+
+    function calcIndicators(data) {
+      const n = data.length, sma200 = Array(n).fill(null), sma5 = Array(n).fill(null), bbUpper = Array(n).fill(null), bbLower = Array(n).fill(null), rsi2 = Array(n).fill(null), atr14 = Array(n).fill(null);
+      let s200 = 0, s5 = 0, ag = 0, al = 0, pat = 0;
+      for (let i = 0; i < n; i++) {
+        s200 += data[i].close; if (i >= 200) s200 -= data[i-200].close; if (i >= 199) sma200[i] = s200/200;
+        s5 += data[i].close; if (i >= 5) s5 -= data[i-5].close; if (i >= 4) sma5[i] = s5/5;
+        if (i >= 19) {
+          let m=0, v=0; for (let j=i-19; j<=i; j++) m += data[j].close; m/=20;
+          for (let j=i-19; j<=i; j++) v += (data[j].close-m)**2;
+          const sd = Math.sqrt(v/20); bbUpper[i] = m+2*sd; bbLower[i] = m-2*sd;
+        }
+        if (i >= 1) {
+          const d = data[i].close - data[i-1].close, g = Math.max(d,0), l = Math.max(-d,0);
+          if (i===1){ag=g;al=l;} else {ag=(ag+g)/2;al=(al+l)/2;}
+          rsi2[i] = al===0 ? 100 : 100 - 100/(1+ag/al);
+          const tr = Math.max(data[i].high-data[i].low, Math.abs(data[i].high-data[i-1].close), Math.abs(data[i].low-data[i-1].close));
+          if (i<14) pat+=tr; else if (i===14){pat=(pat+tr)/14;atr14[i]=pat;} else {pat=(pat*13+tr)/14;atr14[i]=pat;}
+        }
+      }
+      return { sma200, sma5, bbUpper, bbLower, rsi2, atr14 };
+    }
+
+    function getRec(item, data, ind) {
+      const i = data.length - 1, c = data[i].close, rsi = ind.rsi2[i] ?? 50, s200 = ind.sma200[i] ?? c, s5 = ind.sma5[i] ?? c, bbl = ind.bbLower[i] ?? c, atr = ind.atr14[i] ?? c*0.02;
+      if (c > s200 && rsi < 10 && c < bbl) {
+        return { type: "BUY", score: 100 - rsi, price: c, rsi, stop: (c - 2.5*atr).toFixed(1), reason: "Oversold pullback in uptrend (RSI<10 & below BB)" };
+      }
+      if (c > s200 && rsi < 25) {
+        return { type: "WATCH", score: 60 - rsi, price: c, rsi, stop: (c - 2.5*atr).toFixed(1), reason: "Cooling off near support — watch for RSI < 10" };
+      }
+      if (c > s5 && data[i-1].close <= (ind.sma5[i-1] ?? c) && rsi > 75) {
+        return { type: "EXIT", score: rsi, price: c, rsi, stop: null, reason: "Rebounded above SMA(5) — consider profit booking" };
+      }
+      return { type: "HOLD", score: 0, price: c, rsi, stop: null, reason: "Neutral range" };
+    }
+
+    // Scan top stocks for Home Recommendations
+    async function scanRecommendations() {
+      $("subStatus").textContent = "Scanning…";
+      const stocks = watchlist.filter(x => x.type === "stock").slice(0, 12);
+      const recs = [];
+      for (const item of stocks) {
+        const d = await fetchBars(item);
+        const ind = calcIndicators(d);
+        const r = getRec(item, d, ind);
+        if (r.type !== "HOLD") recs.push({ item, ...r });
+      }
+      recs.sort((a,b) => (a.type==="BUY"?-1:b.type==="BUY"?1:0) || b.score - a.score);
+      $("cntBuy").textContent = recs.filter(r => r.type==="BUY").length;
+      $("cntWatch").textContent = recs.filter(r => r.type==="WATCH").length;
+      $("cntExit").textContent = recs.filter(r => r.type==="EXIT").length;
+      $("subStatus").textContent = "Updated just now";
+
+      $("recommendationsList").innerHTML = recs.length ? recs.map(r => {
+        const badge = r.type==="BUY" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : r.type==="EXIT" ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+          : "bg-amber-500/20 text-amber-300 border-amber-500/40";
+        return `
+        <div onclick="openChart('${r.item.symbol}')" class="card rounded-2xl p-4 cursor-pointer hover:border-emerald-500/50 transition flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-white">${r.item.label}</span>
+            <span class="text-[10px] px-2.5 py-0.5 rounded-full font-semibold border ${badge}">${r.type}</span>
+          </div>
+          <p class="text-xs text-slate-300">${r.reason}</p>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/70">
+            <span>₹${r.price.toFixed(1)} • RSI(2): ${r.rsi.toFixed(1)}</span>
+            ${r.stop ? `<span class="text-rose-400">Stop: ₹${r.stop}</span>` : `<span>View Chart →</span>`}
+          </div>
+        </div>`;
+      }).join("") : `<div class="card rounded-2xl p-6 text-center text-sm text-slate-400 col-span-full">No urgent buy/exit signals right now. Your watchlist is in neutral range.</div>`;
+    }
+
+    // Open single ticker chart
+    window.openChart = async sym => {
+      activeSymbol = sym;
+      switchTab("chart");
+      const item = watchlist.find(x => x.symbol === sym) || watchlist[0];
+      bars = await fetchBars(item);
+      renderChartView(item);
+    };
+
+    function runBacktest() {
+      const rsiMax = parseFloat($("rsiSlider").value), maxHold = parseInt($("holdSlider").value, 10);
+      const trades = [], eqCurve = [{ eq: 100 }];
+      let inPos = false, eIdx = 0, eP = 0, stop = 0, eq = 100;
+      for (let i = 200; i < bars.length - 1; i++) {
+        if (!inPos) {
+          if (bars[i].close > indicators.sma200[i] && (indicators.rsi2[i]??99) < rsiMax && bars[i].close < (indicators.bbLower[i]??0)) {
+            inPos = true; eIdx = i+1; eP = bars[eIdx].open; stop = eP - 2.5*(indicators.atr14[i]||0);
+          }
+        } else {
+          const days = i - eIdx + 1; let rsn = null, xp = null;
+          if (bars[i].low <= stop) { rsn = "Stop"; xp = stop; }
+          else if (bars[i].close > indicators.sma5[i]) { rsn = "Target"; xp = bars[i].close; }
+          else if (days >= maxHold) { rsn = "Time"; xp = bars[i].close; }
+          if (rsn) {
+            const ret = ((xp - eP)/eP)*100 - 0.1; eq *= (1 + ret/100);
+            trades.push({ eDate: bars[eIdx].date, xDate: bars[i].date, rsn, ret });
+            eqCurve.push({ eq }); inPos = false;
+          }
+        }
+      }
+      return { trades, eqCurve };
+    }
+
+    function renderChartView(item) {
+      indicators = calcIndicators(bars);
+      backtestResult = runBacktest();
+      const rec = getRec(item, bars, indicators);
+      $("chartTitle").textContent = item.label;
+      $("chartRecBadge").textContent = rec.type;
+      $("chartMeta").textContent = `₹${rec.price.toFixed(2)} • RSI(2): ${rec.rsi.toFixed(1)} • ${rec.reason}`;
+
+      const t = backtestResult.trades;
+      const wins = t.filter(x => x.ret > 0), losses = t.filter(x => x.ret <= 0);
+      $("kpiWinRate").textContent = t.length ? ((wins.length/t.length)*100).toFixed(1)+"%" : "—";
+      $("kpiExp").textContent = t.length ? (t.reduce((a,b)=>a+b.ret,0)/t.length).toFixed(2)+"%" : "—";
+      const gw = wins.reduce((a,b)=>a+b.ret,0), gl = Math.abs(losses.reduce((a,b)=>a+b.ret,0));
+      $("kpiPF").textContent = t.length ? (gl===0?gw.toFixed(1):(gw/gl).toFixed(2)) : "—";
+      let pk=100, dd=0; backtestResult.eqCurve.forEach(p=>{if(p.eq>pk)pk=p.eq; dd=Math.max(dd,(pk-p.eq)/pk*100);});
+      $("kpiDD").textContent = "-"+dd.toFixed(1)+"%";
+
+      $("tradeLogBody").innerHTML = t.slice().reverse().slice(0,12).map(tr => `
+        <tr><td class="py-1 pr-2">${tr.eDate}</td><td class="py-1 pr-2">${tr.xDate}</td>
+        <td class="py-1 pr-2 text-slate-400">${tr.rsn}</td>
+        <td class="py-1 text-right ${tr.ret>=0?'text-emerald-400':'text-rose-400'}">${tr.ret>=0?'+':''}${tr.ret.toFixed(2)}%</td></tr>`).join("");
+      drawCharts();
+    }
+
+    function prep(c) {
+      const dpr = window.devicePixelRatio||1, r = c.getBoundingClientRect();
+      c.width = r.width*dpr; c.height = r.height*dpr;
+      const ctx = c.getContext("2d"); ctx.scale(dpr,dpr); return { ctx, w: r.width, h: r.height };
+    }
+    function drawCharts() {
+      const vis = Math.min(160, bars.length), st = Math.max(0, bars.length-vis), sl = bars.slice(st);
+      const { ctx, w, h } = prep($("mainChart")); ctx.clearRect(0,0,w,h);
+      let lo=Infinity, hi=-Infinity; sl.forEach((b,k)=>{const i=st+k; lo=Math.min(lo,b.low,indicators.bbLower[i]??b.low); hi=Math.max(hi,b.high,indicators.bbUpper[i]??b.high);});
+      const y = p => h-10-((p-lo)/(hi-lo||1))*(h-20), xs = w/sl.length;
+      sl.forEach((b,k)=>{
+        const x=k*xs+xs/2, up=b.close>=b.open; ctx.strokeStyle=ctx.fillStyle=up?"#10b981":"#f43f5e";
+        ctx.beginPath(); ctx.moveTo(x,y(b.high)); ctx.lineTo(x,y(b.low)); ctx.stroke();
+        ctx.fillRect(x-Math.max(1,xs*0.28), y(Math.max(b.open,b.close)), Math.max(2,xs*0.56), Math.max(1,Math.abs(y(b.open)-y(b.close))));
+      });
+      const dl=(a,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();let ok=0;sl.forEach((_,k)=>{const v=a[st+k];if(v!=null){const x=k*xs+xs/2;if(!ok){ctx.moveTo(x,y(v));ok=1;}else ctx.lineTo(x,y(v));}});ctx.stroke();};
+      dl(indicators.sma200,"#f59e0b",2); dl(indicators.sma5,"#a78bfa",1.2);
+
+      const rc = prep($("rsiChart")); rc.ctx.clearRect(0,0,rc.w,rc.h);
+      const ry = v => rc.h-6-(v/100)*(rc.h-12);
+      rc.ctx.strokeStyle="rgba(244,63,94,0.4)"; rc.ctx.setLineDash([4,4]); rc.ctx.beginPath(); rc.ctx.moveTo(0,ry(parseFloat($("rsiSlider").value))); rc.ctx.lineTo(rc.w,ry(parseFloat($("rsiSlider").value))); rc.ctx.stroke();
+      rc.ctx.setLineDash([]); rc.ctx.strokeStyle="#38bdf8"; rc.ctx.lineWidth=1.4; rc.ctx.beginPath();
+      sl.forEach((_,k)=>{const v=indicators.rsi2[st+k]??50,x=k*(rc.w/sl.length)+(rc.w/sl.length)/2; if(k===0)rc.ctx.moveTo(x,ry(v)); else rc.ctx.lineTo(x,ry(v));}); rc.ctx.stroke();
+
+      const ec = prep($("equityChart")); ec.ctx.clearRect(0,0,ec.w,ec.h);
+      const pts = backtestResult.eqCurve;
+      if (pts.length > 1) {
+        const mn=Math.min(...pts.map(p=>p.eq))*0.98, mx=Math.max(...pts.map(p=>p.eq))*1.02;
+        const ey=v=>ec.h-8-((v-mn)/(mx-mn||1))*(ec.h-16);
+        ec.ctx.strokeStyle="#10b981"; ec.ctx.lineWidth=2; ec.ctx.beginPath();
+        pts.forEach((p,i)=>{const x=(i/(pts.length-1))*ec.w; if(i===0)ec.ctx.moveTo(x,ey(p.eq)); else ec.ctx.lineTo(x,ey(p.eq));}); ec.ctx.stroke();
+      }
+    }
+
+    // Watchlist UI
+    window.setFilter = f => {
+      currentFilter = f;
+      ["tabAll","tabStock","tabMf"].forEach(id => $(id).className = "px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800");
+      $(f==="all"?"tabAll":f==="stock"?"tabStock":"tabMf").className = "px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+      renderWatchlist();
+    };
+    function renderWatchlist() {
+      $("wlCount").textContent = watchlist.length;
+      const list = watchlist.filter(x => currentFilter==="all" || x.type===currentFilter);
+      $("watchlistContainer").innerHTML = list.map(item => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/80 text-xs hover:border-emerald-500/40 cursor-pointer">
+          <div class="flex-1 truncate" onclick="openChart('${item.symbol.replace(/'/g,"\\'")}')">
+            <span class="font-medium text-white">${item.label}</span>
+            <span class="ml-1.5 text-[9px] uppercase text-slate-500">${item.type}</span>
+          </div>
+          <button onclick="removeSymbol('${item.symbol.replace(/'/g,"\\'")}')" class="text-slate-500 hover:text-rose-400 ml-2">&times;</button>
+        </div>`).join("");
+    }
+    window.removeSymbol = sym => {
+      if (watchlist.length <= 1) return;
+      watchlist = watchlist.filter(x => x.symbol !== sym);
+      localStorage.setItem(WL_KEY, JSON.stringify(watchlist)); renderWatchlist();
+    };
+    $("resetWlBtn").onclick = () => { watchlist = ZERODHA_DEFAULT; localStorage.setItem(WL_KEY, JSON.stringify(watchlist)); renderWatchlist(); };
+    $("addTickerBtn").onclick = () => {
+      const val = $("tickerInput").value.trim().toUpperCase(); if (!val) return;
+      watchlist.push({ symbol: val, type: /^\d{5,7}$/.test(val)?"mf":"stock", label: val.replace(".NS","") });
+      localStorage.setItem(WL_KEY, JSON.stringify(watchlist)); $("tickerInput").value = ""; renderWatchlist();
+    };
+    ["rsiSlider","holdSlider"].forEach(id => $(id).oninput = () => {
+      $("rsiVal").textContent = $("rsiSlider").value; $("holdVal").textContent = $("holdSlider").value;
+      if (bars.length) renderChartView(watchlist.find(x => x.symbol === activeSymbol) || watchlist[0]);
+    });
+    $("scanAllBtn").onclick = scanRecommendations;
+    window.addEventListener("resize", () => { if (!$("tab-chart").classList.contains("hidden") && bars.length) drawCharts(); });
+
+    updatePE(); renderWatchlist(); scanRecommendations();
+  </script>
+</body>
+</html>
