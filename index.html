@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f17" />
   <title>JDesk — Personal Trading & MF Terminal</title>
   <link rel="manifest" href="manifest.json" />
-  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -47,7 +47,6 @@
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <!-- Skip Link -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-600 focus:text-white focus:text-xs focus:font-semibold">
     Skip to main content
   </a>
@@ -70,7 +69,7 @@
         <button id="themeToggleBtn" aria-label="Toggle light and dark theme" class="min-h-[40px] min-w-[40px] px-2.5 rounded-xl surface-2 hover:border-emerald-500/50 flex items-center justify-center text-xs font-medium transition">
           <span id="themeIcon" aria-hidden="true">☀️</span>
         </button>
-        <button id="globalRefreshBtn" aria-label="Refresh signals" class="min-h-[40px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+        <button id="globalRefreshBtn" aria-label="Refresh signals and charts" class="min-h-[40px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Refresh</span>
         </button>
@@ -152,7 +151,7 @@
         </div>
       </div>
 
-      <!-- Segmented Bucket Switcher: My Portfolio | Market Discovery | Mutual Funds -->
+      <!-- Segmented Bucket Switcher -->
       <div class="surface rounded-2xl p-1.5 grid grid-cols-3 gap-1 text-xs font-semibold" role="tablist" aria-label="Signal categories">
         <button role="tab" aria-selected="true" onclick="setBucket('portfolio')" id="bkt-portfolio" class="min-h-[40px] rounded-xl bg-emerald-600 text-white transition">
           My Portfolio <span id="bktCnt-portfolio" class="opacity-80 tabular"></span>
@@ -165,12 +164,21 @@
         </button>
       </div>
 
-      <!-- Filter Pills -->
-      <div class="flex items-center justify-between gap-2 flex-wrap">
+      <!-- Filter Pills + Quick Search & Sort -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div id="filterPills" class="flex items-center gap-1.5 text-xs flex-wrap" role="group" aria-label="Filter signals"></div>
-        <button id="liveBrowserScanBtn" class="hidden min-h-[36px] px-3 rounded-xl surface-2 text-xs font-semibold text-emerald-500 hover:border-emerald-500/50">
-          ⚡ Run Live Browser Scan
-        </button>
+        <div class="flex items-center gap-2">
+          <input id="signalSearchInput" type="search" placeholder="Filter ticker…" aria-label="Filter signals by name" class="min-h-[36px] w-36 sm:w-44 surface rounded-xl px-3 text-xs placeholder:muted" />
+          <select id="signalSortSelect" aria-label="Sort signals" class="min-h-[36px] surface rounded-xl px-2.5 text-xs">
+            <option value="priority">Sort: Priority</option>
+            <option value="ai">Sort: AI Score</option>
+            <option value="rsi">Sort: Lowest RSI</option>
+            <option value="dd">Sort: 52W Dip</option>
+          </select>
+          <button id="liveBrowserScanBtn" class="hidden min-h-[36px] px-3 rounded-xl surface-2 text-xs font-semibold text-emerald-500 hover:border-emerald-500/50">
+            ⚡ Live Scan
+          </button>
+        </div>
       </div>
 
       <!-- Signals Grid -->
@@ -203,17 +211,51 @@
         </div>
       </div>
 
+      <!-- Synced AI + Position Sizer Strip (Stocks Only) -->
+      <div id="chartContextStrip" class="hidden grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Position Sizer -->
+        <div id="posSizerCard" class="surface rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider muted">Position Sizer (ATR Stop)</span>
+            <label class="flex items-center gap-1.5 text-xs muted">
+              <span>Risk ₹</span>
+              <input id="riskBudgetInput" type="number" step="500" min="500" value="2500" aria-label="Max risk per trade in Rupees" class="w-20 surface-2 rounded-lg px-2 py-1 text-xs font-mono tabular" />
+            </label>
+          </div>
+          <div id="posSizerOutput" class="grid grid-cols-3 gap-2 text-xs font-mono tabular">
+            <div class="surface-2 rounded-xl p-2"><div class="text-[10px] muted">Stop-Loss</div><div id="psStop" class="font-bold text-rose-500">—</div></div>
+            <div class="surface-2 rounded-xl p-2"><div class="text-[10px] muted">Qty</div><div id="psQty" class="font-bold text-emerald-500">—</div></div>
+            <div class="surface-2 rounded-xl p-2"><div class="text-[10px] muted">Capital</div><div id="psCap" class="font-bold">—</div></div>
+          </div>
+        </div>
+
+        <!-- Synced AI / Fundamentals Card -->
+        <div id="chartAiCard" class="surface rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider muted">Synced Intelligence</span>
+            <span id="chartAiScore" class="text-xs font-bold text-emerald-500">—</span>
+          </div>
+          <div id="chartAiBody" class="text-xs muted leading-relaxed">No AI note for this ticker yet.</div>
+          <div id="chartFundPills" class="flex flex-wrap gap-1.5 text-[10px] font-mono muted tabular"></div>
+        </div>
+      </div>
+
       <!-- TradingView Chart -->
       <div class="surface rounded-2xl p-3 flex flex-col gap-2">
         <div class="flex items-center justify-between px-1 text-xs muted flex-wrap gap-2">
-          <span>Interactive Chart (Pinch / Scroll to Zoom)</span>
+          <div class="flex items-center gap-1" role="group" aria-label="Chart timeframe">
+            <button onclick="setChartRange(65)" id="tf-65" class="px-2 py-1 rounded-lg surface-2 text-[11px] font-semibold">3M</button>
+            <button onclick="setChartRange(130)" id="tf-130" class="px-2 py-1 rounded-lg surface-2 text-[11px] font-semibold">6M</button>
+            <button onclick="setChartRange(252)" id="tf-252" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold">1Y</button>
+            <button onclick="setChartRange(0)" id="tf-0" class="px-2 py-1 rounded-lg surface-2 text-[11px] font-semibold">ALL</button>
+          </div>
           <div id="chartLegend" class="flex items-center gap-3 text-[11px]">
             <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-amber-500 inline-block"></span>SMA 200</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-violet-500 inline-block"></span>SMA 5</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-sky-500 inline-block"></span>BB Low</span>
           </div>
         </div>
-        <div id="tvChartContainer" class="w-full h-[340px] rounded-xl overflow-hidden" role="img" aria-label="Interactive price chart"></div>
+        <div id="tvChartContainer" class="w-full h-[350px] rounded-xl overflow-hidden" role="img" aria-label="Interactive price chart"></div>
       </div>
 
       <!-- Backtest KPIs -->
@@ -286,7 +328,7 @@
       <div class="surface rounded-2xl p-5 flex flex-col gap-4 max-w-xl">
         <div>
           <h2 class="text-sm font-bold">Backtest & Chart Strategy Parameters</h2>
-          <p class="text-xs muted mt-0.5">Adjusting these immediately recalculates your open Chart, Backtest KPIs, and any live browser scans.</p>
+          <p class="text-xs muted mt-0.5">Adjusting these immediately recalculates your open Chart, Backtest KPIs, and Position Sizer.</p>
         </div>
 
         <label class="flex items-center justify-between py-2 border-b border-[var(--border)] text-xs cursor-pointer">
@@ -318,7 +360,7 @@
         </label>
 
         <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-xs muted">Keyboard: <kbd class="px-1.5 py-0.5 rounded surface-2">1-4</kbd> tabs · <kbd class="px-1.5 py-0.5 rounded surface-2">/</kbd> search · <kbd class="px-1.5 py-0.5 rounded surface-2">R</kbd> refresh</span>
+          <span class="text-xs muted">Keys: <kbd class="px-1.5 py-0.5 rounded surface-2">1-4</kbd> tabs · <kbd class="px-1.5 py-0.5 rounded surface-2">/</kbd> search · <kbd class="px-1.5 py-0.5 rounded surface-2">R</kbd> refresh</span>
           <button id="clearCacheBtn" class="min-h-[38px] px-3.5 rounded-xl bg-rose-500/15 text-rose-500 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25">Clear Cache</button>
         </div>
       </div>
@@ -326,7 +368,7 @@
 
   </main>
 
-  <!-- Bottom Navigation Bar (44px+ touch targets) -->
+  <!-- Bottom Navigation Bar -->
   <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 surface border-x-0 border-b-0 px-2 py-1.5">
     <div role="tablist" class="max-w-md mx-auto grid grid-cols-4 gap-1 text-[11px] font-semibold">
       <button role="tab" aria-selected="true" aria-controls="view-signals" onclick="switchView('signals')" id="nav-signals" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-emerald-500">
@@ -354,14 +396,17 @@
 
     let watchlist = [];
     let signalsData = null;
+    let chartsJsonCache = null;
     let browserFallbackResults = [];
-    let activeBucket = "portfolio"; // 'portfolio' | 'discovery' | 'mf'
-    let signalFilter = "ACTIONABLE"; // 'ACTIONABLE' | 'BUY' | 'WATCH' | 'EXIT' | 'ALL' | 'SIP' | 'TRIM'
+    let activeBucket = "portfolio";
+    let signalFilter = "ACTIONABLE";
     let wlFilter = "all";
     let activeItem = null;
     let activeBars = [];
     let activeSig = null;
+    let activeChartRange = 252;
     let tvChart = null;
+    let chartResizeObs = null;
 
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
@@ -397,21 +442,30 @@
       if (view === "chart") {
         if (!activeItem && watchlist.length) openChart(watchlist[0].symbol);
         else if (tvChart) requestAnimationFrame(() => {
-          tvChart.applyOptions({ width: $("tvChartContainer").clientWidth });
-          tvChart.timeScale().fitContent();
+          const w = $("tvChartContainer").clientWidth;
+          if (w > 0) tvChart.applyOptions({ width: w });
+          applyChartRange();
         });
       }
     };
 
     document.addEventListener("keydown", e => {
-      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        if (e.key === "Escape") document.activeElement.blur();
+        return;
+      }
       if (e.key === "1") switchView("signals");
       else if (e.key === "2") switchView("chart");
       else if (e.key === "3") switchView("watchlist");
       else if (e.key === "4") switchView("settings");
       else if (e.key === "/") { e.preventDefault(); switchView("watchlist"); $("wlSearchInput").focus(); }
-      else if (e.key.toLowerCase() === "r") { sessionStorage.clear(); initApp(true); }
+      else if (e.key.toLowerCase() === "r") { resetAllCaches(); initApp(true); }
     });
+
+    function resetAllCaches() {
+      chartsJsonCache = null;
+      sessionStorage.clear();
+    }
 
     // ---------- Nifty 50 P/E Gauge ----------
     function updatePE(saveToStorage = true) {
@@ -438,7 +492,7 @@
     $("currentPeInput").oninput = () => updatePE(true);
     $("historicPeSelect").onchange = () => updatePE(false);
 
-    // ---------- Load Watchlist JSON (supports v3 & legacy schema) ----------
+    // ---------- Load Watchlist JSON ----------
     async function loadWatchlistJson() {
       try {
         const res = await fetch(`./watchlist.json?t=${Date.now()}`);
@@ -503,6 +557,11 @@
       }
     }
 
+    function findSyncedSignal(symbol) {
+      if (!signalsData) return null;
+      return [...(signalsData.portfolio || []), ...(signalsData.discovery || [])].find(x => x.symbol === symbol) || null;
+    }
+
     // ---------- Bucket & Filter Switching ----------
     window.setBucket = bucket => {
       activeBucket = bucket;
@@ -538,10 +597,12 @@
         }">${lbl}</button>`).join("");
     }
 
-    window.copyGttText = (encLabel, price, stop, ev) => {
+    window.copyGttText = (encLabel, price, stop, qty, ev) => {
       if (ev) ev.stopPropagation();
       const label = decodeURIComponent(encLabel);
-      const txt = `JDesk GTT | ${label} | Price: ₹${Number(price).toFixed(2)}${stop != null ? ` | Stop-Loss: ₹${Number(stop).toFixed(2)}` : ""}`;
+      const qtyPart = qty ? ` | Qty: ${qty}` : "";
+      const stopPart = stop != null ? ` | Stop-Loss: ₹${Number(stop).toFixed(2)}` : "";
+      const txt = `JDesk GTT | ${label} | Price: ₹${Number(price).toFixed(2)}${stopPart}${qtyPart}`;
       navigator.clipboard?.writeText(txt).then(() => showToast("GTT plan copied to clipboard"));
     };
 
@@ -574,7 +635,7 @@
         </div>` : "";
 
       const slHtml = r.stop != null
-        ? `<button onclick="copyGttText('${encLbl}', ${price}, ${Number(r.stop)}, event)" class="text-rose-500 hover:underline font-semibold">SL ₹${Number(r.stop).toFixed(1)}${r.risk_pct != null ? ` (-${Number(r.risk_pct).toFixed(1)}%)` : ""}</button>`
+        ? `<button onclick="copyGttText('${encLbl}', ${price}, ${Number(r.stop)}, null, event)" class="text-rose-500 hover:underline font-semibold">SL ₹${Number(r.stop).toFixed(1)}${r.risk_pct != null ? ` (-${Number(r.risk_pct).toFixed(1)}%)` : ""}</button>`
         : `<span class="text-emerald-500 font-semibold">Chart →</span>`;
 
       return `
@@ -617,6 +678,8 @@
 
     function renderBucket() {
       renderFilterPills();
+      const q = ($("signalSearchInput").value || "").trim().toLowerCase();
+      const sortBy = $("signalSortSelect").value;
 
       if (activeBucket === "mf") {
         $("summaryTitle").textContent = "Mutual Funds (3-Factor Engine)";
@@ -630,8 +693,9 @@
         $("cnt3").textContent = mfs.filter(x => x.signal === "TRIM").length;
 
         let list = signalFilter === "ALL" ? mfs : mfs.filter(x => x.signal === signalFilter);
+        if (q) list = list.filter(m => (m.label || "").toLowerCase().includes(q));
         const order = { BUY: 0, TRIM: 1, SIP: 2 };
-        list = [...list].sort((a, b) => (order[a.signal] ?? 9) - (order[b.signal] ?? 9));
+        list = [...list].sort((a, b) => sortBy === "dd" ? ((a.dd_52w ?? 0) - (b.dd_52w ?? 0)) : ((order[a.signal] ?? 9) - (order[b.signal] ?? 9)));
 
         $("signalsGrid").innerHTML = list.length
           ? list.map(renderMfCard).join("")
@@ -663,23 +727,34 @@
         : signalFilter === "ALL" ? raw
         : raw.filter(r => (r.signal || r.type) === signalFilter);
 
+      if (q) list = list.filter(r => (r.label || "").toLowerCase().includes(q) || (r.symbol || "").toLowerCase().includes(q));
+
       const ord = { BUY: 0, EXIT: 1, WATCH: 2, HOLD: 3 };
-      list = [...list].sort((a, b) => (ord[a.signal || a.type] ?? 9) - (ord[b.signal || b.type] ?? 9) || ((b.ai?.score || 0) - (a.ai?.score || 0)) || ((a.rsi2 ?? a.rsi ?? 50) - (b.rsi2 ?? b.rsi ?? 50)));
+      list = [...list].sort((a, b) => {
+        if (sortBy === "ai") return (b.ai?.score || 0) - (a.ai?.score || 0);
+        if (sortBy === "rsi") return (a.rsi2 ?? a.rsi ?? 50) - (b.rsi2 ?? b.rsi ?? 50);
+        if (sortBy === "dd") return (a.dist52 ?? 0) - (b.dist52 ?? 0);
+        return (ord[a.signal || a.type] ?? 9) - (ord[b.signal || b.type] ?? 9)
+          || ((b.ai?.score || 0) - (a.ai?.score || 0))
+          || ((a.rsi2 ?? a.rsi ?? 50) - (b.rsi2 ?? b.rsi ?? 50));
+      });
 
       if (!list.length) {
         $("signalsGrid").innerHTML = `
           <div class="surface rounded-2xl p-8 text-center col-span-full">
             <div class="text-sm font-semibold">${signalsData || browserFallbackResults.length ? "No setups match this filter right now" : "Waiting for first signals.json sync"}</div>
-            <p class="text-xs muted mt-1">${signalsData ? "Switch filter to All or check the Watchlist tab to inspect any ticker." : "Run your GitHub Action workflow once, or tap 'Run Live Browser Scan' above."}</p>
+            <p class="text-xs muted mt-1">${signalsData ? "Switch filter to All or clear search to inspect all tickers." : "Run your GitHub Action workflow once, or tap 'Live Scan' above."}</p>
           </div>`;
         return;
       }
 
       $("signalsGrid").innerHTML = list.map(renderStockCard).join("");
     }
+    $("signalSearchInput").oninput = renderBucket;
+    $("signalSortSelect").onchange = renderBucket;
 
-    // ---------- Multi-Proxy Live Data Fetcher (for Charts & Fallback Scan) ----------
-    async function fetchWithTimeout(url, ms = 7000) {
+    // ---------- Zero-CORS Data Fetcher (charts.json first, MFAPI for MFs) ----------
+    async function fetchWithTimeout(url, ms = 8000) {
       const ctrl = new AbortController();
       const id = setTimeout(() => ctrl.abort(), ms);
       try { const r = await fetch(url, { signal: ctrl.signal }); clearTimeout(id); return r; }
@@ -688,16 +763,28 @@
 
     function normalizeBars(arr) {
       const map = new Map();
-      arr.forEach(b => { if (b.date && Number.isFinite(b.close) && Number.isFinite(b.open)) map.set(b.date, b); });
+      arr.forEach(b => {
+        if (b.date && Number.isFinite(b.close) && Number.isFinite(b.open) && b.close > 0) map.set(b.date, b);
+      });
       return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    async function loadChartsJsonOnce() {
+      if (chartsJsonCache) return chartsJsonCache;
+      const cr = await fetchWithTimeout(`./charts.json?t=${Date.now()}`, 10000);
+      if (!cr.ok) throw new Error(`charts.json HTTP ${cr.status}`);
+      chartsJsonCache = await cr.json();
+      return chartsJsonCache;
     }
 
     async function fetchMarketData(item) {
       const cacheKey = "jdesk_c_" + item.symbol;
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed;
+        try {
+          const parsed = JSON.parse(cached);
+          if (Date.now() - parsed.ts < CACHE_TTL_MS && parsed.bars?.length >= 20) return parsed;
+        } catch {}
       }
 
       if (item.type === "mf") {
@@ -706,7 +793,7 @@
           if (!code) {
             const sr = await fetchWithTimeout(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(item.symbol)}`, 8000);
             const sj = await sr.json();
-            if (!sj.length) throw new Error();
+            if (!sj.length) throw new Error("MF not found");
             code = sj[0].schemeCode;
           }
           const res = await fetchWithTimeout(`https://api.mfapi.in/mf/${code}`, 8000);
@@ -716,19 +803,41 @@
             const nav = parseFloat(r.nav);
             return { date: `${yyyy}-${mm}-${dd}`, open: nav, high: nav, low: nav, close: nav, volume: 1e7 };
           }));
-          if (bars.length >= 200) {
+          if (bars.length >= 20) {
             const out = { bars, live: true, source: "MFAPI", ts: Date.now() };
             sessionStorage.setItem(cacheKey, JSON.stringify(out));
             return out;
           }
-        } catch {}
+        } catch (e) {
+          console.warn("MFAPI load failed:", e);
+        }
         return { bars: [], live: false, source: "Unavailable", ts: Date.now() };
       }
 
+      // 1. Primary: Instant Zero-CORS load from pre-synced charts.json
+      try {
+        const allCharts = await loadChartsJsonOnce();
+        const rows = allCharts?.[item.symbol];
+        if (Array.isArray(rows) && rows.length >= 20) {
+          const bars = normalizeBars(rows.map(r => ({
+            date: r[0], open: Number(r[1]), high: Number(r[2]), low: Number(r[3]), close: Number(r[4]), volume: 0
+          })));
+          if (bars.length >= 20) {
+            const out = { bars, live: true, source: "JDesk Sync", ts: Date.now() };
+            sessionStorage.setItem(cacheKey, JSON.stringify(out));
+            return out;
+          }
+        }
+        console.warn(`charts.json missing or short for ${item.symbol}:`, rows?.length);
+      } catch (e) {
+        console.warn("charts.json load failed:", e);
+      }
+
+      // 2. Fallback: Yahoo CORS proxies only if ticker isn't in charts.json
       const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=18mo&interval=1d`;
       const proxies = [
-        `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`
       ];
       for (const pUrl of proxies) {
         try {
@@ -742,7 +851,7 @@
             date: new Date(t * 1000).toISOString().slice(0, 10),
             open: q.open[i], high: q.high[i], low: q.low[i], close: q.close[i], volume: q.volume[i] || 0
           })));
-          if (bars.length >= 205) {
+          if (bars.length >= 20) {
             const out = { bars, live: true, source: "Yahoo Live", ts: Date.now() };
             sessionStorage.setItem(cacheKey, JSON.stringify(out));
             return out;
@@ -752,7 +861,7 @@
       return { bars: [], live: false, source: "Unavailable", ts: Date.now() };
     }
 
-    // ---------- Local Technicals & Backtest Engine (for Chart Tab) ----------
+    // ---------- Technicals & Backtest Engine ----------
     function computeIndicators(data) {
       const n = data.length;
       const sma200 = Array(n).fill(null), sma50 = Array(n).fill(null), sma5 = Array(n).fill(null);
@@ -817,7 +926,7 @@
       const p = getParams();
       const s200 = ind.sma200[i], s5 = ind.sma5[i], bbl = ind.bbLower[i], rsi = ind.rsi2[i] ?? 50, atr = ind.atr14[i] || c * 0.02;
       const trendOk = !p.useRegime || (s200 != null && c > s200);
-      const stop = c - p.atrMult * atr;
+      const stop = Math.max(0.01, c - p.atrMult * atr);
       const risk_pct = ((c - stop) / c) * 100;
 
       if (trendOk && rsi < p.rsiMax && bbl != null && c < bbl) {
@@ -826,10 +935,10 @@
       if (trendOk && rsi < p.rsiMax + 15) {
         return { signal: "WATCH", price: c, rsi, stop, risk_pct, reason: `Cooling off in uptrend — watch for RSI < ${p.rsiMax}` };
       }
-      if (s5 != null && c > s5 && bars[i - 1].close <= (ind.sma5[i - 1] ?? c) && rsi > 70) {
-        return { signal: "EXIT", price: c, rsi, stop: null, risk_pct: null, reason: `Rebounded above SMA(5) (₹${s5.toFixed(1)}) — profit target zone` };
+      if (i > 0 && s5 != null && c > s5 && bars[i - 1].close <= (ind.sma5[i - 1] ?? c) && rsi > 70) {
+        return { signal: "EXIT", price: c, rsi, stop, risk_pct, reason: `Rebounded above SMA(5) (₹${s5.toFixed(1)}) — profit target zone` };
       }
-      return { signal: "HOLD", price: c, rsi, stop: null, risk_pct: null, reason: trendOk ? "Uptrend — neutral range" : "Below SMA(200) — stay cautious" };
+      return { signal: "HOLD", price: c, rsi, stop, risk_pct, reason: trendOk ? "Uptrend — neutral range" : "Below SMA(200) — stay cautious" };
     }
 
     function runBacktest(bars, ind) {
@@ -837,7 +946,7 @@
       const trades = [];
       let inPos = false, eIdx = 0, eP = 0, stop = 0, eq = 100, peak = 100, maxDD = 0;
 
-      for (let i = 200; i < bars.length - 1; i++) {
+      for (let i = Math.min(200, Math.max(20, bars.length - 1)); i < bars.length - 1; i++) {
         if (!inPos) {
           const trendOk = !p.useRegime || (ind.sma200[i] != null && bars[i].close > ind.sma200[i]);
           if (trendOk && ind.rsi2[i] != null && ind.rsi2[i] < p.rsiMax && ind.bbLower[i] != null && bars[i].close < ind.bbLower[i]) {
@@ -862,7 +971,47 @@
       return { trades, maxDD };
     }
 
-    // Fallback Browser Scanner (only if user clicks it before signals.json exists)
+    // ---------- Position Sizer ----------
+    if (localStorage.getItem("jdesk_risk_inr")) $("riskBudgetInput").value = localStorage.getItem("jdesk_risk_inr");
+    function updatePositionSizer() {
+      if (!activeSig || !activeSig.stop || activeItem?.type === "mf") return;
+      const riskInr = Math.max(100, parseFloat($("riskBudgetInput").value) || 2500);
+      localStorage.setItem("jdesk_risk_inr", riskInr);
+      const riskPerShare = Math.max(0.05, activeSig.price - activeSig.stop);
+      const qty = Math.max(1, Math.floor(riskInr / riskPerShare));
+      const cap = qty * activeSig.price;
+      $("psStop").textContent = `₹${activeSig.stop.toFixed(1)} (-${activeSig.risk_pct.toFixed(1)}%)`;
+      $("psQty").textContent = `${qty} sh`;
+      $("psCap").textContent = `₹${Math.round(cap).toLocaleString("en-IN")}`;
+      activeSig._qty = qty;
+    }
+    $("riskBudgetInput").oninput = updatePositionSizer;
+
+    // ---------- Chart Timeframe ----------
+    window.setChartRange = barsCount => {
+      activeChartRange = barsCount;
+      [65, 130, 252, 0].forEach(n => {
+        const btn = $("tf-" + n);
+        if (!btn) return;
+        btn.className = n === barsCount
+          ? "px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold"
+          : "px-2 py-1 rounded-lg surface-2 text-[11px] font-semibold";
+      });
+      applyChartRange();
+    };
+
+    function applyChartRange() {
+      if (!tvChart || !activeBars.length) return;
+      if (!activeChartRange || activeBars.length <= activeChartRange) {
+        tvChart.timeScale().fitContent();
+      } else {
+        const from = activeBars[activeBars.length - activeChartRange].date;
+        const to = activeBars[activeBars.length - 1].date;
+        tvChart.timeScale().setVisibleRange({ from, to });
+      }
+    }
+
+    // Fallback Browser Scanner
     $("liveBrowserScanBtn").onclick = async () => {
       const stocks = watchlist.filter(x => x.bucket === "portfolio");
       browserFallbackResults = [];
@@ -873,7 +1022,7 @@
         await Promise.all(stocks.slice(i, i + 5).map(async item => {
           const res = await fetchMarketData(item);
           done++;
-          if (res.live && res.bars.length >= 205) {
+          if (res.live && res.bars.length >= 20) {
             const ind = computeIndicators(res.bars);
             const sig = evaluateLocalSignal(res.bars, ind, false);
             browserFallbackResults.push({ symbol: item.symbol, label: item.label, ...sig, rsi2: sig.rsi });
@@ -892,13 +1041,14 @@
       };
       switchView("chart");
       $("chartTitle").textContent = activeItem.label;
-      $("chartSubtitle").textContent = "Fetching live price history…";
+      $("chartSubtitle").textContent = "Loading price history…";
       $("chartFeedBadge").textContent = "Loading…";
 
       const res = await fetchMarketData(activeItem);
-      if (!res.live || res.bars.length < 200) {
-        $("chartSubtitle").textContent = "Live feed temporarily busy. Tap Refresh in a moment.";
+      if (!res.live || res.bars.length < 20) {
+        $("chartSubtitle").textContent = "Chart data not found in charts.json yet. Run JDesk Daily Scanner or tap Refresh.";
         $("chartFeedBadge").textContent = "Unavailable";
+        $("chartContextStrip").classList.add("hidden");
         return;
       }
 
@@ -925,6 +1075,27 @@
       }`;
       $("copyGttBtn").classList.toggle("hidden", isMf);
       $("backtestSection").classList.toggle("hidden", isMf);
+      $("chartContextStrip").classList.toggle("hidden", isMf);
+      $("chartContextStrip").classList.toggle("grid", !isMf);
+
+      if (!isMf) {
+        updatePositionSizer();
+        const synced = findSyncedSignal(activeItem.symbol);
+        if (synced?.ai?.score) {
+          $("chartAiScore").textContent = `🤖 ${synced.ai.score}/10`;
+          $("chartAiBody").innerHTML = `${synced.ai.bull ? `<div><strong>Bull:</strong> ${esc(synced.ai.bull)}</div>` : ""}${synced.ai.risk ? `<div class="muted mt-0.5"><strong>Risk:</strong> ${esc(synced.ai.risk)}</div>` : ""}`;
+        } else {
+          $("chartAiScore").textContent = synced ? synced.signal : "Local";
+          $("chartAiBody").textContent = synced ? synced.reason : "AI conviction runs automatically on BUY triggers.";
+        }
+        $("chartFundPills").innerHTML = synced ? [
+          synced.adx != null ? `<span class="px-1.5 py-0.5 rounded surface-2">ADX ${Number(synced.adx).toFixed(0)}</span>` : "",
+          synced.rvol != null ? `<span class="px-1.5 py-0.5 rounded surface-2">RVOL ${Number(synced.rvol).toFixed(1)}x</span>` : "",
+          synced.dist52 != null ? `<span class="px-1.5 py-0.5 rounded surface-2">52W ${Number(synced.dist52).toFixed(1)}%</span>` : "",
+          synced.fundamentals?.roe != null ? `<span class="px-1.5 py-0.5 rounded surface-2">ROE ${synced.fundamentals.roe}%</span>` : "",
+          synced.fundamentals?.de != null ? `<span class="px-1.5 py-0.5 rounded surface-2">D/E ${synced.fundamentals.de}</span>` : ""
+        ].filter(Boolean).join("") : "";
+      }
 
       let trades = [];
       if (!isMf) {
@@ -954,13 +1125,14 @@
         : `<span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-amber-500 inline-block"></span>SMA 200</span><span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-violet-500 inline-block"></span>SMA 5</span><span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-sky-500 inline-block"></span>BB Low</span>`;
 
       const container = $("tvChartContainer");
+      if (chartResizeObs) { chartResizeObs.disconnect(); chartResizeObs = null; }
       if (tvChart) { tvChart.remove(); tvChart = null; }
       container.innerHTML = "";
 
       const isDark = document.documentElement.classList.contains("dark");
       tvChart = LightweightCharts.createChart(container, {
         width: container.clientWidth || 340,
-        height: 340,
+        height: 350,
         layout: { background: { color: isDark ? "#111827" : "#ffffff" }, textColor: isDark ? "#94a3b8" : "#475569" },
         grid: { vertLines: { color: isDark ? "rgba(51,65,85,0.25)" : "rgba(226,232,240,0.8)" }, horzLines: { color: isDark ? "rgba(51,65,85,0.25)" : "rgba(226,232,240,0.8)" } },
         rightPriceScale: { borderColor: isDark ? "#1f2937" : "#e2e8f0" },
@@ -997,11 +1169,18 @@
         markers.sort((a, b) => a.time.localeCompare(b.time));
         candles.setMarkers(markers);
       }
-      tvChart.timeScale().fitContent();
+
+      applyChartRange();
+      if ("ResizeObserver" in window) {
+        chartResizeObs = new ResizeObserver(() => {
+          if (tvChart && container.clientWidth > 0) tvChart.applyOptions({ width: container.clientWidth });
+        });
+        chartResizeObs.observe(container);
+      }
     }
 
     $("copyGttBtn").onclick = () => {
-      if (activeItem && activeSig) copyGttText(encodeURIComponent(activeItem.label), activeSig.price, activeSig.stop);
+      if (activeItem && activeSig) copyGttText(encodeURIComponent(activeItem.label), activeSig.price, activeSig.stop, activeSig._qty);
     };
 
     // ---------- Watchlist UI ----------
@@ -1046,13 +1225,12 @@
       updatePE(false);
       await loadWatchlistJson();
       const ok = await loadSignalsJson();
-      if (notify) showToast(ok ? "Signals refreshed" : "Watchlist reloaded");
+      if (notify) showToast(ok ? "Signals & charts refreshed" : "Watchlist reloaded");
     }
 
-    $("globalRefreshBtn").onclick = () => { sessionStorage.clear(); initApp(true); };
-    $("reloadJsonBtn").onclick = () => { sessionStorage.clear(); initApp(true); };
-    $("clearCacheBtn").onclick = () => { sessionStorage.clear(); showToast("Cache cleared"); };
-    window.addEventListener("resize", () => { if (tvChart) tvChart.applyOptions({ width: $("tvChartContainer").clientWidth }); });
+    $("globalRefreshBtn").onclick = () => { resetAllCaches(); initApp(true); };
+    $("reloadJsonBtn").onclick = () => { resetAllCaches(); initApp(true); };
+    $("clearCacheBtn").onclick = () => { resetAllCaches(); showToast("Cache cleared"); };
 
     initApp(false);
   </script>
