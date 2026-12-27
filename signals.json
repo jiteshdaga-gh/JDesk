@@ -1,5 +1,5 @@
 {
-  "updated_ist": "27 Dec 2026, 12:33 PM IST",
+  "updated_ist": "27 Dec 2026, 12:56 PM IST",
   "nifty_regime": "BULLISH",
   "nifty_pe": 20.59,
   "historic_pe": 21.84,
@@ -20,12 +20,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-21.7% below 200-DMA \u20b9525.4, W-RSI 35). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-21.7% below 200-DMA \u20b9525.4, W-RSI 30). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 456.34,
         "sma200": 525.41
       },
       "rsi2": 41.2,
-      "weekly_rsi": 35.2,
+      "weekly_rsi": 29.7,
       "z_score": -1.71,
       "vs200": -21.7,
       "adx": 27.6,
@@ -33,11 +33,21 @@
       "dist52": -36.6,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 11.4,
+        "de": 0.13,
+        "pe": 24.39,
+        "rev_g": 4.9,
+        "eg": 8.5,
+        "op_margin": 25.0,
+        "net_margin": 23.2,
+        "sector": "Real Estate",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 3,
-        "bull": "Deep value potential after sharp correction",
-        "risk": "Weak momentum, trading well below 200D MA"
+        "score": 4,
+        "bull": "Low debt and solid margins support fundamental value despite weak technicals.",
+        "risk": "Weak momentum, negative 200D position, and slowing revenue growth threaten outlook."
       }
     },
     {
@@ -54,12 +64,12 @@
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+3.7% vs 200-DMA), pulled back to support (50-DMA \u20b915152.0, Z +0.2\u03c3, W-RSI 50). Good staggered add.",
+        "reason": "Core accumulation zone: primary uptrend intact (+3.7% vs 200-DMA), pulled back to support (50-DMA \u20b915152.0, Z +0.2\u03c3, W-RSI 49). Good staggered add.",
         "support": 15151.98,
         "sma200": 14423.51
       },
       "rsi2": 13.9,
-      "weekly_rsi": 50.3,
+      "weekly_rsi": 49.4,
       "z_score": 0.22,
       "vs200": 3.7,
       "adx": 17.8,
@@ -67,11 +77,21 @@
       "dist52": -22.3,
       "stop": 13327.37,
       "risk_pct": 10.9,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 20.6,
+        "de": 0.12,
+        "pe": 44.07,
+        "rev_g": 21.3,
+        "eg": 75.5,
+        "op_margin": 8.8,
+        "net_margin": 5.4,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
         "score": 7,
-        "bull": "Strong LT trend, short-term oversold dip",
-        "risk": "Correction from 52-week highs persists"
+        "bull": "Strong earnings growth and ROE match positive long-term technical structure.",
+        "risk": "High valuation and moderate weekly RSI signal potential near-term consolidation risks."
       }
     },
     {
@@ -93,7 +113,7 @@
         "sma200": 1230.23
       },
       "rsi2": 19.9,
-      "weekly_rsi": 46.5,
+      "weekly_rsi": 45.8,
       "z_score": -0.92,
       "vs200": -9.0,
       "adx": 29.6,
@@ -101,11 +121,21 @@
       "dist52": -29.7,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 11.2,
+        "de": 0.0,
+        "pe": 84.01,
+        "rev_g": 45.1,
+        "eg": -14.9,
+        "op_margin": 5.6,
+        "net_margin": 14.9,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
         "score": 4,
-        "bull": "Defence sector structural tailwinds",
-        "risk": "Below 200D MA with weak short-term momentum"
+        "bull": "Robust revenue growth highlights strong underlying demand despite declining earnings.",
+        "risk": "Expensive P/E and weak long-term technical exit signal elevate downside risks."
       }
     },
     {
@@ -122,12 +152,12 @@
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+0.2% vs 200-DMA), pulled back to support (50-DMA \u20b9399.4, Z +0.0\u03c3, W-RSI 52). Good staggered add.",
+        "reason": "Core accumulation zone: primary uptrend intact (+0.2% vs 200-DMA), pulled back to support (50-DMA \u20b9399.4, Z +0.0\u03c3, W-RSI 54). Good staggered add.",
         "support": 399.45,
         "sma200": 411.43
       },
       "rsi2": 6.6,
-      "weekly_rsi": 52.5,
+      "weekly_rsi": 53.7,
       "z_score": 0.05,
       "vs200": 0.2,
       "adx": 21.1,
@@ -135,11 +165,21 @@
       "dist52": -12.9,
       "stop": 389.26,
       "risk_pct": 5.6,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 26.7,
+        "de": 0.0,
+        "pe": 47.13,
+        "rev_g": 26.5,
+        "eg": 19.9,
+        "op_margin": 26.3,
+        "net_margin": 21.2,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 7,
-        "bull": "Strong core fundamentals and near 200D support",
-        "risk": "Short-term oversold conditions require caution"
+        "score": 8,
+        "bull": "High ROE and strong margins back solid breakout above 200-day average.",
+        "risk": "Demanding valuation multiple leaves little room for operational execution errors."
       }
     },
     {
@@ -169,11 +209,21 @@
       "dist52": -19.8,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 6.7,
+        "de": 0.68,
+        "pe": 128.91,
+        "rev_g": 20.8,
+        "eg": -7.8,
+        "op_margin": 10.7,
+        "net_margin": 3.7,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
         "score": 5,
-        "bull": "Strong cyclical growth outlook",
-        "risk": "Trading below 200D average with weak momentum"
+        "bull": "Steady revenue expansion provides a cushion amid mixed technical indicators.",
+        "risk": "Rich valuation and lower return on equity constrain near-term upside potential."
       }
     },
     {
@@ -195,7 +245,7 @@
         "sma200": 390.73
       },
       "rsi2": 54.7,
-      "weekly_rsi": 61.6,
+      "weekly_rsi": 60.1,
       "z_score": 1.06,
       "vs200": 15.6,
       "adx": 8.9,
@@ -203,11 +253,21 @@
       "dist52": -2.7,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 11.3,
+        "de": 0.22,
+        "pe": 54.61,
+        "rev_g": 27.2,
+        "eg": 118.5,
+        "op_margin": 8.4,
+        "net_margin": 7.6,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
         "score": 6,
-        "bull": "Positive momentum, trading above 200D MA",
-        "risk": "Approaching resistance levels near highs"
+        "bull": "Exceptional earnings growth and strong momentum above 200D average.",
+        "risk": "Moderate margins and stretched technical valuations increase correction risks."
       }
     },
     {
@@ -229,7 +289,7 @@
         "sma200": 1647.32
       },
       "rsi2": 6.9,
-      "weekly_rsi": 48.3,
+      "weekly_rsi": 48.8,
       "z_score": -0.27,
       "vs200": -2.0,
       "adx": 23.4,
@@ -237,11 +297,21 @@
       "dist52": -20.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 16.2,
+        "de": 0.22,
+        "pe": 61.27,
+        "rev_g": 21.0,
+        "eg": 25.6,
+        "op_margin": 5.2,
+        "net_margin": 4.0,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
         "score": 5,
-        "bull": "Strong seasonal demand expectations",
-        "risk": "Short-term momentum severely depressed"
+        "bull": "Consistent earnings growth drives fundamental appeal despite neutral technical trend.",
+        "risk": "High P/E multiple and thin net margins heighten sensitivity to downturns."
       }
     },
     {
@@ -258,12 +328,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-22.9% below 200-DMA \u20b91381.8, W-RSI 36). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-22.9% below 200-DMA \u20b91381.8, W-RSI 31). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 1152.42,
         "sma200": 1381.81
       },
       "rsi2": 0.2,
-      "weekly_rsi": 35.5,
+      "weekly_rsi": 31.1,
       "z_score": -1.89,
       "vs200": -22.9,
       "adx": 15.2,
@@ -271,11 +341,21 @@
       "dist52": -42.2,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 10.7,
+        "de": 0.39,
+        "pe": 44.73,
+        "rev_g": 11.7,
+        "eg": -50.1,
+        "op_margin": 17.0,
+        "net_margin": 12.1,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 2,
-        "bull": "Order book visibility remains robust",
-        "risk": "Severe downtrend, heavy losses vs 200D MA"
+        "score": 3,
+        "bull": "Decent operating margins offer operational stability amid heavy bearish momentum.",
+        "risk": "Sharp drop in earnings and poor 200D relative performance signal caution."
       }
     },
     {
@@ -305,11 +385,21 @@
       "dist52": -17.5,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 7.3,
+        "de": 0.12,
+        "pe": 33.15,
+        "rev_g": 21.2,
+        "eg": 66.8,
+        "op_margin": 7.9,
+        "net_margin": 5.3,
+        "sector": "Consumer Cyclical",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 8,
-        "bull": "Strong LT uptrend with positive 200D variance",
-        "risk": "Extremely overbought short-term RSI signals pullback"
+        "score": 7,
+        "bull": "Accelerating earnings growth and positive trend above 200-day moving average.",
+        "risk": "Low return on equity and thin net margins limit aggressive expansion."
       }
     },
     {
@@ -326,12 +416,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-14.7% below 200-DMA \u20b9120.5, W-RSI 37). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-14.7% below 200-DMA \u20b9120.5, W-RSI 33). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 110.23,
         "sma200": 120.5
       },
       "rsi2": 72.9,
-      "weekly_rsi": 37.3,
+      "weekly_rsi": 32.6,
       "z_score": -2.17,
       "vs200": -14.7,
       "adx": 34.0,
@@ -339,11 +429,21 @@
       "dist52": -30.6,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": null,
+        "de": null,
+        "pe": null,
+        "rev_g": null,
+        "eg": null,
+        "op_margin": null,
+        "net_margin": null,
+        "sector": "",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 3,
-        "bull": "Safe haven asset class for long term",
-        "risk": "Significantly below 200D MA with negative Z-score"
+        "score": 4,
+        "bull": "Serves as a hedge asset despite lagging short and long-term moving averages.",
+        "risk": "Oversold weekly RSI and negative relative performance indicate ongoing capital outflow."
       }
     },
     {
@@ -365,7 +465,7 @@
         "sma200": 4625.03
       },
       "rsi2": 33.9,
-      "weekly_rsi": 67.0,
+      "weekly_rsi": 69.6,
       "z_score": 2.32,
       "vs200": 22.8,
       "adx": 37.6,
@@ -373,11 +473,21 @@
       "dist52": -4.8,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 23.6,
+        "de": 0.0,
+        "pe": 39.95,
+        "rev_g": 14.9,
+        "eg": 15.9,
+        "op_margin": 20.7,
+        "net_margin": 27.6,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
         "score": 7,
-        "bull": "Robust defence sector leader with strong 200D base",
-        "risk": "Short-term momentum cooling off rapidly"
+        "bull": "High ROE and robust margins align with strong outperformance above 200D.",
+        "risk": "Overbought weekly RSI conditions hint at potential near-term price corrections."
       }
     },
     {
@@ -399,7 +509,7 @@
         "sma200": 772.93
       },
       "rsi2": 3.7,
-      "weekly_rsi": 62.5,
+      "weekly_rsi": 61.8,
       "z_score": 1.64,
       "vs200": 11.2,
       "adx": 31.2,
@@ -407,11 +517,21 @@
       "dist52": -14.6,
       "stop": 819.02,
       "risk_pct": 4.7,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 11.0,
+        "de": null,
+        "pe": 18.79,
+        "rev_g": 80.8,
+        "eg": 21.3,
+        "op_margin": 36.6,
+        "net_margin": 26.5,
+        "sector": "Financial Services",
+        "quality_ok": false
+      },
       "ai": {
         "score": 8,
-        "bull": "Strong structural position above 200D MA",
-        "risk": "Extremely oversold short-term conditions warrant caution"
+        "bull": "Massive revenue surge and strong profitability support an attractive long-term entry.",
+        "risk": "Moderate return metrics and elevated short-term valuation call for selective monitoring."
       }
     },
     {
@@ -433,7 +553,7 @@
         "sma200": 1394.54
       },
       "rsi2": 50.6,
-      "weekly_rsi": 68.2,
+      "weekly_rsi": 70.0,
       "z_score": 1.91,
       "vs200": 16.9,
       "adx": 35.4,
@@ -441,11 +561,21 @@
       "dist52": -3.3,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 16.5,
+        "de": null,
+        "pe": 20.02,
+        "rev_g": 15.8,
+        "eg": 22.1,
+        "op_margin": 30.0,
+        "net_margin": 27.8,
+        "sector": "Financial Services",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 8,
-        "bull": "Consistent outperformer, strong above 200D MA",
-        "risk": "Broad market volatility could trigger consolidation"
+        "score": 7,
+        "bull": "Solid ROE and consistent net margins back strong technical trend continuation.",
+        "risk": "Overbought weekly RSI levels suggest limited immediate upside without consolidation."
       }
     },
     {
@@ -462,12 +592,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-13.2% below 200-DMA \u20b912.5, W-RSI 40). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-13.2% below 200-DMA \u20b912.5, W-RSI 38). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 11.94,
         "sma200": 12.48
       },
       "rsi2": 15.3,
-      "weekly_rsi": 39.6,
+      "weekly_rsi": 38.3,
       "z_score": -0.89,
       "vs200": -13.2,
       "adx": 29.1,
@@ -475,11 +605,21 @@
       "dist52": -31.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": null,
+        "de": null,
+        "pe": 3.18,
+        "rev_g": 6.3,
+        "eg": null,
+        "op_margin": -5.4,
+        "net_margin": 80.1,
+        "sector": "Communication Services",
+        "quality_ok": true
+      },
       "ai": {
         "score": 2,
-        "bull": "Low absolute price attracts speculative buying",
-        "risk": "Persistent structural weakness and LT downtrend"
+        "bull": "Low valuation multiple attracts speculative interest during periodic market bounces.",
+        "risk": "Negative operating margins and weak technical trend signify severe financial distress."
       }
     },
     {
@@ -501,7 +641,7 @@
         "sma200": 77.12
       },
       "rsi2": 18.7,
-      "weekly_rsi": 49.8,
+      "weekly_rsi": 50.0,
       "z_score": 0.38,
       "vs200": 3.9,
       "adx": 25.7,
@@ -509,11 +649,21 @@
       "dist52": -10.6,
       "stop": 74.44,
       "risk_pct": 7.1,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 6.3,
+        "de": null,
+        "pe": 23.23,
+        "rev_g": 32.5,
+        "eg": 245.7,
+        "op_margin": 13.7,
+        "net_margin": 11.1,
+        "sector": "Financial Services",
+        "quality_ok": false
+      },
       "ai": {
         "score": 6,
-        "bull": "Good LT value near 200D MA support",
-        "risk": "Short-term weakness and sluggish momentum"
+        "bull": "Massive earnings turnaround and steady long-term accumulation trend show promise.",
+        "risk": "Low return on equity and modest margins weigh on medium-term stability."
       }
     },
     {
@@ -535,7 +685,7 @@
         "sma200": 286.8
       },
       "rsi2": 15.4,
-      "weekly_rsi": 53.9,
+      "weekly_rsi": 54.1,
       "z_score": 0.58,
       "vs200": 3.4,
       "adx": 20.3,
@@ -543,11 +693,21 @@
       "dist52": -27.6,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 26.8,
+        "de": 0.01,
+        "pe": 19.64,
+        "rev_g": 3.9,
+        "eg": -18.8,
+        "op_margin": 29.6,
+        "net_margin": 24.4,
+        "sector": "Consumer Defensive",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 7,
-        "bull": "Oversold daily RSI offers a strong short-term mean-reversion buying opportunity.",
-        "risk": "Weak 52-week performance indicates persistent broader structural selling pressure."
+        "score": 6,
+        "bull": "Strong debt-free balance sheet and high ROE compensate for negative earnings growth.",
+        "risk": "Weak momentum with 52W drop and negative earnings growth present near-term headwinds."
       }
     },
     {
@@ -569,7 +729,7 @@
         "sma200": 166.45
       },
       "rsi2": 18.8,
-      "weekly_rsi": 63.1,
+      "weekly_rsi": 63.0,
       "z_score": 2.04,
       "vs200": 17.6,
       "adx": 50.2,
@@ -577,11 +737,21 @@
       "dist52": -5.6,
       "stop": 181.95,
       "risk_pct": 7.1,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 8.2,
+        "de": 0.01,
+        "pe": 43.82,
+        "rev_g": 25.6,
+        "eg": 50.0,
+        "op_margin": 25.6,
+        "net_margin": 20.8,
+        "sector": "Consumer Cyclical",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 6,
-        "bull": "Trading well above its 200-day average, showing solid medium-term strength.",
-        "risk": "Deeply oversold short-term momentum signals potential for near-term consolidation."
+        "score": 5,
+        "bull": "Robust top-line and profit growth supported by solid operating margins.",
+        "risk": "Elevated P/E valuation and modest ROE limit aggressive accumulation despite good trends."
       }
     },
     {
@@ -598,12 +768,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-30.7% below 200-DMA \u20b9447.0, W-RSI 28). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-30.7% below 200-DMA \u20b9447.0, W-RSI 32). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 317.4,
         "sma200": 446.98
       },
       "rsi2": 53.2,
-      "weekly_rsi": 28.3,
+      "weekly_rsi": 31.8,
       "z_score": -1.47,
       "vs200": -30.7,
       "adx": 21.3,
@@ -611,11 +781,21 @@
       "dist52": -59.5,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 7.2,
+        "de": 1.04,
+        "pe": 19.5,
+        "rev_g": -10.2,
+        "eg": -81.5,
+        "op_margin": 5.2,
+        "net_margin": 1.8,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 3,
-        "bull": "Modest short-term swing recovery amidst severe intermediate weakness.",
-        "risk": "Massive 52-week loss and weak weekly RSI point to structural decline."
+        "score": 2,
+        "bull": "Negligible positive factors; oversold RSI offers occasional bounce potential.",
+        "risk": "Collapsing earnings, weak margins, high debt, and severe downtrend signal deep trouble."
       }
     },
     {
@@ -637,7 +817,7 @@
         "sma200": 3950.96
       },
       "rsi2": 17.7,
-      "weekly_rsi": 59.7,
+      "weekly_rsi": 59.0,
       "z_score": 1.37,
       "vs200": 6.8,
       "adx": 37.5,
@@ -645,11 +825,21 @@
       "dist52": -5.0,
       "stop": 4036.39,
       "risk_pct": 4.4,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 17.9,
+        "de": 1.05,
+        "pe": 32.51,
+        "rev_g": 16.9,
+        "eg": 32.5,
+        "op_margin": 10.5,
+        "net_margin": 5.8,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 6,
-        "bull": "Healthy positioning above 200-day moving average keeps core long-term outlook intact.",
-        "risk": "Extremely low short-term RSI signals acute downward momentum pressure."
+        "score": 7,
+        "bull": "Healthy earnings growth and solid ROE with steady medium-term price resilience.",
+        "risk": "Moderate margins and high leverage combined with steep valuation require cautious entry."
       }
     },
     {
@@ -666,12 +856,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-17.2% below 200-DMA \u20b92984.5, W-RSI 41). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-17.2% below 200-DMA \u20b92984.5, W-RSI 39). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 2572.02,
         "sma200": 2984.45
       },
       "rsi2": 75.7,
-      "weekly_rsi": 41.4,
+      "weekly_rsi": 38.7,
       "z_score": -1.54,
       "vs200": -17.2,
       "adx": 20.6,
@@ -679,11 +869,21 @@
       "dist52": -40.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 31.6,
+        "de": 4.01,
+        "pe": 8.14,
+        "rev_g": 28.8,
+        "eg": 34.1,
+        "op_margin": 73.7,
+        "net_margin": 54.1,
+        "sector": "Financial Services",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 4,
-        "bull": "Sharp short-term bounce driven by extreme daily oversold conditions.",
-        "risk": "Poor relative performance against 200-day average justifies exit stance."
+        "score": 6,
+        "bull": "Exceptional ROE, massive operating margins, and strong financial growth despite low price.",
+        "risk": "High debt-equity ratio and bearish technical breakdown pose considerable downside risks."
       }
     },
     {
@@ -700,12 +900,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-19.6% below 200-DMA \u20b9362.6, W-RSI 38). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-19.6% below 200-DMA \u20b9362.6, W-RSI 37). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 310.5,
         "sma200": 362.62
       },
       "rsi2": 12.2,
-      "weekly_rsi": 38.4,
+      "weekly_rsi": 37.4,
       "z_score": -1.75,
       "vs200": -19.6,
       "adx": 14.1,
@@ -713,11 +913,21 @@
       "dist52": -34.5,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 32.0,
+        "de": 0.0,
+        "pe": 7.49,
+        "rev_g": 26.3,
+        "eg": 28.2,
+        "op_margin": 43.5,
+        "net_margin": 35.0,
+        "sector": "Basic Materials",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 3,
-        "bull": "Oversold daily momentum opens doors for brief relief rallies.",
-        "risk": "Significantly lagging the 200-day average with negative long-term trend."
+        "score": 5,
+        "bull": "Debt-free status with stellar ROE, high margins, and solid earnings expansion.",
+        "risk": "Heavy correction below 200D moving average suggests prolonged technical weakness."
       }
     },
     {
@@ -739,7 +949,7 @@
         "sma200": 4318.18
       },
       "rsi2": 6.0,
-      "weekly_rsi": 49.0,
+      "weekly_rsi": 47.9,
       "z_score": -0.07,
       "vs200": -1.0,
       "adx": 13.9,
@@ -747,11 +957,21 @@
       "dist52": -26.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 27.3,
+        "de": 0.16,
+        "pe": 68.34,
+        "rev_g": 335.7,
+        "eg": 324.1,
+        "op_margin": 13.5,
+        "net_margin": 9.8,
+        "sector": "Technology",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 5,
-        "bull": "Price remains close to its 200-day moving average benchmark.",
-        "risk": "Collapsing short-term RSI to 6 reflects heavy immediate selling pressure."
+        "score": 6,
+        "bull": "Explosive triple-digit revenue and earnings growth with high ROE support future potential.",
+        "risk": "Rich P/E valuation and weak technical consolidation near the 200D line."
       }
     },
     {
@@ -773,7 +993,7 @@
         "sma200": 457.96
       },
       "rsi2": 27.7,
-      "weekly_rsi": 39.3,
+      "weekly_rsi": 38.6,
       "z_score": -1.66,
       "vs200": -9.1,
       "adx": 24.1,
@@ -781,11 +1001,21 @@
       "dist52": -21.6,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 15.8,
+        "de": 0.59,
+        "pe": 7.41,
+        "rev_g": 37.4,
+        "eg": 61.6,
+        "op_margin": 32.4,
+        "net_margin": 22.2,
+        "sector": "Energy",
+        "quality_ok": true
+      },
       "ai": {
         "score": 4,
-        "bull": "Approaching oversold territory on daily timeframes could trigger minor bounces.",
-        "risk": "Consistently trading below the 200-day moving average signals persistent weakness."
+        "bull": "Attractive low valuation and strong earnings momentum backed by healthy margins.",
+        "risk": "Trading below 200D moving average with declining relative strength indicates persistent selling."
       }
     },
     {
@@ -807,7 +1037,7 @@
         "sma200": 248.4
       },
       "rsi2": 29.2,
-      "weekly_rsi": 35.4,
+      "weekly_rsi": 35.2,
       "z_score": -1.3,
       "vs200": -12.8,
       "adx": 27.5,
@@ -815,11 +1045,21 @@
       "dist52": -29.6,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 12.1,
+        "de": 0.42,
+        "pe": 5.48,
+        "rev_g": 25.6,
+        "eg": 55.1,
+        "op_margin": 9.5,
+        "net_margin": 7.2,
+        "sector": "Energy",
+        "quality_ok": true
+      },
       "ai": {
         "score": 4,
-        "bull": "Low RSI offers modest potential for a short-lived technical pullback.",
-        "risk": "Weak medium-term trend below the 200-day average supports exiting."
+        "bull": "Extremely low P/E valuation paired with solid double-digit earnings growth.",
+        "risk": "Weak technical indicators and downward trend outweigh the fundamental value appeal."
       }
     },
     {
@@ -836,12 +1076,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-5.9% below 200-DMA \u20b927.0, W-RSI 48). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-5.9% below 200-DMA \u20b927.0, W-RSI 47). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 24.65,
         "sma200": 26.98
       },
       "rsi2": 65.0,
-      "weekly_rsi": 47.5,
+      "weekly_rsi": 46.8,
       "z_score": -0.62,
       "vs200": -5.9,
       "adx": 26.1,
@@ -849,11 +1089,21 @@
       "dist52": -29.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 7.0,
+        "de": 0.29,
+        "pe": 8.65,
+        "rev_g": 0.2,
+        "eg": 2.5,
+        "op_margin": 11.6,
+        "net_margin": 5.8,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 4,
-        "bull": "Stable momentum holding near moving averages with neutral weekly posture.",
-        "risk": "Substantial 52-week drawdown highlights weak underlying fundamental strength."
+        "score": 3,
+        "bull": "Cheap valuation and stable margins offer speculative multi-bagger potential on breakouts.",
+        "risk": "Flat revenue growth and low ROE coupled with bearish technicals limit confidence."
       }
     },
     {
@@ -869,13 +1119,13 @@
         "risk_pct": null
       },
       "long_term": {
-        "signal": "EXIT",
-        "reason": "Structural breakdown (-4.1% below 200-DMA \u20b9164.6, W-RSI 44). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "signal": "WATCH",
+        "reason": "Testing 200-DMA support (-4.1% vs \u20b9164.6). Hold existing core; wait for a clean reclaim above \u20b9164.6 before adding.",
         "support": 163.98,
         "sma200": 164.62
       },
       "rsi2": 28.3,
-      "weekly_rsi": 44.1,
+      "weekly_rsi": 46.0,
       "z_score": -0.45,
       "vs200": -4.1,
       "adx": 11.3,
@@ -883,11 +1133,21 @@
       "dist52": -37.3,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 3.3,
+        "de": 0.06,
+        "pe": 118.1,
+        "rev_g": 24.0,
+        "eg": 450.0,
+        "op_margin": 5.7,
+        "net_margin": 5.4,
+        "sector": "Technology",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 3,
-        "bull": "Trading near historical support zones following steep yearly declines.",
-        "risk": "Persistent downward momentum and weak weekly readings discourage core holding."
+        "score": 4,
+        "bull": "Massive earnings turnaround and steady revenue growth show improving operational health.",
+        "risk": "Extremely high valuation and low ROE with weak technical momentum remain concerning."
       }
     },
     {
@@ -904,12 +1164,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-15.9% below 200-DMA \u20b98426.2, W-RSI 35). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-15.9% below 200-DMA \u20b98426.2, W-RSI 34). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 7646.46,
         "sma200": 8426.16
       },
       "rsi2": 1.8,
-      "weekly_rsi": 35.1,
+      "weekly_rsi": 34.0,
       "z_score": -1.58,
       "vs200": -15.9,
       "adx": 21.2,
@@ -917,11 +1177,21 @@
       "dist52": -30.0,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 26.8,
+        "de": 0.02,
+        "pe": 34.2,
+        "rev_g": 52.8,
+        "eg": 42.5,
+        "op_margin": 12.6,
+        "net_margin": 9.1,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 3,
-        "bull": "Extreme oversold daily RSI of 1.8 hints at an impending violent snapback.",
-        "risk": "Deeply entrenched below the 200-day average with severe yearly losses."
+        "score": 4,
+        "bull": "Strong structural growth, excellent ROE, and near-zero debt fundamentals.",
+        "risk": "Severe technical correction below 200D moving average highlights strong distribution."
       }
     },
     {
@@ -943,7 +1213,7 @@
         "sma200": 1309.19
       },
       "rsi2": 3.1,
-      "weekly_rsi": 43.2,
+      "weekly_rsi": 43.0,
       "z_score": -1.24,
       "vs200": -6.1,
       "adx": 35.3,
@@ -951,11 +1221,21 @@
       "dist52": -23.8,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 8.8,
+        "de": 0.44,
+        "pe": 20.25,
+        "rev_g": 29.8,
+        "eg": 40.7,
+        "op_margin": 11.2,
+        "net_margin": 6.8,
+        "sector": "Energy",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 4,
-        "bull": "Ultra-low daily RSI creates conditions for an aggressive mean-reversion bounce.",
-        "risk": "Underperforming the 200-day average significantly; warrants long-term exit."
+        "score": 5,
+        "bull": "Robust earnings expansion and strong revenue growth provide long-term foundational support.",
+        "risk": "Subdued ROE, low margins, and negative technical momentum cap near-term gains."
       }
     },
     {
@@ -972,12 +1252,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-20.4% below 200-DMA \u20b9230.4, W-RSI 37). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-20.4% below 200-DMA \u20b9230.4, W-RSI 35). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 189.33,
         "sma200": 230.45
       },
       "rsi2": 54.1,
-      "weekly_rsi": 36.8,
+      "weekly_rsi": 34.9,
       "z_score": -1.28,
       "vs200": -20.4,
       "adx": 10.1,
@@ -985,11 +1265,21 @@
       "dist52": -54.2,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 9.3,
+        "de": 0.43,
+        "pe": 41.61,
+        "rev_g": -8.2,
+        "eg": 9.1,
+        "op_margin": 4.5,
+        "net_margin": 4.5,
+        "sector": "Industrials",
+        "quality_ok": false
+      },
       "ai": {
         "score": 3,
-        "bull": "Stable short-term momentum holding despite heavy broader structural losses.",
-        "risk": "Massive 52-week decline and weak weekly RSI confirm severe downtrend."
+        "bull": "Debt-managed operations with decent earnings growth in the infrastructure space.",
+        "risk": "Stretched P/E, weak margins, negative revenue growth, and deep technical downtrend."
       }
     },
     {
@@ -1006,12 +1296,12 @@
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+5.3% vs 200-DMA), pulled back to support (50-DMA \u20b91062.3, Z +1.0\u03c3, W-RSI 58). Good staggered add.",
+        "reason": "Core accumulation zone: primary uptrend intact (+5.3% vs 200-DMA), pulled back to support (50-DMA \u20b91062.3, Z +1.0\u03c3, W-RSI 56). Good staggered add.",
         "support": 1062.31,
         "sma200": 1036.95
       },
       "rsi2": 57.1,
-      "weekly_rsi": 58.1,
+      "weekly_rsi": 56.5,
       "z_score": 0.96,
       "vs200": 5.3,
       "adx": 29.3,
@@ -1019,11 +1309,21 @@
       "dist52": -11.6,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 14.7,
+        "de": null,
+        "pe": 11.15,
+        "rev_g": 7.8,
+        "eg": 20.4,
+        "op_margin": 30.3,
+        "net_margin": 23.0,
+        "sector": "Financial Services",
+        "quality_ok": true
+      },
       "ai": {
         "score": 8,
-        "bull": "Strong technical health above 200-day average with balanced momentum oscillators.",
-        "risk": "Minor headwinds from broader market volatility could temporarily test support."
+        "bull": "Attractive valuation, healthy ROE, and solid earnings growth backed by bullish trend.",
+        "risk": "Macroeconomic banking sector cycles and potential credit cost spikes remain monitoring risks."
       }
     },
     {
@@ -1040,12 +1340,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-12.4% below 200-DMA \u20b9187.4, W-RSI 41). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-12.4% below 200-DMA \u20b9187.4, W-RSI 42). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 183.95,
         "sma200": 187.36
       },
       "rsi2": 9.1,
-      "weekly_rsi": 40.8,
+      "weekly_rsi": 41.7,
       "z_score": -0.65,
       "vs200": -12.4,
       "adx": 19.3,
@@ -1053,11 +1353,21 @@
       "dist52": -43.2,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 298.1,
+        "de": 0.0,
+        "pe": 3.26,
+        "rev_g": 282.1,
+        "eg": null,
+        "op_margin": 84.8,
+        "net_margin": 84.7,
+        "sector": "Healthcare",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 3,
-        "bull": "Deeply oversold short-term bounce potential.",
-        "risk": "Weak fundamentals, sustained long-term downtrend."
+        "score": 4,
+        "bull": "Phenomenal growth and margins paired with low valuation, but long-term trend remains broken.",
+        "risk": "Weak momentum, negative 52-week change, and lack of technical support signal persistent exit pressure."
       }
     },
     {
@@ -1079,7 +1389,7 @@
         "sma200": 1853.83
       },
       "rsi2": 25.2,
-      "weekly_rsi": 72.1,
+      "weekly_rsi": 72.0,
       "z_score": 2.86,
       "vs200": 14.9,
       "adx": 48.4,
@@ -1087,11 +1397,21 @@
       "dist52": -2.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 13.1,
+        "de": 0.04,
+        "pe": 46.62,
+        "rev_g": 11.9,
+        "eg": -36.2,
+        "op_margin": 23.3,
+        "net_margin": 17.8,
+        "sector": "Healthcare",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 6,
-        "bull": "Strong long-term momentum and robust market position.",
-        "risk": "Overbought Z-score suggests near-term correction risk."
+        "score": 5,
+        "bull": "Strong price relative to 200D MA and solid operating margins support near-term stability.",
+        "risk": "High valuation and earnings contraction pose valuation and trend reversal risks."
       }
     },
     {
@@ -1108,12 +1428,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-32.2% below 200-DMA \u20b945.7, W-RSI 31). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-32.2% below 200-DMA \u20b945.7, W-RSI 26). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 36.36,
         "sma200": 45.74
       },
       "rsi2": 16.3,
-      "weekly_rsi": 31.1,
+      "weekly_rsi": 25.8,
       "z_score": -1.91,
       "vs200": -32.2,
       "adx": 43.6,
@@ -1121,11 +1441,21 @@
       "dist52": -48.7,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 24.9,
+        "de": 0.07,
+        "pe": 18.9,
+        "rev_g": 26.0,
+        "eg": -68.8,
+        "op_margin": 14.6,
+        "net_margin": 12.3,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
       "ai": {
-        "score": 2,
-        "bull": "Oversold RSI offers tiny relief rally chance.",
-        "risk": "Severe long-term weakness and heavy underperformance."
+        "score": 3,
+        "bull": "Strong revenue growth and solid ROE, but technicals show severe downward momentum.",
+        "risk": "Earnings contraction, deep discount to 200D, and weak RSI highlight high downside risk."
       }
     },
     {
@@ -1142,12 +1472,12 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-19.8% below 200-DMA \u20b9187.3, W-RSI 39). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "reason": "Structural breakdown (-19.8% below 200-DMA \u20b9187.3, W-RSI 38). Long-term trend damaged \u2014 avoid adding and review core thesis.",
         "support": 156.43,
         "sma200": 187.32
       },
       "rsi2": 42.9,
-      "weekly_rsi": 38.9,
+      "weekly_rsi": 37.7,
       "z_score": -1.36,
       "vs200": -19.8,
       "adx": 14.3,
@@ -1155,11 +1485,21 @@
       "dist52": -42.4,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 36.2,
+        "de": 1.31,
+        "pe": 17.14,
+        "rev_g": -12.6,
+        "eg": null,
+        "op_margin": 4.7,
+        "net_margin": 2.9,
+        "sector": "Technology",
+        "quality_ok": false
+      },
       "ai": {
         "score": 3,
-        "bull": "Base building near lower Bollinger levels.",
-        "risk": "Persistent structural downtrend and weak momentum."
+        "bull": "High historical ROE, yet technical and fundamental metrics indicate persistent downtrend pressure.",
+        "risk": "Shrinking revenues, low operating margins, and high debt-to-equity heighten financial vulnerability."
       }
     },
     {
@@ -1181,7 +1521,7 @@
         "sma200": 1715.72
       },
       "rsi2": 43.4,
-      "weekly_rsi": 48.7,
+      "weekly_rsi": 48.8,
       "z_score": -0.0,
       "vs200": -0.0,
       "adx": 22.5,
@@ -1189,11 +1529,21 @@
       "dist52": -18.7,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": 33.8,
+        "de": 3.71,
+        "pe": 44.54,
+        "rev_g": 9.6,
+        "eg": 86.0,
+        "op_margin": 8.5,
+        "net_margin": 4.2,
+        "sector": "Communication Services",
+        "quality_ok": false
+      },
       "ai": {
         "score": 5,
-        "bull": "Consolidating neatly near its 200-day moving average.",
-        "risk": "Lack of clear directional medium-term trend."
+        "bull": "Strong earnings growth and exceptional ROE backed by stable neutral technical momentum.",
+        "risk": "High debt-to-equity ratio and modest operating margins pressure overall fundamental safety."
       }
     },
     {
@@ -1215,7 +1565,7 @@
         "sma200": 423.84
       },
       "rsi2": 22.4,
-      "weekly_rsi": 44.2,
+      "weekly_rsi": 44.1,
       "z_score": -0.85,
       "vs200": -5.4,
       "adx": 13.2,
@@ -1223,11 +1573,21 @@
       "dist52": -21.2,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": null,
+        "de": 0.25,
+        "pe": 23.34,
+        "rev_g": 35.1,
+        "eg": null,
+        "op_margin": 8.6,
+        "net_margin": 6.7,
+        "sector": "Consumer Cyclical",
+        "quality_ok": true
+      },
       "ai": {
         "score": 4,
-        "bull": "Oversold bounce expected off current support.",
-        "risk": "Weak structural profile and sub-200D pressure."
+        "bull": "Robust revenue expansion with stable margins, though long-term technical structure remains weak.",
+        "risk": "Negative long-term outlook and lack of stable earnings visibility increase holding risk."
       }
     },
     {
@@ -1249,7 +1609,7 @@
         "sma200": 318.66
       },
       "rsi2": 24.3,
-      "weekly_rsi": 34.0,
+      "weekly_rsi": 33.7,
       "z_score": -1.76,
       "vs200": -21.6,
       "adx": 15.9,
@@ -1257,15 +1617,113 @@
       "dist52": -38.8,
       "stop": null,
       "risk_pct": null,
-      "fundamentals": {},
+      "fundamentals": {
+        "roe": -1.9,
+        "de": 0.78,
+        "pe": null,
+        "rev_g": 34.0,
+        "eg": null,
+        "op_margin": 2.2,
+        "net_margin": -0.7,
+        "sector": "Consumer Cyclical",
+        "quality_ok": false
+      },
       "ai": {
-        "score": 3,
-        "bull": "Short-term oversold conditions suggest mean reversion.",
-        "risk": "Heavy lag relative to benchmark and 200D."
+        "score": 2,
+        "bull": "Decent top-line revenue growth fails to offset weak profitability and severe technical breakdown.",
+        "risk": "Negative ROE, net losses, and weak momentum signal high risk of capital erosion."
       }
     }
   ],
   "discovery": [
+    {
+      "symbol": "ADANIPORTS.NS",
+      "label": "ADANIPORTS",
+      "price": 1797.3,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 10.7). Wait for a sharper dip below \u20b91786.7 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 10.7). Wait for a sharper dip below \u20b91786.7 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1695.08,
+        "risk_pct": 5.7
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+4.0% vs 200-DMA), pulled back to support (50-DMA \u20b91853.8, Z +0.4\u03c3, W-RSI 51). Good staggered add.",
+        "support": 1853.82,
+        "sma200": 1728.95
+      },
+      "rsi2": 10.7,
+      "weekly_rsi": 51.3,
+      "z_score": 0.45,
+      "vs200": 4.0,
+      "adx": 20.4,
+      "rvol": 0.83,
+      "dist52": -9.2,
+      "stop": 1695.08,
+      "risk_pct": 5.7,
+      "fundamentals": {
+        "roe": 15.6,
+        "de": 0.63,
+        "pe": 29.99,
+        "rev_g": 23.7,
+        "eg": 9.2,
+        "op_margin": 44.0,
+        "net_margin": 32.0,
+        "sector": "Industrials",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 8,
+        "bull": "Robust revenue, high net margins, and stable upward momentum justify long-term accumulation.",
+        "risk": "Moderate leverage and demanding valuation multiples require careful risk management."
+      }
+    },
+    {
+      "symbol": "BAJFINANCE.NS",
+      "label": "BAJFINANCE",
+      "price": 1075.0,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 38, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 38, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+8.3% vs 200-DMA), pulled back to support (50-DMA \u20b91045.4, Z +1.0\u03c3, W-RSI 57). Good staggered add.",
+        "support": 1045.4,
+        "sma200": 992.72
+      },
+      "rsi2": 38.3,
+      "weekly_rsi": 56.8,
+      "z_score": 0.98,
+      "vs200": 8.3,
+      "adx": 23.4,
+      "rvol": 0.51,
+      "dist52": -8.6,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 19.0,
+        "de": 3.42,
+        "pe": 30.91,
+        "rev_g": 26.7,
+        "eg": 28.4,
+        "op_margin": 60.1,
+        "net_margin": 43.8,
+        "sector": "Financial Services",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 8,
+        "bull": "Exceptional profitability and strong earnings growth combined with positive technical momentum.",
+        "risk": "High leverage typical of financials requires constant monitoring of credit cycle risks."
+      }
+    },
     {
       "symbol": "BHARTIARTL.NS",
       "label": "BHARTIARTL",
@@ -1296,94 +1754,18 @@
       "fundamentals": {
         "roe": 21.4,
         "de": 1.0,
+        "pe": 38.2,
+        "rev_g": 16.7,
         "eg": 26.0,
+        "op_margin": 32.7,
+        "net_margin": 13.6,
         "sector": "Communication Services",
         "quality_ok": true
       },
       "ai": {
-        "score": 9,
-        "bull": "Exceptional ROE, strong telecom pricing power.",
-        "risk": "Near-term volatility due to sharp RSI drop."
-      }
-    },
-    {
-      "symbol": "HCLTECH.NS",
-      "label": "HCLTECH",
-      "price": 1394.0,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 3.5). Wait for a sharper dip below \u20b91345.9 or RSI(2) < 10 before taking a swing entry.",
-      "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 3.5). Wait for a sharper dip below \u20b91345.9 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 1279.52,
-        "risk_pct": 8.2
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+7.4% vs 200-DMA), pulled back to support (50-DMA \u20b91423.4, Z +0.8\u03c3, W-RSI 52). Good staggered add.",
-        "support": 1423.39,
-        "sma200": 1298.44
-      },
-      "rsi2": 3.5,
-      "weekly_rsi": 51.8,
-      "z_score": 0.83,
-      "vs200": 7.4,
-      "adx": 17.9,
-      "rvol": 0.44,
-      "dist52": -21.7,
-      "stop": 1279.52,
-      "risk_pct": 8.2,
-      "fundamentals": {
-        "roe": 24.6,
-        "de": 0.08,
-        "eg": 10.8,
-        "sector": "Technology",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 9,
-        "bull": "High ROE, low debt, excellent tech compounder.",
-        "risk": "Immediate weakness indicated by extremely low RSI."
-      }
-    },
-    {
-      "symbol": "MARUTI.NS",
-      "label": "MARUTI",
-      "price": 13231.0,
-      "signal": "BUY",
-      "reason": "Oversold swing dip in uptrend: RSI(2) at 3.8 and price broke below 20D lower band (\u20b913347.5). 3\u20137 day mean-reversion setup; ATR stop \u20b912509.9 (-5.4%).",
-      "short_term": {
-        "signal": "BUY",
-        "reason": "Oversold swing dip in uptrend: RSI(2) at 3.8 and price broke below 20D lower band (\u20b913347.5). 3\u20137 day mean-reversion setup; ATR stop \u20b912509.9 (-5.4%).",
-        "stop": 12509.93,
-        "risk_pct": 5.4
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+1.0% vs 200-DMA), pulled back to support (50-DMA \u20b912802.9, Z +0.2\u03c3, W-RSI 51). Good staggered add.",
-        "support": 12802.86,
-        "sma200": 13103.15
-      },
-      "rsi2": 3.8,
-      "weekly_rsi": 51.0,
-      "z_score": 0.16,
-      "vs200": 1.0,
-      "adx": 22.9,
-      "rvol": 0.71,
-      "dist52": -23.8,
-      "stop": 12509.93,
-      "risk_pct": 5.4,
-      "fundamentals": {
-        "roe": 12.9,
-        "de": 0.0,
-        "eg": -26.4,
-        "sector": "Consumer Cyclical",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 9,
-        "bull": "Market leader with zero debt and strong recovery.",
-        "risk": "Cyclical auto headwinds and short-term volatility."
+        "score": 8,
+        "bull": "Strong earnings growth, solid margins, and bullish short-to-long term technical outlook.",
+        "risk": "Elevated debt load and premium valuation require sustained subscriber ARPU growth."
       }
     },
     {
@@ -1405,7 +1787,7 @@
         "sma200": 2349.85
       },
       "rsi2": 13.9,
-      "weekly_rsi": 51.7,
+      "weekly_rsi": 52.0,
       "z_score": 0.75,
       "vs200": 5.3,
       "adx": 18.2,
@@ -1416,14 +1798,18 @@
       "fundamentals": {
         "roe": 45.6,
         "de": 0.1,
+        "pe": 17.35,
+        "rev_g": 11.2,
         "eg": 15.0,
+        "op_margin": 24.6,
+        "net_margin": 18.2,
         "sector": "Technology",
         "quality_ok": true
       },
       "ai": {
-        "score": 9,
-        "bull": "Outstanding ROE of 45.6%, elite IT compounder.",
-        "risk": "Global macro headwinds impacting IT sector flows."
+        "score": 8,
+        "bull": "Exceptional ROE, robust margins, and steady positive technical indicators reinforce core holding value.",
+        "risk": "Moderate revenue growth and broader tech sector valuation sensitivity present headwinds."
       }
     },
     {
@@ -1445,7 +1831,7 @@
         "sma200": 785.54
       },
       "rsi2": 3.8,
-      "weekly_rsi": 56.6,
+      "weekly_rsi": 57.1,
       "z_score": 1.29,
       "vs200": 13.4,
       "adx": 28.3,
@@ -1456,94 +1842,62 @@
       "fundamentals": {
         "roe": 19.2,
         "de": 0.07,
+        "pe": 28.63,
+        "rev_g": 15.6,
         "eg": 32.5,
+        "op_margin": 14.1,
+        "net_margin": 9.0,
         "sector": "Technology",
         "quality_ok": true
       },
       "ai": {
-        "score": 9,
-        "bull": "Strong momentum crossing above 200D with healthy ROE.",
-        "risk": "Short-term exhaustion indicated by near-zero RSI."
+        "score": 8,
+        "bull": "Strong earnings acceleration and healthy breakout above the 200-day moving average.",
+        "risk": "Premium valuation and IT sector margin pressures remain key execution risks."
       }
     },
     {
-      "symbol": "ADANIPORTS.NS",
-      "label": "ADANIPORTS",
-      "price": 1797.3,
+      "symbol": "HCLTECH.NS",
+      "label": "HCLTECH",
+      "price": 1394.0,
       "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 10.7). Wait for a sharper dip below \u20b91786.7 or RSI(2) < 10 before taking a swing entry.",
+      "reason": "Cooling inside uptrend (RSI-2 at 3.5). Wait for a sharper dip below \u20b91345.9 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 10.7). Wait for a sharper dip below \u20b91786.7 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 1695.08,
-        "risk_pct": 5.7
+        "reason": "Cooling inside uptrend (RSI-2 at 3.5). Wait for a sharper dip below \u20b91345.9 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1279.52,
+        "risk_pct": 8.2
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+4.0% vs 200-DMA), pulled back to support (50-DMA \u20b91853.8, Z +0.4\u03c3, W-RSI 52). Good staggered add.",
-        "support": 1853.82,
-        "sma200": 1728.95
+        "reason": "Core accumulation zone: primary uptrend intact (+7.4% vs 200-DMA), pulled back to support (50-DMA \u20b91423.4, Z +0.8\u03c3, W-RSI 52). Good staggered add.",
+        "support": 1423.39,
+        "sma200": 1298.44
       },
-      "rsi2": 10.7,
-      "weekly_rsi": 51.7,
-      "z_score": 0.45,
-      "vs200": 4.0,
-      "adx": 20.4,
-      "rvol": 0.83,
-      "dist52": -9.2,
-      "stop": 1695.08,
-      "risk_pct": 5.7,
+      "rsi2": 3.5,
+      "weekly_rsi": 52.1,
+      "z_score": 0.83,
+      "vs200": 7.4,
+      "adx": 17.9,
+      "rvol": 0.44,
+      "dist52": -21.7,
+      "stop": 1279.52,
+      "risk_pct": 8.2,
       "fundamentals": {
-        "roe": 15.6,
-        "de": 0.63,
-        "eg": 9.2,
-        "sector": "Industrials",
+        "roe": 24.6,
+        "de": 0.08,
+        "pe": 20.62,
+        "rev_g": 2.2,
+        "eg": 10.8,
+        "op_margin": 17.5,
+        "net_margin": 13.2,
+        "sector": "Technology",
         "quality_ok": true
       },
       "ai": {
-        "score": 8,
-        "bull": "Solid fundamentals, good ROE, strong core compounding.",
-        "risk": "Short-term momentum is currently cooling off."
-      }
-    },
-    {
-      "symbol": "BAJFINANCE.NS",
-      "label": "BAJFINANCE",
-      "price": 1075.0,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 38, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 38, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+8.3% vs 200-DMA), pulled back to support (50-DMA \u20b91045.4, Z +1.0\u03c3, W-RSI 56). Good staggered add.",
-        "support": 1045.4,
-        "sma200": 992.72
-      },
-      "rsi2": 38.3,
-      "weekly_rsi": 55.5,
-      "z_score": 0.98,
-      "vs200": 8.3,
-      "adx": 23.4,
-      "rvol": 0.51,
-      "dist52": -8.6,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 19.0,
-        "de": 3.42,
-        "eg": 28.4,
-        "sector": "Financial Services",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 8,
-        "bull": "High ROE leader with strong core compounding runway.",
-        "risk": "Elevated debt-to-equity requires close monitoring."
+        "score": 7,
+        "bull": "Consistent earnings growth, strong ROE, and healthy price posture above the 200D MA.",
+        "risk": "Slow top-line growth and mild 52-week drawdown warrant cautious momentum tracking."
       }
     },
     {
@@ -1565,7 +1919,7 @@
         "sma200": 2093.49
       },
       "rsi2": 21.2,
-      "weekly_rsi": 53.5,
+      "weekly_rsi": 53.8,
       "z_score": 0.24,
       "vs200": 1.5,
       "adx": 26.8,
@@ -1576,14 +1930,62 @@
       "fundamentals": {
         "roe": 21.6,
         "de": 0.03,
+        "pe": 47.18,
+        "rev_g": 12.2,
         "eg": 3.9,
+        "op_margin": 20.8,
+        "net_margin": 22.0,
         "sector": "Consumer Defensive",
         "quality_ok": true
       },
       "ai": {
-        "score": 8,
-        "bull": "Defensive bellwether with pristine balance sheet.",
-        "risk": "Sluggish growth profile in medium term."
+        "score": 7,
+        "bull": "Defensive stability, high margins, and solid ROE supported by constructive technical action.",
+        "risk": "Rich valuation multiples limit aggressive upside potential in stagnant demand environments."
+      }
+    },
+    {
+      "symbol": "MARUTI.NS",
+      "label": "MARUTI",
+      "price": 13231.0,
+      "signal": "BUY",
+      "reason": "Oversold swing dip in uptrend: RSI(2) at 3.8 and price broke below 20D lower band (\u20b913347.5). 3\u20137 day mean-reversion setup; ATR stop \u20b912509.9 (-5.4%).",
+      "short_term": {
+        "signal": "BUY",
+        "reason": "Oversold swing dip in uptrend: RSI(2) at 3.8 and price broke below 20D lower band (\u20b913347.5). 3\u20137 day mean-reversion setup; ATR stop \u20b912509.9 (-5.4%).",
+        "stop": 12509.93,
+        "risk_pct": 5.4
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+1.0% vs 200-DMA), pulled back to support (50-DMA \u20b912802.9, Z +0.2\u03c3, W-RSI 51). Good staggered add.",
+        "support": 12802.86,
+        "sma200": 13103.15
+      },
+      "rsi2": 3.8,
+      "weekly_rsi": 51.3,
+      "z_score": 0.16,
+      "vs200": 1.0,
+      "adx": 22.9,
+      "rvol": 0.71,
+      "dist52": -23.8,
+      "stop": 12509.93,
+      "risk_pct": 5.4,
+      "fundamentals": {
+        "roe": 12.9,
+        "de": 0.0,
+        "pe": 30.93,
+        "rev_g": 26.0,
+        "eg": -26.4,
+        "op_margin": 6.6,
+        "net_margin": 6.5,
+        "sector": "Consumer Cyclical",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 7,
+        "bull": "Strong top-line expansion and bullish technical reversal point toward long-term recovery.",
+        "risk": "Recent earnings contraction and compressed margins create near-term volatility concerns."
       }
     },
     {
@@ -1600,12 +2002,12 @@
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+11.2% vs 200-DMA), pulled back to support (50-DMA \u20b93132.3, Z +1.2\u03c3, W-RSI 56). Good staggered add.",
+        "reason": "Core accumulation zone: primary uptrend intact (+11.2% vs 200-DMA), pulled back to support (50-DMA \u20b93132.3, Z +1.2\u03c3, W-RSI 55). Good staggered add.",
         "support": 3132.34,
         "sma200": 2887.89
       },
       "rsi2": 48.0,
-      "weekly_rsi": 55.7,
+      "weekly_rsi": 55.1,
       "z_score": 1.23,
       "vs200": 11.2,
       "adx": 24.3,
@@ -1616,14 +2018,18 @@
       "fundamentals": {
         "roe": 27.1,
         "de": 0.29,
+        "pe": 90.6,
+        "rev_g": 21.9,
         "eg": 23.1,
+        "op_margin": 12.0,
+        "net_margin": 8.6,
         "sector": "Consumer Cyclical",
         "quality_ok": true
       },
       "ai": {
-        "score": 8,
-        "bull": "Strong ROE of 27.1%, low debt, and solid long-term compounder profile.",
-        "risk": "Down 26% from 52W high with muted short-term momentum."
+        "score": 6,
+        "bull": "Strong ROE, robust growth, and long-term buy signal despite high valuation.",
+        "risk": "Expensive P/E of 90.6 with short-term consolidation risk."
       }
     },
     {
@@ -1645,7 +2051,7 @@
         "sma200": 8427.67
       },
       "rsi2": 8.7,
-      "weekly_rsi": 62.4,
+      "weekly_rsi": 65.1,
       "z_score": 1.7,
       "vs200": 12.2,
       "adx": 43.2,
@@ -1670,12 +2076,12 @@
       },
       "long_term": {
         "signal": "WATCH",
-        "reason": "Core accumulation zone: primary uptrend intact (+7.6% vs 200-DMA), pulled back to support (50-DMA \u20b95321.2, Z +0.8\u03c3, W-RSI 52). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
+        "reason": "Core accumulation zone: primary uptrend intact (+7.6% vs 200-DMA), pulled back to support (50-DMA \u20b95321.2, Z +0.8\u03c3, W-RSI 53). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
         "support": 5321.25,
         "sma200": 4926.21
       },
       "rsi2": 0.5,
-      "weekly_rsi": 52.5,
+      "weekly_rsi": 52.6,
       "z_score": 0.8,
       "vs200": 7.6,
       "adx": 20.1,
@@ -1686,7 +2092,11 @@
       "fundamentals": {
         "roe": -60.1,
         "de": 17.39,
+        "pe": null,
+        "rev_g": 25.9,
         "eg": null,
+        "op_margin": 7.6,
+        "net_margin": -4.4,
         "sector": "Industrials",
         "quality_ok": false
       },
@@ -1711,7 +2121,7 @@
         "sma200": 415.93
       },
       "rsi2": 7.7,
-      "weekly_rsi": 71.6,
+      "weekly_rsi": 72.4,
       "z_score": 1.99,
       "vs200": 22.6,
       "adx": 49.9,
@@ -1741,7 +2151,7 @@
         "sma200": 3174.81
       },
       "rsi2": 19.8,
-      "weekly_rsi": 57.5,
+      "weekly_rsi": 57.6,
       "z_score": 1.37,
       "vs200": 8.4,
       "adx": 33.8,
@@ -1752,7 +2162,11 @@
       "fundamentals": {
         "roe": 20.1,
         "de": 1.33,
+        "pe": 19.94,
+        "rev_g": 25.6,
         "eg": 25.8,
+        "op_margin": 16.8,
+        "net_margin": 8.6,
         "sector": "Consumer Cyclical",
         "quality_ok": false
       },
@@ -1777,7 +2191,7 @@
         "sma200": 1015.65
       },
       "rsi2": 6.6,
-      "weekly_rsi": 56.9,
+      "weekly_rsi": 57.0,
       "z_score": 1.05,
       "vs200": 7.8,
       "adx": 39.9,
@@ -1799,12 +2213,12 @@
       "dd_52w": -3.0,
       "vs_200dma": 8.6,
       "z_score": 1.69,
-      "weekly_rsi": 64.4,
+      "weekly_rsi": 63.6,
       "ret_1y": -2.4,
       "alpha_1y": -0.2,
       "sortino": -0.64,
       "max_dd_1y": -20.9,
-      "reason": "Fair zone (Z +1.7\u03c3, W-RSI 64.4, Sortino -0.64) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +1.7\u03c3, W-RSI 63.6, Sortino -0.64) \u2192 Continue regular SIP."
     },
     {
       "code": "145110",
@@ -1815,12 +2229,12 @@
       "dd_52w": -1.7,
       "vs_200dma": 7.2,
       "z_score": 1.44,
-      "weekly_rsi": 61.8,
+      "weekly_rsi": 62.8,
       "ret_1y": 9.3,
       "alpha_1y": 11.5,
       "sortino": 0.28,
       "max_dd_1y": -12.2,
-      "reason": "Fair zone (Z +1.4\u03c3, W-RSI 61.8, Sortino 0.28) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +1.4\u03c3, W-RSI 62.8, Sortino 0.28) \u2192 Continue regular SIP."
     },
     {
       "code": "118472",
@@ -1831,7 +2245,7 @@
       "dd_52w": -5.3,
       "vs_200dma": 4.8,
       "z_score": 1.27,
-      "weekly_rsi": 58.3,
+      "weekly_rsi": 57.4,
       "ret_1y": -4.8,
       "alpha_1y": -2.6,
       "sortino": -1.06,
@@ -1847,12 +2261,12 @@
       "dd_52w": -2.8,
       "vs_200dma": 4.8,
       "z_score": 1.29,
-      "weekly_rsi": 57.7,
+      "weekly_rsi": 58.8,
       "ret_1y": -0.2,
       "alpha_1y": 2.0,
       "sortino": -0.62,
       "max_dd_1y": -15.3,
-      "reason": "Fair zone (Z +1.3\u03c3, W-RSI 57.7, Sortino -0.62) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +1.3\u03c3, W-RSI 58.8, Sortino -0.62) \u2192 Continue regular SIP."
     },
     {
       "code": "118968",
@@ -1863,12 +2277,12 @@
       "dd_52w": -2.2,
       "vs_200dma": 3.6,
       "z_score": 1.27,
-      "weekly_rsi": 57.7,
+      "weekly_rsi": 58.4,
       "ret_1y": 1.7,
       "alpha_1y": 3.9,
       "sortino": -0.61,
       "max_dd_1y": -10.2,
-      "reason": "Fair zone (Z +1.3\u03c3, W-RSI 57.7, Sortino -0.61) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +1.3\u03c3, W-RSI 58.4, Sortino -0.61) \u2192 Continue regular SIP."
     },
     {
       "code": "128050",
@@ -1879,12 +2293,12 @@
       "dd_52w": -0.7,
       "vs_200dma": 0.5,
       "z_score": 0.93,
-      "weekly_rsi": 59.1,
+      "weekly_rsi": 58.4,
       "ret_1y": 0.7,
       "alpha_1y": 2.9,
       "sortino": -1.83,
       "max_dd_1y": -2.2,
-      "reason": "Fair zone (Z +0.9\u03c3, W-RSI 59.1, Sortino -1.83) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +0.9\u03c3, W-RSI 58.4, Sortino -1.83) \u2192 Continue regular SIP."
     },
     {
       "code": "118988",
@@ -1895,12 +2309,12 @@
       "dd_52w": -4.4,
       "vs_200dma": 2.8,
       "z_score": 0.68,
-      "weekly_rsi": 53.0,
+      "weekly_rsi": 54.3,
       "ret_1y": -2.2,
       "alpha_1y": 0.0,
       "sortino": -0.72,
       "max_dd_1y": -17.7,
-      "reason": "Fair zone (Z +0.7\u03c3, W-RSI 53.0, Sortino -0.72) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +0.7\u03c3, W-RSI 54.3, Sortino -0.72) \u2192 Continue regular SIP."
     },
     {
       "code": "120068",
@@ -1911,7 +2325,7 @@
       "dd_52w": -20.7,
       "vs_200dma": 0.1,
       "z_score": 0.02,
-      "weekly_rsi": 52.4,
+      "weekly_rsi": 51.7,
       "ret_1y": -11.8,
       "alpha_1y": -9.6,
       "sortino": -1.12,
@@ -1927,7 +2341,7 @@
       "dd_52w": -7.4,
       "vs_200dma": 4.4,
       "z_score": 1.24,
-      "weekly_rsi": 57.1,
+      "weekly_rsi": 57.6,
       "ret_1y": -5.6,
       "alpha_1y": -3.4,
       "sortino": -1.11,
@@ -1943,12 +2357,12 @@
       "dd_52w": -3.2,
       "vs_200dma": 2.4,
       "z_score": 0.7,
-      "weekly_rsi": 53.8,
+      "weekly_rsi": 55.2,
       "ret_1y": -0.3,
       "alpha_1y": 1.9,
       "sortino": -0.67,
       "max_dd_1y": -13.3,
-      "reason": "Fair zone (Z +0.7\u03c3, W-RSI 53.8, Sortino -0.67) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +0.7\u03c3, W-RSI 55.2, Sortino -0.67) \u2192 Continue regular SIP."
     },
     {
       "code": "120186",
@@ -1959,7 +2373,7 @@
       "dd_52w": -5.7,
       "vs_200dma": 4.9,
       "z_score": 0.91,
-      "weekly_rsi": 55.6,
+      "weekly_rsi": 55.7,
       "ret_1y": 12.2,
       "alpha_1y": 14.4,
       "sortino": 0.51,
@@ -1975,12 +2389,12 @@
       "dd_52w": -2.3,
       "vs_200dma": 5.0,
       "z_score": 1.15,
-      "weekly_rsi": 57.8,
+      "weekly_rsi": 58.7,
       "ret_1y": 4.2,
       "alpha_1y": 6.4,
       "sortino": -0.21,
       "max_dd_1y": -14.4,
-      "reason": "Fair zone (Z +1.2\u03c3, W-RSI 57.8, Sortino -0.21) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +1.2\u03c3, W-RSI 58.7, Sortino -0.21) \u2192 Continue regular SIP."
     },
     {
       "code": "147623",
@@ -1991,12 +2405,12 @@
       "dd_52w": -3.5,
       "vs_200dma": 3.4,
       "z_score": 0.55,
-      "weekly_rsi": 52.6,
+      "weekly_rsi": 53.8,
       "ret_1y": 10.4,
       "alpha_1y": 12.6,
       "sortino": 0.31,
       "max_dd_1y": -15.5,
-      "reason": "Fair zone (Z +0.6\u03c3, W-RSI 52.6, Sortino 0.31) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +0.6\u03c3, W-RSI 53.8, Sortino 0.31) \u2192 Continue regular SIP."
     },
     {
       "code": "118775",
@@ -2007,12 +2421,12 @@
       "dd_52w": -3.0,
       "vs_200dma": 3.4,
       "z_score": 0.59,
-      "weekly_rsi": 53.4,
+      "weekly_rsi": 54.7,
       "ret_1y": 7.6,
       "alpha_1y": 9.8,
       "sortino": 0.1,
       "max_dd_1y": -15.1,
-      "reason": "Fair zone (Z +0.6\u03c3, W-RSI 53.4, Sortino 0.10) \u2192 Continue regular SIP."
+      "reason": "Fair zone (Z +0.6\u03c3, W-RSI 54.7, Sortino 0.10) \u2192 Continue regular SIP."
     },
     {
       "code": "138528",
@@ -2023,7 +2437,7 @@
       "dd_52w": -20.7,
       "vs_200dma": -8.3,
       "z_score": -0.99,
-      "weekly_rsi": 43.9,
+      "weekly_rsi": 45.3,
       "ret_1y": -3.5,
       "alpha_1y": -1.3,
       "sortino": -0.51,
@@ -2039,7 +2453,7 @@
       "dd_52w": -18.9,
       "vs_200dma": 2.9,
       "z_score": 0.68,
-      "weekly_rsi": 50.5,
+      "weekly_rsi": 50.2,
       "ret_1y": -16.3,
       "alpha_1y": -14.1,
       "sortino": -1.56,
@@ -2055,12 +2469,12 @@
       "dd_52w": -29.9,
       "vs_200dma": -14.4,
       "z_score": -2.1,
-      "weekly_rsi": 33.9,
+      "weekly_rsi": 34.1,
       "ret_1y": -6.3,
       "alpha_1y": -4.1,
       "sortino": -0.54,
       "max_dd_1y": -32.0,
-      "reason": "\ud83d\udd25 High-Conviction Top-Up (Z -2.1\u03c3, W-RSI 33.9) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-4.1% 1Y alpha)"
+      "reason": "\ud83d\udd25 High-Conviction Top-Up (Z -2.1\u03c3, W-RSI 34.1) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-4.1% 1Y alpha)"
     }
   ]
 }
