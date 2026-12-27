@@ -57,9 +57,10 @@
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-emerald-600/15 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-500 text-base" aria-hidden="true">J</div>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-base font-bold tracking-tight leading-none">JDesk</h1>
             <span id="regimePill" class="text-[10px] px-2 py-0.5 rounded-md surface-2 muted font-bold" aria-live="polite">SYNCING…</span>
+            <span id="vixPill" class="hidden text-[10px] px-2 py-0.5 rounded-md surface-2 muted font-mono font-bold tabular">VIX —</span>
           </div>
           <p id="updatedTxt" class="text-[11px] muted mt-0.5">Loading signals…</p>
         </div>
@@ -70,7 +71,7 @@
           <span id="themeIcon" aria-hidden="true">☀️</span>
         </button>
         <button id="globalRefreshBtn" aria-label="Refresh signals and charts" class="min-h-[40px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Refresh</span>
         </button>
       </div>
@@ -171,9 +172,9 @@
           <input id="signalSearchInput" type="search" placeholder="Filter ticker…" aria-label="Filter signals by name" class="min-h-[36px] w-36 sm:w-44 surface rounded-xl px-3 text-xs placeholder:muted" />
           <select id="signalSortSelect" aria-label="Sort signals" class="min-h-[36px] surface rounded-xl px-2.5 text-xs">
             <option value="priority">Sort: Priority</option>
-            <option value="ai">Sort: AI Score</option>
+            <option value="ai">Sort: AI / Sortino</option>
             <option value="rsi">Sort: Lowest RSI</option>
-            <option value="dd">Sort: 52W Dip</option>
+            <option value="dd">Sort: 52W Dip / Alpha</option>
           </select>
           <button id="liveBrowserScanBtn" class="hidden min-h-[36px] px-3 rounded-xl surface-2 text-xs font-semibold text-emerald-500 hover:border-emerald-500/50">
             ⚡ Live Scan
@@ -213,7 +214,6 @@
 
       <!-- Synced AI + Position Sizer Strip (Stocks Only) -->
       <div id="chartContextStrip" class="hidden grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- Position Sizer -->
         <div id="posSizerCard" class="surface rounded-2xl p-3.5 flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-semibold uppercase tracking-wider muted">Position Sizer (ATR Stop)</span>
@@ -222,14 +222,13 @@
               <input id="riskBudgetInput" type="number" step="500" min="500" value="2500" aria-label="Max risk per trade in Rupees" class="w-20 surface-2 rounded-lg px-2 py-1 text-xs font-mono tabular" />
             </label>
           </div>
-          <div id="posSizerOutput" class="grid grid-cols-3 gap-2 text-xs font-mono tabular">
+          <div class="grid grid-cols-3 gap-2 text-xs font-mono tabular">
             <div class="surface-2 rounded-xl p-2"><div class="text-[10px] muted">Stop-Loss</div><div id="psStop" class="font-bold text-rose-500">—</div></div>
             <div class="surface-2 rounded-xl p-2"><div class="text-[10px] muted">Qty</div><div id="psQty" class="font-bold text-emerald-500">—</div></div>
             <div class="surface-2 rounded-xl p-2"><div class="text-[10px] muted">Capital</div><div id="psCap" class="font-bold">—</div></div>
           </div>
         </div>
 
-        <!-- Synced AI / Fundamentals Card -->
         <div id="chartAiCard" class="surface rounded-2xl p-3.5 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold uppercase tracking-wider muted">Synced Intelligence</span>
@@ -415,7 +414,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
     }
 
     // ---------- Theme ----------
@@ -495,7 +494,7 @@
     // ---------- Load Watchlist JSON ----------
     async function loadWatchlistJson() {
       try {
-        const res = await fetch(`./watchlist.json?t=${Date.now()}`);
+        const res = await fetch(`./watchlist.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Not found");
         const wl = await res.json();
         const portList = wl.portfolio_stocks || wl.stocks || [];
@@ -521,7 +520,7 @@
     // ---------- Load Instant Pre-Computed signals.json ----------
     async function loadSignalsJson() {
       try {
-        const res = await fetch(`./signals.json?t=${Date.now()}`);
+        const res = await fetch(`./signals.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Not generated yet");
         const json = await res.json();
         if (!json || typeof json !== "object") throw new Error("Invalid JSON");
@@ -533,6 +532,17 @@
         $("regimePill").className = `text-[10px] px-2 py-0.5 rounded-md font-bold ${
           isBull ? "bg-emerald-500/15 text-emerald-500" : "bg-amber-500/15 text-amber-500"
         }`;
+
+        if (Number.isFinite(Number(json.india_vix))) {
+          const v = Number(json.india_vix);
+          $("vixPill").textContent = `VIX ${v.toFixed(1)}`;
+          $("vixPill").className = `text-[10px] px-2 py-0.5 rounded-md font-mono font-bold tabular ${
+            v >= 18 ? "bg-amber-500/15 text-amber-500" : "surface-2 muted"
+          }`;
+        } else {
+          $("vixPill").classList.add("hidden");
+        }
+
         $("dataSourcePill").textContent = "Instant Sync (signals.json)";
         $("liveBrowserScanBtn").classList.add("hidden");
 
@@ -660,7 +670,19 @@
         : sig === "TRIM" ? "bg-rose-500/15 text-rose-500 border-rose-500/30"
         : "surface-2 muted";
       const encSym = encodeURIComponent(m.symbol);
-      const vs200 = Number(m.vs_200dma ?? 0);
+
+      const z = m.z_score != null ? Number(m.z_score) : null;
+      const zCls = z != null ? (z <= -1 ? "bg-emerald-500/15 text-emerald-500" : z >= 2 ? "bg-rose-500/15 text-rose-500" : "surface-2") : "";
+      const alpha = m.alpha_1y != null ? Number(m.alpha_1y) : null;
+      const alphaCls = alpha != null ? (alpha >= 2 ? "bg-emerald-500/15 text-emerald-500" : alpha <= -4 ? "bg-rose-500/15 text-rose-500" : "surface-2") : "";
+
+      const mfPills = [
+        z != null ? `<span class="px-1.5 py-0.5 rounded ${zCls}">Z ${z >= 0 ? "+" : ""}${z.toFixed(1)}σ</span>` : "",
+        m.weekly_rsi != null ? `<span class="px-1.5 py-0.5 rounded surface-2">W-RSI ${Number(m.weekly_rsi).toFixed(0)}</span>` : "",
+        alpha != null ? `<span class="px-1.5 py-0.5 rounded ${alphaCls}">1Y α ${alpha >= 0 ? "+" : ""}${alpha.toFixed(1)}%</span>` : "",
+        m.sortino != null ? `<span class="px-1.5 py-0.5 rounded surface-2">Sortino ${Number(m.sortino).toFixed(2)}</span>` : "",
+        m.max_dd_1y != null ? `<span class="px-1.5 py-0.5 rounded surface-2">MaxDD ${Number(m.max_dd_1y).toFixed(1)}%</span>` : ""
+      ].filter(Boolean).join("");
 
       return `
         <article onclick="openChart(decodeURIComponent('${encSym}'))" tabindex="0" onkeydown="if(event.key==='Enter')openChart(decodeURIComponent('${encSym}'))" class="surface rounded-2xl p-4 cursor-pointer hover:border-emerald-500/60 transition flex flex-col gap-2.5">
@@ -669,9 +691,10 @@
             <span class="shrink-0 text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${badge}">${esc(sig)}</span>
           </div>
           <p class="text-xs muted leading-relaxed">${esc(m.reason)}</p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono muted tabular">${mfPills}</div>
           <div class="flex items-center justify-between text-xs font-mono tabular pt-2 border-t border-[var(--border)]">
             <span class="font-bold">NAV ₹${Number(m.nav ?? 0).toFixed(2)}</span>
-            <span class="muted">52W: ${Number(m.dd_52w ?? 0).toFixed(1)}% · 200D: ${vs200 >= 0 ? "+" : ""}${vs200.toFixed(1)}%</span>
+            <span class="muted">52W: ${Number(m.dd_52w ?? 0).toFixed(1)}% · 1Y: ${m.ret_1y != null ? `${Number(m.ret_1y) >= 0 ? "+" : ""}${Number(m.ret_1y).toFixed(1)}%` : "—"}</span>
           </div>
         </article>`;
     }
@@ -682,7 +705,7 @@
       const sortBy = $("signalSortSelect").value;
 
       if (activeBucket === "mf") {
-        $("summaryTitle").textContent = "Mutual Funds (3-Factor Engine)";
+        $("summaryTitle").textContent = "Mutual Funds (6-Factor Engine)";
         $("lblCnt1").textContent = "Top-Up";
         $("lblCnt2").textContent = "SIP";
         $("lblCnt3").textContent = "Trim";
@@ -695,12 +718,17 @@
         let list = signalFilter === "ALL" ? mfs : mfs.filter(x => x.signal === signalFilter);
         if (q) list = list.filter(m => (m.label || "").toLowerCase().includes(q));
         const order = { BUY: 0, TRIM: 1, SIP: 2 };
-        list = [...list].sort((a, b) => sortBy === "dd" ? ((a.dd_52w ?? 0) - (b.dd_52w ?? 0)) : ((order[a.signal] ?? 9) - (order[b.signal] ?? 9)));
+        list = [...list].sort((a, b) => {
+          if (sortBy === "ai") return (b.sortino ?? -99) - (a.sortino ?? -99);
+          if (sortBy === "rsi") return (a.weekly_rsi ?? 50) - (b.weekly_rsi ?? 50);
+          if (sortBy === "dd") return (b.alpha_1y ?? -99) - (a.alpha_1y ?? -99);
+          return (order[a.signal] ?? 9) - (order[b.signal] ?? 9) || ((a.z_score ?? 0) - (b.z_score ?? 0));
+        });
 
         $("signalsGrid").innerHTML = list.length
           ? list.map(renderMfCard).join("")
           : `<div class="surface rounded-2xl p-8 text-center col-span-full">
-              <div class="text-sm font-semibold">${signalsData ? "No Mutual Funds match this filter" : "Run GitHub Action once to populate 3-Factor MF ratings"}</div>
+              <div class="text-sm font-semibold">${signalsData ? "No Mutual Funds match this filter" : "Run GitHub Action once to populate 6-Factor MF ratings"}</div>
               <p class="text-xs muted mt-1">You can still inspect any Mutual Fund chart in the Watchlist tab.</p>
             </div>`;
         return;
@@ -753,11 +781,11 @@
     $("signalSearchInput").oninput = renderBucket;
     $("signalSortSelect").onchange = renderBucket;
 
-    // ---------- Zero-CORS Data Fetcher (charts.json first, MFAPI for MFs) ----------
-    async function fetchWithTimeout(url, ms = 8000) {
+    // ---------- Zero-CORS Data Fetcher ----------
+    async function fetchWithTimeout(url, ms = 8000, opts = {}) {
       const ctrl = new AbortController();
       const id = setTimeout(() => ctrl.abort(), ms);
-      try { const r = await fetch(url, { signal: ctrl.signal }); clearTimeout(id); return r; }
+      try { const r = await fetch(url, { ...opts, signal: ctrl.signal }); clearTimeout(id); return r; }
       catch (e) { clearTimeout(id); throw e; }
     }
 
@@ -771,7 +799,7 @@
 
     async function loadChartsJsonOnce() {
       if (chartsJsonCache) return chartsJsonCache;
-      const cr = await fetchWithTimeout(`./charts.json?t=${Date.now()}`, 10000);
+      const cr = await fetchWithTimeout(`./charts.json?t=${Date.now()}`, 10000, { cache: "no-store" });
       if (!cr.ok) throw new Error(`charts.json HTTP ${cr.status}`);
       chartsJsonCache = await cr.json();
       return chartsJsonCache;
@@ -814,7 +842,6 @@
         return { bars: [], live: false, source: "Unavailable", ts: Date.now() };
       }
 
-      // 1. Primary: Instant Zero-CORS load from pre-synced charts.json
       try {
         const allCharts = await loadChartsJsonOnce();
         const rows = allCharts?.[item.symbol];
@@ -833,7 +860,6 @@
         console.warn("charts.json load failed:", e);
       }
 
-      // 2. Fallback: Yahoo CORS proxies only if ticker isn't in charts.json
       const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=18mo&interval=1d`;
       const proxies = [
         `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`,
@@ -908,6 +934,10 @@
     function evaluateLocalSignal(bars, ind, isMf) {
       const i = bars.length - 1, c = bars[i].close;
       if (isMf) {
+        const syncedMf = (signalsData?.mutual_funds || []).find(m => m.symbol === activeItem?.symbol);
+        if (syncedMf) {
+          return { signal: syncedMf.signal, price: c, rsi: syncedMf.weekly_rsi ?? 50, stop: null, risk_pct: null, reason: syncedMf.reason };
+        }
         const high52 = Math.max(...bars.slice(-252).map(b => b.close));
         const dd52 = ((c - high52) / high52) * 100;
         const s200 = ind.sma200[i] || c, s50 = ind.sma50[i] || c;
@@ -1011,7 +1041,6 @@
       }
     }
 
-    // Fallback Browser Scanner
     $("liveBrowserScanBtn").onclick = async () => {
       const stocks = watchlist.filter(x => x.bucket === "portfolio");
       browserFallbackResults = [];
@@ -1064,7 +1093,7 @@
       activeSig = evaluateLocalSignal(activeBars, ind, isMf);
 
       $("chartPrice").textContent = `₹${activeSig.price.toFixed(2)}`;
-      $("chartRsi").textContent = isMf ? "Daily NAV" : `RSI(2): ${activeSig.rsi.toFixed(1)}`;
+      $("chartRsi").textContent = isMf ? `W-RSI(14): ${Number(activeSig.rsi).toFixed(0)}` : `RSI(2): ${activeSig.rsi.toFixed(1)}`;
       $("chartSubtitle").textContent = activeSig.reason;
       $("chartSignalBadge").textContent = activeSig.signal;
       $("chartSignalBadge").className = `text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
@@ -1222,10 +1251,15 @@
     });
 
     async function initApp(notify = false) {
+      $("refreshIcon")?.classList.add("animate-spin");
       updatePE(false);
       await loadWatchlistJson();
       const ok = await loadSignalsJson();
-      if (notify) showToast(ok ? "Signals & charts refreshed" : "Watchlist reloaded");
+      if (activeItem && !$("view-chart").classList.contains("hidden")) {
+        await openChart(activeItem.symbol);
+      }
+      $("refreshIcon")?.classList.remove("animate-spin");
+      if (notify) showToast(ok ? `Synced (${signalsData?.updated_ist || "latest"})` : "Watchlist reloaded");
     }
 
     $("globalRefreshBtn").onclick = () => { resetAllCaches(); initApp(true); };
