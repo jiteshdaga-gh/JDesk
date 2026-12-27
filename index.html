@@ -133,7 +133,7 @@
 
           <div class="grid grid-cols-3 gap-2.5">
             <button onclick="setSignalFilter('BUY')" class="min-h-[68px] surface-2 rounded-xl p-2.5 text-center hover:border-emerald-500/50 transition">
-              <div id="lblCnt1" class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Buy Now</div>
+              <div id="lblCnt1" class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Accumulate</div>
               <div id="cnt1" class="text-2xl font-bold tabular mt-0.5">0</div>
             </button>
             <button onclick="setSignalFilter('WATCH')" class="min-h-[68px] surface-2 rounded-xl p-2.5 text-center hover:border-amber-500/50 transition">
@@ -165,7 +165,7 @@
         </button>
       </div>
 
-      <!-- Dual-Horizon Switcher (Shown for Portfolio & Discovery) -->
+      <!-- Dual-Horizon Switcher -->
       <div id="horizonSwitcher" class="surface rounded-2xl p-1.5 grid grid-cols-2 gap-1 text-xs font-semibold" role="tablist" aria-label="Time Horizon">
         <button role="tab" aria-selected="false" onclick="setHorizon('short_term')" id="hor-short_term" class="min-h-[38px] rounded-xl muted hover:text-[var(--text)] transition">
           ⚡ Short-Term (3–10D Swing)
@@ -219,7 +219,7 @@
         </div>
       </div>
 
-      <!-- Dual-Horizon Verdict Strip in Chart View (Stocks Only) -->
+      <!-- Dual-Horizon Verdict Strip -->
       <div id="chartHorizonStrip" class="hidden grid-cols-1 md:grid-cols-2 gap-3">
         <div class="surface rounded-2xl p-3.5 flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
@@ -237,7 +237,7 @@
         </div>
       </div>
 
-      <!-- Position Sizer + Synced AI Strip (Stocks Only) -->
+      <!-- Position Sizer + Synced AI Strip -->
       <div id="chartContextStrip" class="hidden grid-cols-1 md:grid-cols-2 gap-3">
         <div class="surface rounded-2xl p-3.5 flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
@@ -256,10 +256,10 @@
 
         <div class="surface rounded-2xl p-3.5 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider muted">Synced Intelligence</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider muted">Gemini AI Intelligence</span>
             <span id="chartAiScore" class="text-xs font-bold text-emerald-500">—</span>
           </div>
-          <div id="chartAiBody" class="text-xs muted leading-relaxed">No AI note for this ticker yet.</div>
+          <div id="chartAiBody" class="text-xs muted leading-relaxed">Run JDesk Daily Scanner to populate AI conviction.</div>
           <div id="chartFundPills" class="flex flex-wrap gap-1.5 text-[10px] font-mono muted tabular"></div>
         </div>
       </div>
@@ -418,7 +418,7 @@
     let signalsData = null;
     let chartsJsonCache = null;
     let activeBucket = "portfolio";
-    let activeHorizon = localStorage.getItem("jdesk_horizon") || "long_term"; // 'short_term' | 'long_term'
+    let activeHorizon = localStorage.getItem("jdesk_horizon") || "long_term";
     let signalFilter = "ALL";
     let wlFilter = "all";
     let activeItem = null;
@@ -438,8 +438,8 @@
     }
 
     function getHorizonObj(r, h = activeHorizon) {
-      if (r[h]) return r[h];
-      return { signal: r.signal || "HOLD", reason: r.reason || "", stop: r.stop, risk_pct: r.risk_pct };
+      if (r && r[h]) return r[h];
+      return { signal: r?.signal || "HOLD", reason: r?.reason || "", stop: r?.stop, risk_pct: r?.risk_pct };
     }
 
     function showToast(msg) {
@@ -450,7 +450,6 @@
       window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
     }
 
-    // ---------- Theme ----------
     function applyTheme(mode) {
       document.documentElement.classList.toggle("dark", mode === "dark");
       $("themeIcon").textContent = mode === "dark" ? "☀️" : "🌙";
@@ -460,7 +459,6 @@
     applyTheme(localStorage.getItem("jdesk_theme") || "dark");
     $("themeToggleBtn").onclick = () => applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
 
-    // ---------- Navigation ----------
     window.switchView = view => {
       ["signals", "chart", "watchlist", "settings"].forEach(v => {
         const isCurrent = v === view;
@@ -499,7 +497,6 @@
       sessionStorage.clear();
     }
 
-    // ---------- Nifty 50 P/E Gauge ----------
     function updatePE(saveToStorage = true) {
       const cur = parseFloat($("currentPeInput").value) || 20.59;
       const hist = parseFloat($("historicPeSelect").value) || 21.84;
@@ -524,7 +521,6 @@
     $("currentPeInput").oninput = () => updatePE(true);
     $("historicPeSelect").onchange = () => updatePE(false);
 
-    // ---------- Load Watchlist & Signals ----------
     async function loadWatchlistJson() {
       try {
         const res = await fetch(`./watchlist.json?t=${Date.now()}`, { cache: "no-store" });
@@ -594,7 +590,6 @@
       return [...(signalsData.portfolio || []), ...(signalsData.discovery || [])].find(x => x.symbol === symbol) || null;
     }
 
-    // ---------- Bucket & Horizon Switching ----------
     window.setHorizon = h => {
       activeHorizon = h;
       localStorage.setItem("jdesk_horizon", h);
@@ -696,13 +691,11 @@
             </div>
           </div>
 
-          <!-- Primary Horizon Reasoning -->
           <div class="surface-2 rounded-xl p-2.5 flex flex-col gap-1">
             <div class="text-[10px] font-bold uppercase tracking-wider muted">${primaryLbl} View</div>
             <p class="text-xs leading-relaxed">${esc(primary.reason)}</p>
           </div>
 
-          <!-- Secondary Horizon Summary -->
           <div class="text-[11px] muted leading-snug px-1">
             <strong>${secondaryLbl} (${esc(secondary.signal)}):</strong> ${esc(secondary.reason)}
           </div>
@@ -818,7 +811,6 @@
     $("signalSearchInput").oninput = renderBucket;
     $("signalSortSelect").onchange = renderBucket;
 
-    // ---------- Zero-CORS Data Fetcher ----------
     async function fetchWithTimeout(url, ms = 8000, opts = {}) {
       const ctrl = new AbortController();
       const id = setTimeout(() => ctrl.abort(), ms);
@@ -896,7 +888,6 @@
       return { bars: [], live: false, source: "Unavailable", ts: Date.now() };
     }
 
-    // ---------- Indicators & Backtest ----------
     function computeIndicators(data) {
       const n = data.length;
       const sma200 = Array(n).fill(null), sma50 = Array(n).fill(null), sma5 = Array(n).fill(null);
@@ -1002,7 +993,6 @@
       else tvChart.timeScale().setVisibleRange({ from: activeBars[activeBars.length - activeChartRange].date, to: activeBars[activeBars.length - 1].date });
     }
 
-    // ---------- Chart View ----------
     window.openChart = async symbol => {
       activeItem = watchlist.find(x => x.symbol === symbol) || {
         symbol, type: symbol.endsWith(".NS") || symbol.endsWith(".BO") ? "stock" : "mf", label: symbol.replace(".NS", "")
@@ -1074,7 +1064,7 @@
           $("chartAiBody").innerHTML = `${synced.ai.bull ? `<div><strong>Bull:</strong> ${esc(synced.ai.bull)}</div>` : ""}${synced.ai.risk ? `<div class="muted mt-0.5"><strong>Risk:</strong> ${esc(synced.ai.risk)}</div>` : ""}`;
         } else {
           $("chartAiScore").textContent = "—";
-          $("chartAiBody").textContent = "AI conviction runs automatically on BUY triggers.";
+          $("chartAiBody").textContent = "Run JDesk Daily Scanner to populate AI conviction.";
         }
         $("chartFundPills").innerHTML = synced ? [
           synced.vs200 != null ? `<span class="px-1.5 py-0.5 rounded surface-2">200D ${Number(synced.vs200) >= 0 ? "+" : ""}${Number(synced.vs200).toFixed(1)}%</span>` : "",
@@ -1168,7 +1158,6 @@
       if (activeItem && activeSig) copyGttText(encodeURIComponent(activeItem.label), activeSig.price, activeSig.stop, activeSig._qty);
     };
 
-    // ---------- Watchlist UI ----------
     window.setWlFilter = f => {
       wlFilter = f;
       ["all", "portfolio", "discovery", "mf"].forEach(k => {
