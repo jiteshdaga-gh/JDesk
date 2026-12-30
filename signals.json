@@ -1,5 +1,5 @@
 {
-  "updated_ist": "30 Dec 2026, 05:16 PM IST",
+  "updated_ist": "30 Dec 2026, 08:55 PM IST",
   "nifty_regime": "BULLISH",
   "nifty_pe": 20.59,
   "historic_pe": 21.84,
@@ -123,6 +123,46 @@
         "net_margin": 14.9,
         "sector": "Industrials",
         "quality_ok": false
+      },
+      "ai": {}
+    },
+    {
+      "symbol": "BEL.NS",
+      "label": "BEL",
+      "price": 401.2,
+      "signal": "HOLD",
+      "reason": "Below 200-DMA (\u20b9410.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Below 200-DMA (\u20b9410.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "WATCH",
+        "reason": "Testing 200-DMA support (-2.3% vs \u20b9410.6). Hold existing core; wait for a clean reclaim above \u20b9410.6 before adding.",
+        "support": 400.89,
+        "sma200": 410.63
+      },
+      "rsi2": 16.3,
+      "weekly_rsi": 48.8,
+      "z_score": -0.46,
+      "vs200": -2.3,
+      "adx": 20.1,
+      "rvol": 1.77,
+      "dist52": -15.3,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 26.7,
+        "de": 0.0,
+        "pe": 45.85,
+        "rev_g": 26.5,
+        "eg": 19.9,
+        "op_margin": 26.3,
+        "net_margin": 21.2,
+        "sector": "Industrials",
+        "quality_ok": true
       },
       "ai": {}
     },
@@ -1244,11 +1284,7 @@
         "sector": "Healthcare",
         "quality_ok": true
       },
-      "ai": {
-        "score": 6,
-        "bull": "Steady revenue growth with strong margins, trading well above 200D average.",
-        "risk": "High valuation P/E, negative earnings growth, and overbought weekly RSI of 77."
-      }
+      "ai": {}
     },
     {
       "symbol": "SUZLON.NS",
@@ -1288,11 +1324,7 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {
-        "score": 4,
-        "bull": "Strong revenue growth and high ROE with low leverage.",
-        "risk": "Severe downtrend, negative earnings growth, and weak technical momentum."
-      }
+      "ai": {}
     },
     {
       "symbol": "SWSOLAR.NS",
@@ -1332,11 +1364,7 @@
         "sector": "Technology",
         "quality_ok": false
       },
-      "ai": {
-        "score": 3,
-        "bull": "High ROE with solid baseline return metrics despite top-line contraction.",
-        "risk": "High debt-to-equity of 1.31, plunging revenues, and negative momentum."
-      }
+      "ai": {}
     },
     {
       "symbol": "TATACOMM.NS",
@@ -1376,11 +1404,7 @@
         "sector": "Communication Services",
         "quality_ok": false
       },
-      "ai": {
-        "score": 5,
-        "bull": "Strong earnings growth and high ROE supported by solid demand.",
-        "risk": "High debt-to-equity ratio of 3.71 and weak technical indicators."
-      }
+      "ai": {}
     },
     {
       "symbol": "TMCV.NS",
@@ -1420,11 +1444,7 @@
         "sector": "Consumer Cyclical",
         "quality_ok": true
       },
-      "ai": {
-        "score": 4,
-        "bull": "Robust top-line revenue growth and low leverage ratio.",
-        "risk": "Negative earnings and technical breakdown below the 200-day moving average."
-      }
+      "ai": {}
     },
     {
       "symbol": "TMPV.NS",
@@ -1464,58 +1484,10 @@
         "sector": "Consumer Cyclical",
         "quality_ok": false
       },
-      "ai": {
-        "score": 2,
-        "bull": "Decent revenue growth in the consumer cyclical segment.",
-        "risk": "Negative net margins, unviable P/E, and persistent downward technical trend."
-      }
+      "ai": {}
     }
   ],
   "discovery": [
-    {
-      "symbol": "BSE.NS",
-      "label": "BSE",
-      "price": 3966.0,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 3.3). Wait for a sharper dip below \u20b93896.2 or RSI(2) < 10 before taking a swing entry.",
-      "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 3.3). Wait for a sharper dip below \u20b93896.2 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 3636.07,
-        "risk_pct": 8.3
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+10.1% vs 200-DMA), pulled back to support (50-DMA \u20b93857.8, Z +0.9\u03c3, W-RSI 57). Good staggered add.",
-        "support": 3857.84,
-        "sma200": 3603.06
-      },
-      "rsi2": 3.3,
-      "weekly_rsi": 56.7,
-      "z_score": 0.91,
-      "vs200": 10.1,
-      "adx": 39.6,
-      "rvol": 1.68,
-      "dist52": -10.8,
-      "stop": 3636.07,
-      "risk_pct": 8.3,
-      "fundamentals": {
-        "roe": 38.7,
-        "de": 0.0,
-        "pe": 53.01,
-        "rev_g": 35.9,
-        "eg": 44.8,
-        "op_margin": 78.5,
-        "net_margin": 49.8,
-        "sector": "Financial Services",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 9,
-        "bull": "Outstanding financial metrics with massive profit margins and high ROE.",
-        "risk": "Very high P/E valuation of 53 leaves little room for operational misses."
-      }
-    },
     {
       "symbol": "ADANIPORTS.NS",
       "label": "ADANIPORTS",
@@ -1554,11 +1526,37 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {
-        "score": 8,
-        "bull": "Exceptional operating margins and stable growth with positive long-term technical trend.",
-        "risk": "Moderate debt levels and valuation premium require careful monitoring."
-      }
+      "ai": {}
+    },
+    {
+      "symbol": "APOLLOHOSP.NS",
+      "label": "APOLLOHOSP",
+      "price": 9373.5,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 6.5). Wait for a sharper dip below \u20b99172.9 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 6.5). Wait for a sharper dip below \u20b99172.9 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 8930.4,
+        "risk_pct": 4.7
+      },
+      "long_term": {
+        "signal": "HOLD",
+        "reason": "Healthy core uptrend (+10.9% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b98870.5).",
+        "support": 8870.55,
+        "sma200": 8453.43
+      },
+      "rsi2": 6.5,
+      "weekly_rsi": 60.6,
+      "z_score": 1.51,
+      "vs200": 10.9,
+      "adx": 39.7,
+      "rvol": 0.67,
+      "dist52": -3.6,
+      "stop": 8930.4,
+      "risk_pct": 4.7,
+      "fundamentals": {},
+      "ai": {}
     },
     {
       "symbol": "BHARTIARTL.NS",
@@ -1598,304 +1596,46 @@
         "sector": "Communication Services",
         "quality_ok": true
       },
-      "ai": {
-        "score": 8,
-        "bull": "Robust revenue growth, high ROE, and excellent operating margins driving momentum.",
-        "risk": "Unit debt load and rich P/E valuation limit aggressive multiple expansion."
-      }
+      "ai": {}
     },
     {
-      "symbol": "JSWSTEEL.NS",
-      "label": "JSWSTEEL",
-      "price": 1286.8,
+      "symbol": "BSE.NS",
+      "label": "BSE",
+      "price": 3966.0,
       "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 14.2). Wait for a sharper dip below \u20b91282.0 or RSI(2) < 10 before taking a swing entry.",
+      "reason": "Cooling inside uptrend (RSI-2 at 3.3). Wait for a sharper dip below \u20b93896.2 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 14.2). Wait for a sharper dip below \u20b91282.0 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 1221.7,
-        "risk_pct": 5.1
+        "reason": "Cooling inside uptrend (RSI-2 at 3.3). Wait for a sharper dip below \u20b93896.2 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 3636.07,
+        "risk_pct": 8.3
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+1.7% vs 200-DMA), pulled back to support (50-DMA \u20b91306.5, Z +0.4\u03c3, W-RSI 51). Good staggered add.",
-        "support": 1306.47,
-        "sma200": 1265.51
+        "reason": "Core accumulation zone: primary uptrend intact (+10.1% vs 200-DMA), pulled back to support (50-DMA \u20b93857.8, Z +0.9\u03c3, W-RSI 57). Good staggered add.",
+        "support": 3857.84,
+        "sma200": 3603.06
       },
-      "rsi2": 14.2,
-      "weekly_rsi": 51.1,
-      "z_score": 0.39,
-      "vs200": 1.7,
-      "adx": 7.9,
-      "rvol": 1.1,
-      "dist52": -6.1,
-      "stop": 1221.7,
-      "risk_pct": 5.1,
-      "fundamentals": {
-        "roe": 31.9,
-        "de": 0.62,
-        "pe": 11.01,
-        "rev_g": 20.7,
-        "eg": 225.2,
-        "op_margin": 14.5,
-        "net_margin": 14.3,
-        "sector": "Basic Materials",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 8,
-        "bull": "Massive earnings surge, high ROE, and attractive P/E valuation near 11.",
-        "risk": "Cyclical commodity risk and heavy capital expenditure debt obligations."
-      }
-    },
-    {
-      "symbol": "TCS.NS",
-      "label": "TCS",
-      "price": 2432.4,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 9, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 9, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+3.6% vs 200-DMA), pulled back to support (50-DMA \u20b92513.7, Z +0.5\u03c3, W-RSI 50). Good staggered add.",
-        "support": 2513.73,
-        "sma200": 2348.21
-      },
-      "rsi2": 8.8,
-      "weekly_rsi": 49.7,
-      "z_score": 0.51,
-      "vs200": 3.6,
-      "adx": 16.3,
-      "rvol": 0.66,
-      "dist52": -27.4,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 45.6,
-        "de": 0.1,
-        "pe": 17.05,
-        "rev_g": 11.2,
-        "eg": 15.0,
-        "op_margin": 24.6,
-        "net_margin": 18.2,
-        "sector": "Technology",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 8,
-        "bull": "Industry-leading ROE, strong operating margins, and defensive IT positioning.",
-        "risk": "Subdued 52W performance and global tech spending headwinds."
-      }
-    },
-    {
-      "symbol": "TECHM.NS",
-      "label": "TECHM",
-      "price": 906.35,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+14.9% vs 200-DMA), pulled back to support (50-DMA \u20b9912.3, Z +1.4\u03c3, W-RSI 59). Good staggered add.",
-        "support": 912.29,
-        "sma200": 789.07
-      },
-      "rsi2": 46.1,
-      "weekly_rsi": 59.1,
-      "z_score": 1.43,
-      "vs200": 14.9,
-      "adx": 24.8,
+      "rsi2": 3.3,
+      "weekly_rsi": 56.7,
+      "z_score": 0.91,
+      "vs200": 10.1,
+      "adx": 39.6,
       "rvol": 1.68,
-      "dist52": -7.4,
-      "stop": null,
-      "risk_pct": null,
+      "dist52": -10.8,
+      "stop": 3636.07,
+      "risk_pct": 8.3,
       "fundamentals": {
-        "roe": 19.2,
-        "de": 0.07,
-        "pe": 29.13,
-        "rev_g": 15.6,
-        "eg": 32.5,
-        "op_margin": 14.1,
-        "net_margin": 9.0,
-        "sector": "Technology",
+        "roe": 38.7,
+        "de": 0.0,
+        "pe": 53.01,
+        "rev_g": 35.9,
+        "eg": 44.8,
+        "op_margin": 78.5,
+        "net_margin": 49.8,
+        "sector": "Financial Services",
         "quality_ok": true
       },
-      "ai": {
-        "score": 8,
-        "bull": "Strong positive momentum above 200D with improving earnings growth and solid ROE.",
-        "risk": "Elevated P/E valuation relative to historical tech sector averages."
-      }
-    },
-    {
-      "symbol": "HCLTECH.NS",
-      "label": "HCLTECH",
-      "price": 1397.0,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 24, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 24, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+7.5% vs 200-DMA), pulled back to support (50-DMA \u20b91427.3, Z +0.8\u03c3, W-RSI 52). Good staggered add.",
-        "support": 1427.26,
-        "sma200": 1299.1
-      },
-      "rsi2": 23.7,
-      "weekly_rsi": 51.8,
-      "z_score": 0.84,
-      "vs200": 7.5,
-      "adx": 15.4,
-      "rvol": 0.64,
-      "dist52": -21.5,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 24.6,
-        "de": 0.08,
-        "pe": 20.67,
-        "rev_g": 2.2,
-        "eg": 10.8,
-        "op_margin": 17.5,
-        "net_margin": 13.2,
-        "sector": "Technology",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 7,
-        "bull": "Solid ROE, low debt, and steady earnings growth with positive 200D support.",
-        "risk": "Slower revenue growth rate and moderate IT sector valuation risks."
-      }
-    },
-    {
-      "symbol": "HINDUNILVR.NS",
-      "label": "HINDUNILVR",
-      "price": 2103.6,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 13.7). Wait for a sharper dip below \u20b92107.1 or RSI(2) < 10 before taking a swing entry.",
-      "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 13.7). Wait for a sharper dip below \u20b92107.1 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 1987.16,
-        "risk_pct": 5.5
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+0.6% vs 200-DMA), pulled back to support (50-DMA \u20b92053.2, Z +0.1\u03c3, W-RSI 52). Good staggered add.",
-        "support": 2053.24,
-        "sma200": 2091.79
-      },
-      "rsi2": 13.7,
-      "weekly_rsi": 52.3,
-      "z_score": 0.09,
-      "vs200": 0.6,
-      "adx": 22.2,
-      "rvol": 0.76,
-      "dist52": -15.2,
-      "stop": 1987.16,
-      "risk_pct": 5.5,
-      "fundamentals": {
-        "roe": 21.6,
-        "de": 0.03,
-        "pe": 46.71,
-        "rev_g": 12.2,
-        "eg": 3.9,
-        "op_margin": 20.8,
-        "net_margin": 22.0,
-        "sector": "Consumer Defensive",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 7,
-        "bull": "Defensive earnings stability, pristine net margins, and negligible debt load.",
-        "risk": "High valuation multiples and subdued momentum near the 200D average."
-      }
-    },
-    {
-      "symbol": "TRENT.NS",
-      "label": "TRENT",
-      "price": 3309.5,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 97, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 97, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+14.2% vs 200-DMA), pulled back to support (50-DMA \u20b93149.9, Z +1.6\u03c3, W-RSI 57). Good staggered add.",
-        "support": 3149.86,
-        "sma200": 2899.24
-      },
-      "rsi2": 97.4,
-      "weekly_rsi": 57.1,
-      "z_score": 1.57,
-      "vs200": 14.2,
-      "adx": 22.9,
-      "rvol": 1.27,
-      "dist52": -23.7,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 27.1,
-        "de": 0.29,
-        "pe": 93.09,
-        "rev_g": 21.9,
-        "eg": 23.1,
-        "op_margin": 12.0,
-        "net_margin": 8.6,
-        "sector": "Consumer Cyclical",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 7,
-        "bull": "Strong revenue and earnings growth with excellent compounding track record.",
-        "risk": "Extremely rich valuation P/E of 93 heightens drawdown susceptibility."
-      }
-    },
-    {
-      "symbol": "APOLLOHOSP.NS",
-      "label": "APOLLOHOSP",
-      "price": 9373.5,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 6.5). Wait for a sharper dip below \u20b99172.9 or RSI(2) < 10 before taking a swing entry.",
-      "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 6.5). Wait for a sharper dip below \u20b99172.9 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 8930.4,
-        "risk_pct": 4.7
-      },
-      "long_term": {
-        "signal": "HOLD",
-        "reason": "Healthy core uptrend (+10.9% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b98870.5).",
-        "support": 8870.55,
-        "sma200": 8453.43
-      },
-      "rsi2": 6.5,
-      "weekly_rsi": 60.6,
-      "z_score": 1.51,
-      "vs200": 10.9,
-      "adx": 39.7,
-      "rvol": 0.67,
-      "dist52": -3.6,
-      "stop": 8930.4,
-      "risk_pct": 4.7,
-      "fundamentals": {},
       "ai": {}
     },
     {
@@ -1969,6 +1709,126 @@
       "ai": {}
     },
     {
+      "symbol": "HCLTECH.NS",
+      "label": "HCLTECH",
+      "price": 1397.0,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 24, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 24, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+7.5% vs 200-DMA), pulled back to support (50-DMA \u20b91427.3, Z +0.8\u03c3, W-RSI 52). Good staggered add.",
+        "support": 1427.26,
+        "sma200": 1299.1
+      },
+      "rsi2": 23.7,
+      "weekly_rsi": 51.8,
+      "z_score": 0.84,
+      "vs200": 7.5,
+      "adx": 15.4,
+      "rvol": 0.64,
+      "dist52": -21.5,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 24.6,
+        "de": 0.08,
+        "pe": 20.67,
+        "rev_g": 2.2,
+        "eg": 10.8,
+        "op_margin": 17.5,
+        "net_margin": 13.2,
+        "sector": "Technology",
+        "quality_ok": true
+      },
+      "ai": {}
+    },
+    {
+      "symbol": "HINDUNILVR.NS",
+      "label": "HINDUNILVR",
+      "price": 2103.6,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 13.7). Wait for a sharper dip below \u20b92107.1 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 13.7). Wait for a sharper dip below \u20b92107.1 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1987.16,
+        "risk_pct": 5.5
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+0.6% vs 200-DMA), pulled back to support (50-DMA \u20b92053.2, Z +0.1\u03c3, W-RSI 52). Good staggered add.",
+        "support": 2053.24,
+        "sma200": 2091.79
+      },
+      "rsi2": 13.7,
+      "weekly_rsi": 52.3,
+      "z_score": 0.09,
+      "vs200": 0.6,
+      "adx": 22.2,
+      "rvol": 0.76,
+      "dist52": -15.2,
+      "stop": 1987.16,
+      "risk_pct": 5.5,
+      "fundamentals": {
+        "roe": 21.6,
+        "de": 0.03,
+        "pe": 46.71,
+        "rev_g": 12.2,
+        "eg": 3.9,
+        "op_margin": 20.8,
+        "net_margin": 22.0,
+        "sector": "Consumer Defensive",
+        "quality_ok": true
+      },
+      "ai": {}
+    },
+    {
+      "symbol": "JSWSTEEL.NS",
+      "label": "JSWSTEEL",
+      "price": 1286.8,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 14.2). Wait for a sharper dip below \u20b91282.0 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 14.2). Wait for a sharper dip below \u20b91282.0 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1221.7,
+        "risk_pct": 5.1
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+1.7% vs 200-DMA), pulled back to support (50-DMA \u20b91306.5, Z +0.4\u03c3, W-RSI 51). Good staggered add.",
+        "support": 1306.47,
+        "sma200": 1265.51
+      },
+      "rsi2": 14.2,
+      "weekly_rsi": 51.1,
+      "z_score": 0.39,
+      "vs200": 1.7,
+      "adx": 7.9,
+      "rvol": 1.1,
+      "dist52": -6.1,
+      "stop": 1221.7,
+      "risk_pct": 5.1,
+      "fundamentals": {
+        "roe": 31.9,
+        "de": 0.62,
+        "pe": 11.01,
+        "rev_g": 20.7,
+        "eg": 225.2,
+        "op_margin": 14.5,
+        "net_margin": 14.3,
+        "sector": "Basic Materials",
+        "quality_ok": true
+      },
+      "ai": {}
+    },
+    {
       "symbol": "KOTAKBANK.NS",
       "label": "KOTAKBANK",
       "price": 506.3,
@@ -2035,6 +1895,126 @@
         "net_margin": 8.6,
         "sector": "Consumer Cyclical",
         "quality_ok": false
+      },
+      "ai": {}
+    },
+    {
+      "symbol": "TCS.NS",
+      "label": "TCS",
+      "price": 2432.4,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 9, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 9, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+3.6% vs 200-DMA), pulled back to support (50-DMA \u20b92513.7, Z +0.5\u03c3, W-RSI 50). Good staggered add.",
+        "support": 2513.73,
+        "sma200": 2348.21
+      },
+      "rsi2": 8.8,
+      "weekly_rsi": 49.7,
+      "z_score": 0.51,
+      "vs200": 3.6,
+      "adx": 16.3,
+      "rvol": 0.66,
+      "dist52": -27.4,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 45.6,
+        "de": 0.1,
+        "pe": 17.05,
+        "rev_g": 11.2,
+        "eg": 15.0,
+        "op_margin": 24.6,
+        "net_margin": 18.2,
+        "sector": "Technology",
+        "quality_ok": true
+      },
+      "ai": {}
+    },
+    {
+      "symbol": "TECHM.NS",
+      "label": "TECHM",
+      "price": 906.35,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+14.9% vs 200-DMA), pulled back to support (50-DMA \u20b9912.3, Z +1.4\u03c3, W-RSI 59). Good staggered add.",
+        "support": 912.29,
+        "sma200": 789.07
+      },
+      "rsi2": 46.1,
+      "weekly_rsi": 59.1,
+      "z_score": 1.43,
+      "vs200": 14.9,
+      "adx": 24.8,
+      "rvol": 1.68,
+      "dist52": -7.4,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 19.2,
+        "de": 0.07,
+        "pe": 29.13,
+        "rev_g": 15.6,
+        "eg": 32.5,
+        "op_margin": 14.1,
+        "net_margin": 9.0,
+        "sector": "Technology",
+        "quality_ok": true
+      },
+      "ai": {}
+    },
+    {
+      "symbol": "TRENT.NS",
+      "label": "TRENT",
+      "price": 3309.5,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 97, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 97, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+14.2% vs 200-DMA), pulled back to support (50-DMA \u20b93149.9, Z +1.6\u03c3, W-RSI 57). Good staggered add.",
+        "support": 3149.86,
+        "sma200": 2899.24
+      },
+      "rsi2": 97.4,
+      "weekly_rsi": 57.1,
+      "z_score": 1.57,
+      "vs200": 14.2,
+      "adx": 22.9,
+      "rvol": 1.27,
+      "dist52": -23.7,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 27.1,
+        "de": 0.29,
+        "pe": 93.09,
+        "rev_g": 21.9,
+        "eg": 23.1,
+        "op_margin": 12.0,
+        "net_margin": 8.6,
+        "sector": "Consumer Cyclical",
+        "quality_ok": true
       },
       "ai": {}
     }
