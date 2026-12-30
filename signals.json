@@ -1,42 +1,42 @@
 {
-  "updated_ist": "29 Dec 2026, 11:26 PM IST",
+  "updated_ist": "30 Dec 2026, 05:16 PM IST",
   "nifty_regime": "BULLISH",
   "nifty_pe": 20.59,
   "historic_pe": 21.84,
-  "india_vix": 13.1,
-  "nifty_1y_ret": -2.1,
+  "india_vix": 13.39,
+  "nifty_1y_ret": -3.4,
   "portfolio": [
     {
       "symbol": "ANANTRAJ.NS",
       "label": "ANANTRAJ",
-      "price": 405.2,
+      "price": 387.75,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9524.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9524.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9524.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9524.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-22.8% below 200-DMA \u20b9524.6, W-RSI 32). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 450.2,
-        "sma200": 524.57
+        "reason": "Structural breakdown (-26.0% below 200-DMA \u20b9524.1, W-RSI 32). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 447.47,
+        "sma200": 524.07
       },
-      "rsi2": 19.8,
-      "weekly_rsi": 31.8,
-      "z_score": -1.76,
-      "vs200": -22.8,
-      "adx": 28.7,
-      "rvol": 0.32,
-      "dist52": -37.6,
+      "rsi2": 4.3,
+      "weekly_rsi": 32.0,
+      "z_score": -2.0,
+      "vs200": -26.0,
+      "adx": 30.0,
+      "rvol": 0.71,
+      "dist52": -40.3,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 11.4,
         "de": 0.13,
-        "pe": 24.06,
+        "pe": 23.03,
         "rev_g": 4.9,
         "eg": 8.5,
         "op_margin": 25.0,
@@ -44,43 +44,39 @@
         "sector": "Real Estate",
         "quality_ok": false
       },
-      "ai": {
-        "score": 4,
-        "bull": "Low debt and decent margins, but weak momentum and sluggish revenue growth.",
-        "risk": "Below 200DMA with a negative trend and weak weekly RSI."
-      }
+      "ai": {}
     },
     {
       "symbol": "APARINDS.NS",
       "label": "APARINDS",
-      "price": 14725.0,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 5.3). Wait for a sharper dip below \u20b914379.5 or RSI(2) < 10 before taking a swing entry.",
+      "price": 13947.0,
+      "signal": "HOLD",
+      "reason": "Below 200-DMA (\u20b914487.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 5.3). Wait for a sharper dip below \u20b914379.5 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 13233.59,
-        "risk_pct": 10.1
+        "signal": "HOLD",
+        "reason": "Below 200-DMA (\u20b914487.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "stop": null,
+        "risk_pct": null
       },
       "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+1.8% vs 200-DMA), pulled back to support (50-DMA \u20b915025.7, Z +0.1\u03c3, W-RSI 48). Good staggered add.",
-        "support": 15025.66,
-        "sma200": 14469.31
+        "signal": "WATCH",
+        "reason": "Testing 200-DMA support (-3.7% vs \u20b914487.1). Hold existing core; wait for a clean reclaim above \u20b914487.1 before adding.",
+        "support": 14966.32,
+        "sma200": 14487.08
       },
-      "rsi2": 5.3,
-      "weekly_rsi": 48.4,
-      "z_score": 0.11,
-      "vs200": 1.8,
-      "adx": 18.5,
-      "rvol": 0.46,
-      "dist52": -23.6,
-      "stop": 13233.59,
-      "risk_pct": 10.1,
+      "rsi2": 0.9,
+      "weekly_rsi": 45.4,
+      "z_score": -0.22,
+      "vs200": -3.7,
+      "adx": 19.8,
+      "rvol": 1.41,
+      "dist52": -27.6,
+      "stop": null,
+      "risk_pct": null,
       "fundamentals": {
         "roe": 20.6,
         "de": 0.12,
-        "pe": 43.38,
+        "pe": 41.09,
         "rev_g": 21.3,
         "eg": 75.5,
         "op_margin": 8.8,
@@ -88,43 +84,39 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {
-        "score": 7,
-        "bull": "Strong earnings growth and solid ROE support long-term bullish trend.",
-        "risk": "High valuation and low operating margins warrant cautious entry."
-      }
+      "ai": {}
     },
     {
       "symbol": "BDL.NS",
       "label": "BDL",
-      "price": 1073.8,
+      "price": 1076.7,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b91228.4) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b91227.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b91228.4) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b91227.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-12.6% below 200-DMA \u20b91228.4, W-RSI 42). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 1079.57,
-        "sma200": 1228.37
+        "reason": "Structural breakdown (-12.2% below 200-DMA \u20b91227.0, W-RSI 43). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 1078.57,
+        "sma200": 1226.97
       },
-      "rsi2": 1.9,
-      "weekly_rsi": 41.9,
-      "z_score": -1.28,
-      "vs200": -12.6,
-      "adx": 26.4,
-      "rvol": 0.82,
-      "dist52": -32.6,
+      "rsi2": 13.8,
+      "weekly_rsi": 43.2,
+      "z_score": -1.24,
+      "vs200": -12.2,
+      "adx": 25.9,
+      "rvol": 0.62,
+      "dist52": -32.4,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 11.2,
         "de": 0.0,
-        "pe": 80.56,
+        "pe": 80.77,
         "rev_g": 45.1,
         "eg": -14.9,
         "op_margin": 5.6,
@@ -132,87 +124,39 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {
-        "score": 4,
-        "bull": "Strong revenue growth backed by robust defense sector positioning.",
-        "risk": "Very high P/E ratio, declining earnings, and bearish technical structure."
-      }
-    },
-    {
-      "symbol": "BEL.NS",
-      "label": "BEL",
-      "price": 400.0,
-      "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9411.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9411.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "WATCH",
-        "reason": "Testing 200-DMA support (-2.7% vs \u20b9411.0). Hold existing core; wait for a clean reclaim above \u20b9411.0 before adding.",
-        "support": 400.48,
-        "sma200": 410.97
-      },
-      "rsi2": 5.2,
-      "weekly_rsi": 47.9,
-      "z_score": -0.52,
-      "vs200": -2.7,
-      "adx": 19.8,
-      "rvol": 1.41,
-      "dist52": -15.5,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 26.7,
-        "de": 0.0,
-        "pe": 45.71,
-        "rev_g": 26.5,
-        "eg": 19.9,
-        "op_margin": 26.3,
-        "net_margin": 21.2,
-        "sector": "Industrials",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 6,
-        "bull": "Exceptional profitability, strong ROE, and solid revenue growth momentum.",
-        "risk": "Stretched valuation and hovering slightly below the 200-day moving average."
-      }
+      "ai": {}
     },
     {
       "symbol": "BHARATFORG.NS",
       "label": "BHARATFORG",
-      "price": 1842.5,
+      "price": 1770.0,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b91923.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b91923.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b91923.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b91923.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
-        "signal": "WATCH",
-        "reason": "Testing 200-DMA support (-4.2% vs \u20b91923.9). Hold existing core; wait for a clean reclaim above \u20b91923.9 before adding.",
-        "support": 1805.61,
-        "sma200": 1923.88
+        "signal": "EXIT",
+        "reason": "Structural breakdown (-8.0% below 200-DMA \u20b91923.1, W-RSI 44). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 1803.97,
+        "sma200": 1923.11
       },
-      "rsi2": 26.8,
-      "weekly_rsi": 47.2,
-      "z_score": -0.55,
-      "vs200": -4.2,
-      "adx": 28.6,
-      "rvol": 0.5,
-      "dist52": -19.7,
+      "rsi2": 6.7,
+      "weekly_rsi": 44.5,
+      "z_score": -1.03,
+      "vs200": -8.0,
+      "adx": 27.0,
+      "rvol": 2.34,
+      "dist52": -22.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 6.7,
         "de": 0.68,
-        "pe": 129.03,
+        "pe": 123.95,
         "rev_g": 20.8,
         "eg": -7.8,
         "op_margin": 10.7,
@@ -220,43 +164,39 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {
-        "score": 5,
-        "bull": "Decent revenue growth in industrials with manageable leverage.",
-        "risk": "Extremely high P/E of 129 and declining earnings raise major concerns."
-      }
+      "ai": {}
     },
     {
       "symbol": "BHEL.NS",
       "label": "BHEL",
-      "price": 454.0,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 78, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "price": 426.0,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 3.8). Wait for a sharper dip below \u20b9422.3 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 78, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 3.8). Wait for a sharper dip below \u20b9422.3 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 392.92,
+        "risk_pct": 7.8
       },
       "long_term": {
-        "signal": "HOLD",
-        "reason": "Healthy core uptrend (+15.6% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b9427.7).",
-        "support": 427.73,
-        "sma200": 392.75
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+8.2% vs 200-DMA), pulled back to support (50-DMA \u20b9427.6, Z +0.6\u03c3, W-RSI 54). Good staggered add.",
+        "support": 427.56,
+        "sma200": 393.58
       },
-      "rsi2": 78.3,
-      "weekly_rsi": 60.5,
-      "z_score": 1.09,
-      "vs200": 15.6,
-      "adx": 8.9,
-      "rvol": 1.04,
-      "dist52": -2.2,
-      "stop": null,
-      "risk_pct": null,
+      "rsi2": 3.8,
+      "weekly_rsi": 54.4,
+      "z_score": 0.58,
+      "vs200": 8.2,
+      "adx": 9.7,
+      "rvol": 2.4,
+      "dist52": -8.2,
+      "stop": 392.92,
+      "risk_pct": 7.8,
       "fundamentals": {
         "roe": 11.3,
         "de": 0.22,
-        "pe": 55.03,
+        "pe": 51.51,
         "rev_g": 27.2,
         "eg": 118.5,
         "op_margin": 8.4,
@@ -264,43 +204,39 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {
-        "score": 6,
-        "bull": "Strong turnaround in earnings growth with prices above 200DMA.",
-        "risk": "High valuation multiple and modest operating margins present volatility risks."
-      }
+      "ai": {}
     },
     {
       "symbol": "BLUESTARCO.NS",
       "label": "BLUESTARCO",
-      "price": 1640.0,
+      "price": 1598.2,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b91644.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b91643.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b91644.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b91643.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "WATCH",
-        "reason": "Testing 200-DMA support (-0.3% vs \u20b91644.8). Hold existing core; wait for a clean reclaim above \u20b91644.8 before adding.",
-        "support": 1664.97,
-        "sma200": 1644.77
+        "reason": "Testing 200-DMA support (-2.7% vs \u20b91643.0). Hold existing core; wait for a clean reclaim above \u20b91643.0 before adding.",
+        "support": 1665.09,
+        "sma200": 1643.02
       },
-      "rsi2": 46.0,
-      "weekly_rsi": 49.9,
-      "z_score": -0.04,
-      "vs200": -0.3,
-      "adx": 23.1,
-      "rvol": 0.52,
-      "dist52": -19.2,
+      "rsi2": 12.1,
+      "weekly_rsi": 47.5,
+      "z_score": -0.4,
+      "vs200": -2.7,
+      "adx": 23.4,
+      "rvol": 0.72,
+      "dist52": -21.3,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 16.2,
         "de": 0.22,
-        "pe": 63.13,
+        "pe": 61.52,
         "rev_g": 21.0,
         "eg": 25.6,
         "op_margin": 5.2,
@@ -308,43 +244,39 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {
-        "score": 6,
-        "bull": "Solid earnings momentum and healthy capital returns underpin long-term potential.",
-        "risk": "Low operating margins and consolidation near the 200-day average."
-      }
+      "ai": {}
     },
     {
       "symbol": "COCHINSHIP.NS",
       "label": "COCHINSHIP",
-      "price": 1051.5,
+      "price": 1060.3,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b91378.2) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b91376.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b91378.2) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b91376.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-23.7% below 200-DMA \u20b91378.2, W-RSI 31). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 1144.42,
-        "sma200": 1378.17
+        "reason": "Structural breakdown (-22.9% below 200-DMA \u20b91376.0, W-RSI 36). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 1140.54,
+        "sma200": 1376.02
       },
-      "rsi2": 3.0,
-      "weekly_rsi": 30.7,
-      "z_score": -1.91,
-      "vs200": -23.7,
-      "adx": 16.5,
-      "rvol": 1.0,
-      "dist52": -42.9,
+      "rsi2": 48.2,
+      "weekly_rsi": 35.5,
+      "z_score": -1.83,
+      "vs200": -22.9,
+      "adx": 17.8,
+      "rvol": 1.11,
+      "dist52": -42.5,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 10.7,
         "de": 0.39,
-        "pe": 43.72,
+        "pe": 44.53,
         "rev_g": 11.7,
         "eg": -50.1,
         "op_margin": 17.0,
@@ -352,43 +284,39 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {
-        "score": 4,
-        "bull": "Strong order book potential in shipbuilding with healthy net margins.",
-        "risk": "Sharp correction below 200DMA and 50% drop in recent earnings."
-      }
+      "ai": {}
     },
     {
       "symbol": "EXIDEIND.NS",
       "label": "EXIDEIND",
-      "price": 409.2,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "price": 395.9,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 12.8). Wait for a sharper dip below \u20b9368.3 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 12.8). Wait for a sharper dip below \u20b9368.3 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 365.69,
+        "risk_pct": 7.6
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+5.8% vs 200-DMA), pulled back to support (50-DMA \u20b9378.4, Z +0.5\u03c3, W-RSI 54). Good staggered add.",
-        "support": 378.39,
-        "sma200": 386.77
+        "reason": "Core accumulation zone: primary uptrend intact (+2.3% vs 200-DMA), pulled back to support (50-DMA \u20b9378.8, Z +0.2\u03c3, W-RSI 52). Good staggered add.",
+        "support": 378.82,
+        "sma200": 387.17
       },
-      "rsi2": 46.3,
-      "weekly_rsi": 53.5,
-      "z_score": 0.48,
-      "vs200": 5.8,
-      "adx": 26.0,
-      "rvol": 0.96,
-      "dist52": -17.6,
-      "stop": null,
-      "risk_pct": null,
+      "rsi2": 12.8,
+      "weekly_rsi": 51.5,
+      "z_score": 0.19,
+      "vs200": 2.3,
+      "adx": 25.1,
+      "rvol": 0.91,
+      "dist52": -20.2,
+      "stop": 365.69,
+      "risk_pct": 7.6,
       "fundamentals": {
         "roe": 7.3,
         "de": 0.12,
-        "pe": 33.24,
+        "pe": 32.11,
         "rev_g": 21.2,
         "eg": 66.8,
         "op_margin": 7.9,
@@ -396,37 +324,33 @@
         "sector": "Consumer Cyclical",
         "quality_ok": false
       },
-      "ai": {
-        "score": 7,
-        "bull": "Strong earnings resurgence and positive momentum above the 200DMA.",
-        "risk": "Low ROE and thin operating margins limit aggressive upside potential."
-      }
+      "ai": {}
     },
     {
       "symbol": "GOLDBEES.NS",
       "label": "GOLDBEES",
-      "price": 102.52,
+      "price": 101.05,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9120.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9119.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9120.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9119.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-14.6% below 200-DMA \u20b9120.0, W-RSI 31). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 109.07,
-        "sma200": 120.01
+        "reason": "Structural breakdown (-15.7% below 200-DMA \u20b9119.9, W-RSI 33). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 108.7,
+        "sma200": 119.86
       },
-      "rsi2": 62.6,
-      "weekly_rsi": 31.1,
-      "z_score": -2.12,
-      "vs200": -14.6,
-      "adx": 33.4,
-      "rvol": 0.71,
-      "dist52": -30.8,
+      "rsi2": 18.3,
+      "weekly_rsi": 32.7,
+      "z_score": -2.27,
+      "vs200": -15.7,
+      "adx": 33.5,
+      "rvol": 1.01,
+      "dist52": -31.8,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
@@ -440,43 +364,39 @@
         "sector": "",
         "quality_ok": true
       },
-      "ai": {
-        "score": 3,
-        "bull": "Serves as a hedge asset tracking underlying gold prices.",
-        "risk": "Trading below 200DMA with weak short-term momentum indicators."
-      }
+      "ai": {}
     },
     {
       "symbol": "HAL.NS",
       "label": "HAL",
-      "price": 5452.0,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 3.6). Wait for a sharper dip below \u20b95308.3 or RSI(2) < 10 before taking a swing entry.",
+      "price": 5247.5,
+      "signal": "BUY",
+      "reason": "Oversold swing dip in uptrend: RSI(2) at 1.3 and price broke below 20D lower band (\u20b95272.9). 3\u20137 day mean-reversion setup; ATR stop \u20b94856.8 (-7.4%).",
       "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 3.6). Wait for a sharper dip below \u20b95308.3 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 5076.88,
-        "risk_pct": 6.9
+        "signal": "BUY",
+        "reason": "Oversold swing dip in uptrend: RSI(2) at 1.3 and price broke below 20D lower band (\u20b95272.9). 3\u20137 day mean-reversion setup; ATR stop \u20b94856.8 (-7.4%).",
+        "stop": 4856.76,
+        "risk_pct": 7.4
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+17.5% vs 200-DMA), pulled back to support (50-DMA \u20b95147.9, Z +1.8\u03c3, W-RSI 62). Good staggered add.",
-        "support": 5147.86,
-        "sma200": 4641.67
+        "reason": "Core accumulation zone: primary uptrend intact (+12.9% vs 200-DMA), pulled back to support (50-DMA \u20b95154.6, Z +1.3\u03c3, W-RSI 56). Good staggered add.",
+        "support": 5154.61,
+        "sma200": 4647.79
       },
-      "rsi2": 3.6,
-      "weekly_rsi": 61.8,
-      "z_score": 1.77,
-      "vs200": 17.5,
-      "adx": 35.8,
-      "rvol": 1.47,
-      "dist52": -8.6,
-      "stop": 5076.88,
-      "risk_pct": 6.9,
+      "rsi2": 1.3,
+      "weekly_rsi": 56.4,
+      "z_score": 1.31,
+      "vs200": 12.9,
+      "adx": 33.3,
+      "rvol": 1.23,
+      "dist52": -12.0,
+      "stop": 4856.76,
+      "risk_pct": 7.4,
       "fundamentals": {
         "roe": 23.6,
         "de": 0.0,
-        "pe": 38.03,
+        "pe": 36.6,
         "rev_g": 14.9,
         "eg": 15.9,
         "op_margin": 20.7,
@@ -484,43 +404,39 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {
-        "score": 8,
-        "bull": "High ROE, robust margins, and strong technical momentum above 200DMA.",
-        "risk": "Elevated valuation leaves little room for execution delays."
-      }
+      "ai": {}
     },
     {
       "symbol": "HDFCBANK.NS",
       "label": "HDFCBANK",
-      "price": 850.75,
+      "price": 831.8,
       "signal": "BUY",
-      "reason": "Oversold swing dip in uptrend: RSI(2) at 0.7 and price broke below 20D lower band (\u20b9850.9). 3\u20137 day mean-reversion setup; ATR stop \u20b9810.7 (-4.7%).",
+      "reason": "Oversold swing dip in uptrend: RSI(2) at 0.1 and price broke below 20D lower band (\u20b9843.0). 3\u20137 day mean-reversion setup; ATR stop \u20b9790.2 (-5.0%).",
       "short_term": {
         "signal": "BUY",
-        "reason": "Oversold swing dip in uptrend: RSI(2) at 0.7 and price broke below 20D lower band (\u20b9850.9). 3\u20137 day mean-reversion setup; ATR stop \u20b9810.7 (-4.7%).",
-        "stop": 810.67,
-        "risk_pct": 4.7
+        "reason": "Oversold swing dip in uptrend: RSI(2) at 0.1 and price broke below 20D lower band (\u20b9843.0). 3\u20137 day mean-reversion setup; ATR stop \u20b9790.2 (-5.0%).",
+        "stop": 790.21,
+        "risk_pct": 5.0
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+10.1% vs 200-DMA), pulled back to support (50-DMA \u20b9806.3, Z +1.5\u03c3, W-RSI 60). Good staggered add.",
-        "support": 806.29,
-        "sma200": 772.74
+        "reason": "Core accumulation zone: primary uptrend intact (+7.7% vs 200-DMA), pulled back to support (50-DMA \u20b9808.4, Z +1.1\u03c3, W-RSI 56). Good staggered add.",
+        "support": 808.39,
+        "sma200": 772.62
       },
-      "rsi2": 0.7,
-      "weekly_rsi": 60.3,
-      "z_score": 1.48,
-      "vs200": 10.1,
-      "adx": 27.8,
-      "rvol": 1.91,
-      "dist52": -15.5,
-      "stop": 810.67,
-      "risk_pct": 4.7,
+      "rsi2": 0.1,
+      "weekly_rsi": 56.5,
+      "z_score": 1.13,
+      "vs200": 7.7,
+      "adx": 27.4,
+      "rvol": 1.05,
+      "dist52": -17.3,
+      "stop": 790.21,
+      "risk_pct": 5.0,
       "fundamentals": {
         "roe": 11.0,
         "de": null,
-        "pe": 18.6,
+        "pe": 18.18,
         "rev_g": 80.8,
         "eg": 21.3,
         "op_margin": 36.6,
@@ -528,43 +444,39 @@
         "sector": "Financial Services",
         "quality_ok": false
       },
-      "ai": {
-        "score": 8,
-        "bull": "Massive revenue growth and solid recovery above key moving averages.",
-        "risk": "Moderate ROE levels compared to historical banking standards."
-      }
+      "ai": {}
     },
     {
       "symbol": "ICICIBANK.NS",
       "label": "ICICIBANK",
-      "price": 1642.1,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 64, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "price": 1612.0,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 12.9). Wait for a sharper dip below \u20b91611.0 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 64, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 12.9). Wait for a sharper dip below \u20b91611.0 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1534.53,
+        "risk_pct": 4.8
       },
       "long_term": {
         "signal": "HOLD",
-        "reason": "Healthy core uptrend (+17.5% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b91561.5).",
-        "support": 1561.54,
-        "sma200": 1397.37
+        "reason": "Healthy core uptrend (+15.2% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b91566.0).",
+        "support": 1565.99,
+        "sma200": 1398.86
       },
-      "rsi2": 63.5,
-      "weekly_rsi": 64.8,
-      "z_score": 1.95,
-      "vs200": 17.5,
-      "adx": 33.1,
-      "rvol": 0.9,
-      "dist52": -2.6,
-      "stop": null,
-      "risk_pct": null,
+      "rsi2": 12.9,
+      "weekly_rsi": 66.1,
+      "z_score": 1.68,
+      "vs200": 15.2,
+      "adx": 30.9,
+      "rvol": 0.88,
+      "dist52": -4.3,
+      "stop": 1534.53,
+      "risk_pct": 4.8,
       "fundamentals": {
         "roe": 16.5,
         "de": null,
-        "pe": 20.17,
+        "pe": 19.8,
         "rev_g": 15.8,
         "eg": 22.1,
         "op_margin": 30.0,
@@ -572,16 +484,12 @@
         "sector": "Financial Services",
         "quality_ok": true
       },
-      "ai": {
-        "score": 7,
-        "bull": "Consistent earnings growth, strong ROE, and robust technical uptrend.",
-        "risk": "Trading near upper valuation bands with potential consolidation ahead."
-      }
+      "ai": {}
     },
     {
       "symbol": "IDEA.NS",
       "label": "IDEA",
-      "price": 10.54,
+      "price": 9.97,
       "signal": "HOLD",
       "reason": "Below 200-DMA (\u20b912.5) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
@@ -592,23 +500,23 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-15.6% below 200-DMA \u20b912.5, W-RSI 37). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 11.86,
+        "reason": "Structural breakdown (-20.2% below 200-DMA \u20b912.5, W-RSI 35). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 11.81,
         "sma200": 12.49
       },
-      "rsi2": 1.5,
-      "weekly_rsi": 37.0,
-      "z_score": -1.05,
-      "vs200": -15.6,
-      "adx": 31.8,
-      "rvol": 0.92,
-      "dist52": -33.2,
+      "rsi2": 0.3,
+      "weekly_rsi": 35.2,
+      "z_score": -1.36,
+      "vs200": -20.2,
+      "adx": 34.2,
+      "rvol": 2.99,
+      "dist52": -36.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": null,
         "de": null,
-        "pe": 3.09,
+        "pe": 2.92,
         "rev_g": 6.3,
         "eg": null,
         "op_margin": -5.4,
@@ -616,43 +524,39 @@
         "sector": "Communication Services",
         "quality_ok": true
       },
-      "ai": {
-        "score": 2,
-        "bull": "Massive top-line revenue scale in the telecom sector.",
-        "risk": "Negative operating margins and persistent technical weakness."
-      }
+      "ai": {}
     },
     {
       "symbol": "IDFCFIRSTB.NS",
       "label": "IDFCFIRSTB",
-      "price": 79.3,
-      "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 19.9). Wait for a sharper dip below \u20b978.1 or RSI(2) < 10 before taking a swing entry.",
+      "price": 80.77,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 64, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
-        "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 19.9). Wait for a sharper dip below \u20b978.1 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 73.71,
-        "risk_pct": 7.0
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 64, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+2.7% vs 200-DMA), pulled back to support (50-DMA \u20b980.6, Z +0.3\u03c3, W-RSI 48). Good staggered add.",
-        "support": 80.55,
-        "sma200": 77.22
+        "reason": "Core accumulation zone: primary uptrend intact (+4.5% vs 200-DMA), pulled back to support (50-DMA \u20b980.6, Z +0.4\u03c3, W-RSI 50). Good staggered add.",
+        "support": 80.59,
+        "sma200": 77.28
       },
-      "rsi2": 19.9,
-      "weekly_rsi": 48.2,
-      "z_score": 0.27,
-      "vs200": 2.7,
+      "rsi2": 63.7,
+      "weekly_rsi": 50.4,
+      "z_score": 0.45,
+      "vs200": 4.5,
       "adx": 27.3,
-      "rvol": 1.1,
-      "dist52": -11.5,
-      "stop": 73.71,
-      "risk_pct": 7.0,
+      "rvol": 3.5,
+      "dist52": -9.9,
+      "stop": null,
+      "risk_pct": null,
       "fundamentals": {
         "roe": 6.3,
         "de": null,
-        "pe": 23.32,
+        "pe": 23.41,
         "rev_g": 32.5,
         "eg": 245.7,
         "op_margin": 13.7,
@@ -660,43 +564,39 @@
         "sector": "Financial Services",
         "quality_ok": false
       },
-      "ai": {
-        "score": 7,
-        "bull": "Strong high-growth trajectory with massive earnings recovery.",
-        "risk": "Low ROE and volatile near-term price consolidation."
-      }
+      "ai": {}
     },
     {
       "symbol": "ITC.NS",
       "label": "ITC",
-      "price": 298.05,
+      "price": 293.1,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 44, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 12, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 44, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 12, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+4.0% vs 200-DMA), pulled back to support (50-DMA \u20b9288.9, Z +0.7\u03c3, W-RSI 55). Good staggered add.",
-        "support": 288.86,
-        "sma200": 286.66
+        "reason": "Core accumulation zone: primary uptrend intact (+2.3% vs 200-DMA), pulled back to support (50-DMA \u20b9289.4, Z +0.4\u03c3, W-RSI 52). Good staggered add.",
+        "support": 289.44,
+        "sma200": 286.58
       },
-      "rsi2": 44.1,
-      "weekly_rsi": 55.4,
-      "z_score": 0.69,
-      "vs200": 4.0,
-      "adx": 19.2,
-      "rvol": 0.98,
-      "dist52": -27.2,
+      "rsi2": 11.6,
+      "weekly_rsi": 52.0,
+      "z_score": 0.4,
+      "vs200": 2.3,
+      "adx": 17.9,
+      "rvol": 0.78,
+      "dist52": -28.4,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 26.8,
         "de": 0.01,
-        "pe": 19.95,
+        "pe": 19.41,
         "rev_g": 3.9,
         "eg": -18.8,
         "op_margin": 29.6,
@@ -709,34 +609,34 @@
     {
       "symbol": "ITCHOTELS.NS",
       "label": "ITCHOTELS",
-      "price": 197.48,
+      "price": 199.83,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 64, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 89, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 64, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 89, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "HOLD",
-        "reason": "Healthy core uptrend (+18.4% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b9183.5).",
-        "support": 183.53,
-        "sma200": 166.77
+        "reason": "Healthy core uptrend (+19.7% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b9184.4).",
+        "support": 184.35,
+        "sma200": 166.93
       },
-      "rsi2": 64.4,
-      "weekly_rsi": 64.9,
-      "z_score": 2.09,
-      "vs200": 18.4,
-      "adx": 46.7,
-      "rvol": 0.19,
-      "dist52": -4.8,
+      "rsi2": 88.8,
+      "weekly_rsi": 65.1,
+      "z_score": 2.21,
+      "vs200": 19.7,
+      "adx": 46.1,
+      "rvol": 2.46,
+      "dist52": -3.6,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 8.2,
         "de": 0.01,
-        "pe": 43.69,
+        "pe": 44.6,
         "rev_g": 25.6,
         "eg": 50.0,
         "op_margin": 25.6,
@@ -749,34 +649,34 @@
     {
       "symbol": "KEC.NS",
       "label": "KEC",
-      "price": 303.45,
+      "price": 295.05,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9444.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9443.3) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9444.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9443.3) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-31.7% below 200-DMA \u20b9444.6, W-RSI 27). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 315.34,
-        "sma200": 444.6
+        "reason": "Structural breakdown (-33.4% below 200-DMA \u20b9443.3, W-RSI 25). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 314.12,
+        "sma200": 443.34
       },
-      "rsi2": 21.8,
-      "weekly_rsi": 26.6,
-      "z_score": -1.5,
-      "vs200": -31.7,
-      "adx": 20.3,
-      "rvol": 0.2,
-      "dist52": -60.3,
+      "rsi2": 10.0,
+      "weekly_rsi": 25.0,
+      "z_score": -1.58,
+      "vs200": -33.4,
+      "adx": 19.0,
+      "rvol": 0.3,
+      "dist52": -61.4,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 7.2,
         "de": 1.04,
-        "pe": 19.11,
+        "pe": 18.58,
         "rev_g": -10.2,
         "eg": -81.5,
         "op_margin": 5.2,
@@ -789,34 +689,34 @@
     {
       "symbol": "LT.NS",
       "label": "LT",
-      "price": 4187.0,
+      "price": 4187.5,
       "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 7.4). Wait for a sharper dip below \u20b94060.2 or RSI(2) < 10 before taking a swing entry.",
+      "reason": "Cooling inside uptrend (RSI-2 at 9.0). Wait for a sharper dip below \u20b94066.3 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 7.4). Wait for a sharper dip below \u20b94060.2 or RSI(2) < 10 before taking a swing entry.",
+        "reason": "Cooling inside uptrend (RSI-2 at 9.0). Wait for a sharper dip below \u20b94066.3 or RSI(2) < 10 before taking a swing entry.",
         "stop": 4007.59,
         "risk_pct": 4.3
       },
       "long_term": {
         "signal": "HOLD",
-        "reason": "Healthy core uptrend (+5.9% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b94059.6).",
-        "support": 4059.57,
-        "sma200": 3953.39
+        "reason": "Healthy core uptrend (+5.9% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b94070.7).",
+        "support": 4070.68,
+        "sma200": 3954.58
       },
-      "rsi2": 7.4,
-      "weekly_rsi": 57.2,
+      "rsi2": 9.0,
+      "weekly_rsi": 57.8,
       "z_score": 1.18,
       "vs200": 5.9,
-      "adx": 34.6,
-      "rvol": 0.74,
+      "adx": 33.4,
+      "rvol": 0.88,
       "dist52": -5.7,
       "stop": 4007.59,
       "risk_pct": 4.3,
       "fundamentals": {
         "roe": 17.9,
         "de": 1.05,
-        "pe": 32.25,
+        "pe": 32.26,
         "rev_g": 16.9,
         "eg": 32.5,
         "op_margin": 10.5,
@@ -829,34 +729,34 @@
     {
       "symbol": "MUTHOOTFIN.NS",
       "label": "MUTHOOTFIN",
-      "price": 2490.4,
+      "price": 2420.0,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b92975.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b92971.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b92975.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b92971.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-16.3% below 200-DMA \u20b92975.9, W-RSI 39). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 2566.8,
-        "sma200": 2975.95
+        "reason": "Structural breakdown (-18.6% below 200-DMA \u20b92971.9, W-RSI 40). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 2563.2,
+        "sma200": 2971.85
       },
-      "rsi2": 79.4,
-      "weekly_rsi": 39.2,
-      "z_score": -1.45,
-      "vs200": -16.3,
-      "adx": 19.0,
-      "rvol": 0.8,
-      "dist52": -40.0,
+      "rsi2": 22.6,
+      "weekly_rsi": 39.5,
+      "z_score": -1.64,
+      "vs200": -18.6,
+      "adx": 18.6,
+      "rvol": 1.52,
+      "dist52": -41.7,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 31.6,
         "de": 4.01,
-        "pe": 8.2,
+        "pe": 7.96,
         "rev_g": 28.8,
         "eg": 34.1,
         "op_margin": 73.7,
@@ -869,34 +769,34 @@
     {
       "symbol": "NATIONALUM.NS",
       "label": "NATIONALUM",
-      "price": 288.3,
+      "price": 271.45,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9361.7) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9361.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9361.7) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9361.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-20.3% below 200-DMA \u20b9361.7, W-RSI 36). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 309.24,
-        "sma200": 361.68
+        "reason": "Structural breakdown (-24.8% below 200-DMA \u20b9361.1, W-RSI 34). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 308.3,
+        "sma200": 361.05
       },
-      "rsi2": 11.7,
-      "weekly_rsi": 35.5,
-      "z_score": -1.78,
-      "vs200": -20.3,
-      "adx": 14.5,
-      "rvol": 0.53,
-      "dist52": -35.2,
+      "rsi2": 1.9,
+      "weekly_rsi": 34.5,
+      "z_score": -2.16,
+      "vs200": -24.8,
+      "adx": 16.4,
+      "rvol": 5.23,
+      "dist52": -39.0,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 32.0,
         "de": 0.0,
-        "pe": 7.4,
+        "pe": 6.97,
         "rev_g": 26.3,
         "eg": 28.2,
         "op_margin": 43.5,
@@ -909,34 +809,34 @@
     {
       "symbol": "NETWEB.NS",
       "label": "NETWEB",
-      "price": 4129.6,
+      "price": 3940.4,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b94326.2) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b94329.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b94326.2) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b94329.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
-        "signal": "WATCH",
-        "reason": "Testing 200-DMA support (-4.5% vs \u20b94326.2). Hold existing core; wait for a clean reclaim above \u20b94326.2 before adding.",
-        "support": 4275.92,
-        "sma200": 4326.19
+        "signal": "EXIT",
+        "reason": "Structural breakdown (-9.0% below 200-DMA \u20b94329.8, W-RSI 44). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 4260.49,
+        "sma200": 4329.78
       },
-      "rsi2": 1.5,
-      "weekly_rsi": 45.4,
-      "z_score": -0.35,
-      "vs200": -4.5,
-      "adx": 14.4,
-      "rvol": 0.62,
-      "dist52": -29.0,
+      "rsi2": 0.4,
+      "weekly_rsi": 43.5,
+      "z_score": -0.69,
+      "vs200": -9.0,
+      "adx": 15.7,
+      "rvol": 0.94,
+      "dist52": -32.2,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 27.3,
         "de": 0.16,
-        "pe": 64.56,
+        "pe": 61.6,
         "rev_g": 335.7,
         "eg": 324.1,
         "op_margin": 13.5,
@@ -949,34 +849,34 @@
     {
       "symbol": "OIL.NS",
       "label": "OIL",
-      "price": 424.0,
+      "price": 427.8,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9457.3) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9457.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9457.3) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9457.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-7.3% below 200-DMA \u20b9457.3, W-RSI 41). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 437.51,
-        "sma200": 457.32
+        "reason": "Structural breakdown (-6.4% below 200-DMA \u20b9457.0, W-RSI 44). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 437.15,
+        "sma200": 457.04
       },
-      "rsi2": 81.8,
-      "weekly_rsi": 40.8,
-      "z_score": -1.32,
-      "vs200": -7.3,
-      "adx": 23.7,
-      "rvol": 1.28,
-      "dist52": -20.2,
+      "rsi2": 90.9,
+      "weekly_rsi": 44.0,
+      "z_score": -1.16,
+      "vs200": -6.4,
+      "adx": 23.9,
+      "rvol": 2.84,
+      "dist52": -19.4,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 15.8,
         "de": 0.59,
-        "pe": 7.47,
+        "pe": 7.61,
         "rev_g": 37.4,
         "eg": 61.6,
         "op_margin": 32.4,
@@ -989,34 +889,34 @@
     {
       "symbol": "ONGC.NS",
       "label": "ONGC",
-      "price": 216.0,
+      "price": 219.55,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9247.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9247.5) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9247.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9247.5) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-12.8% below 200-DMA \u20b9247.8, W-RSI 34). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 223.88,
-        "sma200": 247.79
+        "reason": "Structural breakdown (-11.3% below 200-DMA \u20b9247.5, W-RSI 38). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 223.78,
+        "sma200": 247.5
       },
-      "rsi2": 21.8,
-      "weekly_rsi": 33.5,
-      "z_score": -1.29,
-      "vs200": -12.8,
-      "adx": 28.7,
-      "rvol": 0.7,
-      "dist52": -29.8,
+      "rsi2": 84.6,
+      "weekly_rsi": 38.3,
+      "z_score": -1.14,
+      "vs200": -11.3,
+      "adx": 27.6,
+      "rvol": 1.07,
+      "dist52": -28.6,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 12.1,
         "de": 0.42,
-        "pe": 5.49,
+        "pe": 5.58,
         "rev_g": 25.6,
         "eg": 55.1,
         "op_margin": 9.5,
@@ -1029,7 +929,7 @@
     {
       "symbol": "PATELENG.NS",
       "label": "PATELENG",
-      "price": 24.72,
+      "price": 23.77,
       "signal": "HOLD",
       "reason": "Below 200-DMA (\u20b927.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
@@ -1040,23 +940,23 @@
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-8.3% below 200-DMA \u20b927.0, W-RSI 44). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 24.64,
-        "sma200": 26.97
+        "reason": "Structural breakdown (-11.8% below 200-DMA \u20b927.0, W-RSI 43). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 24.63,
+        "sma200": 26.96
       },
-      "rsi2": 22.9,
-      "weekly_rsi": 43.9,
-      "z_score": -0.87,
-      "vs200": -8.3,
-      "adx": 24.1,
-      "rvol": 0.16,
-      "dist52": -31.2,
+      "rsi2": 5.4,
+      "weekly_rsi": 43.3,
+      "z_score": -1.23,
+      "vs200": -11.8,
+      "adx": 23.0,
+      "rvol": 0.23,
+      "dist52": -33.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 7.0,
         "de": 0.29,
-        "pe": 8.38,
+        "pe": 8.06,
         "rev_g": 0.2,
         "eg": 2.5,
         "op_margin": 11.6,
@@ -1069,34 +969,34 @@
     {
       "symbol": "PINELABS.NS",
       "label": "PINELABS",
-      "price": 155.84,
+      "price": 156.07,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9164.4) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9164.3) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9164.4) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9164.3) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-5.2% below 200-DMA \u20b9164.4, W-RSI 43). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 163.53,
-        "sma200": 164.43
+        "reason": "Structural breakdown (-5.0% below 200-DMA \u20b9164.3, W-RSI 45). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 163.29,
+        "sma200": 164.33
       },
-      "rsi2": 37.1,
-      "weekly_rsi": 43.2,
-      "z_score": -0.58,
-      "vs200": -5.2,
-      "adx": 12.2,
-      "rvol": 0.56,
-      "dist52": -38.1,
+      "rsi2": 42.1,
+      "weekly_rsi": 44.7,
+      "z_score": -0.55,
+      "vs200": -5.0,
+      "adx": 13.0,
+      "rvol": 0.98,
+      "dist52": -38.0,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 3.3,
         "de": 0.06,
-        "pe": 112.12,
+        "pe": 112.28,
         "rev_g": 24.0,
         "eg": 450.0,
         "op_margin": 5.7,
@@ -1109,34 +1009,34 @@
     {
       "symbol": "POLYCAB.NS",
       "label": "POLYCAB",
-      "price": 7112.5,
+      "price": 6749.5,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b98413.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b98404.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b98413.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b98404.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-15.5% below 200-DMA \u20b98413.0, W-RSI 35). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 7598.21,
-        "sma200": 8412.98
+        "reason": "Structural breakdown (-19.7% below 200-DMA \u20b98404.0, W-RSI 32). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 7569.06,
+        "sma200": 8403.97
       },
-      "rsi2": 36.0,
-      "weekly_rsi": 34.6,
-      "z_score": -1.52,
-      "vs200": -15.5,
-      "adx": 22.7,
-      "rvol": 1.56,
-      "dist52": -29.8,
+      "rsi2": 2.6,
+      "weekly_rsi": 31.7,
+      "z_score": -1.91,
+      "vs200": -19.7,
+      "adx": 24.4,
+      "rvol": 3.38,
+      "dist52": -33.3,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 26.8,
         "de": 0.02,
-        "pe": 33.74,
+        "pe": 32.58,
         "rev_g": 52.8,
         "eg": 42.5,
         "op_margin": 12.6,
@@ -1149,34 +1049,34 @@
     {
       "symbol": "RELIANCE.NS",
       "label": "RELIANCE",
-      "price": 1221.0,
+      "price": 1220.7,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b91307.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b91306.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b91307.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b91306.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-6.6% below 200-DMA \u20b91307.8, W-RSI 42). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 1286.54,
-        "sma200": 1307.78
+        "reason": "Structural breakdown (-6.6% below 200-DMA \u20b91306.9, W-RSI 42). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 1286.65,
+        "sma200": 1306.86
       },
-      "rsi2": 7.0,
-      "weekly_rsi": 42.4,
-      "z_score": -1.33,
+      "rsi2": 6.7,
+      "weekly_rsi": 42.0,
+      "z_score": -1.32,
       "vs200": -6.6,
-      "adx": 36.9,
-      "rvol": 0.7,
-      "dist52": -24.2,
+      "adx": 38.1,
+      "rvol": 1.39,
+      "dist52": -24.3,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 8.8,
         "de": 0.44,
-        "pe": 20.16,
+        "pe": 20.12,
         "rev_g": 29.8,
         "eg": 40.7,
         "op_margin": 11.2,
@@ -1189,34 +1089,34 @@
     {
       "symbol": "RVNL.NS",
       "label": "RVNL",
-      "price": 179.8,
+      "price": 172.75,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9229.5) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9228.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9229.5) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9228.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-21.6% below 200-DMA \u20b9229.5, W-RSI 30). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 188.69,
-        "sma200": 229.45
+        "reason": "Structural breakdown (-24.5% below 200-DMA \u20b9228.9, W-RSI 33). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 188.21,
+        "sma200": 228.89
       },
-      "rsi2": 8.7,
-      "weekly_rsi": 29.5,
-      "z_score": -1.35,
-      "vs200": -21.6,
-      "adx": 11.1,
-      "rvol": 1.38,
-      "dist52": -55.1,
+      "rsi2": 1.9,
+      "weekly_rsi": 32.8,
+      "z_score": -1.53,
+      "vs200": -24.5,
+      "adx": 12.8,
+      "rvol": 1.62,
+      "dist52": -56.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 9.3,
         "de": 0.43,
-        "pe": 41.14,
+        "pe": 39.17,
         "rev_g": -8.2,
         "eg": 9.1,
         "op_margin": 4.5,
@@ -1229,34 +1129,34 @@
     {
       "symbol": "SBIN.NS",
       "label": "SBIN",
-      "price": 1085.1,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 26, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "price": 1071.7,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 12.5). Wait for a sharper dip below \u20b91063.8 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 26, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 12.5). Wait for a sharper dip below \u20b91063.8 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1013.06,
+        "risk_pct": 5.5
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+4.7% vs 200-DMA), pulled back to support (50-DMA \u20b91067.8, Z +0.9\u03c3, W-RSI 55). Good staggered add.",
-        "support": 1067.81,
-        "sma200": 1036.17
+        "reason": "Core accumulation zone: primary uptrend intact (+3.5% vs 200-DMA), pulled back to support (50-DMA \u20b91070.0, Z +0.6\u03c3, W-RSI 54). Good staggered add.",
+        "support": 1070.04,
+        "sma200": 1035.81
       },
-      "rsi2": 26.4,
-      "weekly_rsi": 55.0,
-      "z_score": 0.87,
-      "vs200": 4.7,
-      "adx": 25.6,
-      "rvol": 0.7,
-      "dist52": -12.1,
-      "stop": null,
-      "risk_pct": null,
+      "rsi2": 12.5,
+      "weekly_rsi": 54.4,
+      "z_score": 0.65,
+      "vs200": 3.5,
+      "adx": 24.2,
+      "rvol": 0.72,
+      "dist52": -13.2,
+      "stop": 1013.06,
+      "risk_pct": 5.5,
       "fundamentals": {
         "roe": 14.7,
         "de": null,
-        "pe": 11.08,
+        "pe": 10.94,
         "rev_g": 7.8,
         "eg": 20.4,
         "op_margin": 30.3,
@@ -1269,34 +1169,34 @@
     {
       "symbol": "SPARC.NS",
       "label": "SPARC",
-      "price": 158.85,
+      "price": 152.08,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9187.7) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9187.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9187.7) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9187.9) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-15.4% below 200-DMA \u20b9187.7, W-RSI 39). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 182.75,
-        "sma200": 187.72
+        "reason": "Structural breakdown (-19.0% below 200-DMA \u20b9187.9, W-RSI 37). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 182.03,
+        "sma200": 187.87
       },
-      "rsi2": 2.0,
-      "weekly_rsi": 38.9,
-      "z_score": -0.82,
-      "vs200": -15.4,
-      "adx": 22.8,
-      "rvol": 0.59,
-      "dist52": -45.0,
+      "rsi2": 0.6,
+      "weekly_rsi": 36.8,
+      "z_score": -1.02,
+      "vs200": -19.0,
+      "adx": 25.2,
+      "rvol": 0.9,
+      "dist52": -47.4,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 298.1,
         "de": 0.0,
-        "pe": 3.15,
+        "pe": 3.02,
         "rev_g": 282.1,
         "eg": null,
         "op_margin": 84.8,
@@ -1304,43 +1204,39 @@
         "sector": "Healthcare",
         "quality_ok": true
       },
-      "ai": {
-        "score": 4,
-        "bull": "Phenomenal margins and zero debt, but broken technical downtrend limits appeal.",
-        "risk": "Weak technicals and negative 52-week performance signal ongoing bearish momentum."
-      }
+      "ai": {}
     },
     {
       "symbol": "SUNPHARMA.NS",
       "label": "SUNPHARMA",
-      "price": 2167.5,
+      "price": 2206.2,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 81, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 94, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 81, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 94, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
-        "signal": "HOLD",
-        "reason": "Healthy core uptrend (+16.7% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b91905.9).",
-        "support": 1905.85,
-        "sma200": 1857.73
+        "signal": "TRIM",
+        "reason": "Stretched long-term run (+18.6% above 200-DMA, +3.3\u03c3, W-RSI 77). Consider trimming excess weight back to target allocation.",
+        "support": 1914.69,
+        "sma200": 1859.77
       },
-      "rsi2": 81.3,
-      "weekly_rsi": 70.4,
-      "z_score": 3.06,
-      "vs200": 16.7,
-      "adx": 49.3,
-      "rvol": 1.06,
-      "dist52": -0.7,
+      "rsi2": 94.0,
+      "weekly_rsi": 77.0,
+      "z_score": 3.33,
+      "vs200": 18.6,
+      "adx": 50.1,
+      "rvol": 1.53,
+      "dist52": 0.0,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 13.1,
         "de": 0.04,
-        "pe": 47.43,
+        "pe": 48.28,
         "rev_g": 11.9,
         "eg": -36.2,
         "op_margin": 23.3,
@@ -1350,41 +1246,41 @@
       },
       "ai": {
         "score": 6,
-        "bull": "Strong technical momentum near highs with solid operational efficiency.",
-        "risk": "Rich valuation and declining earnings growth warrant caution at current levels."
+        "bull": "Steady revenue growth with strong margins, trading well above 200D average.",
+        "risk": "High valuation P/E, negative earnings growth, and overbought weekly RSI of 77."
       }
     },
     {
       "symbol": "SUZLON.NS",
       "label": "SUZLON",
-      "price": 32.0,
+      "price": 30.48,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b945.7) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b945.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b945.7) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b945.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-29.9% below 200-DMA \u20b945.7, W-RSI 26). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 36.03,
-        "sma200": 45.66
+        "reason": "Structural breakdown (-33.2% below 200-DMA \u20b945.6, W-RSI 30). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 35.82,
+        "sma200": 45.61
       },
-      "rsi2": 62.0,
-      "weekly_rsi": 26.4,
-      "z_score": -1.74,
-      "vs200": -29.9,
-      "adx": 41.2,
-      "rvol": 0.8,
-      "dist52": -47.1,
+      "rsi2": 15.7,
+      "weekly_rsi": 30.1,
+      "z_score": -1.92,
+      "vs200": -33.2,
+      "adx": 41.0,
+      "rvol": 1.02,
+      "dist52": -49.6,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 24.9,
         "de": 0.07,
-        "pe": 19.51,
+        "pe": 18.59,
         "rev_g": 26.0,
         "eg": -68.8,
         "op_margin": 14.6,
@@ -1393,42 +1289,42 @@
         "quality_ok": true
       },
       "ai": {
-        "score": 3,
-        "bull": "Strong ROE and revenue growth, though trapped in severe technical downtrend.",
-        "risk": "Falling earnings growth and weak RSI highlight heavy downward price pressure."
+        "score": 4,
+        "bull": "Strong revenue growth and high ROE with low leverage.",
+        "risk": "Severe downtrend, negative earnings growth, and weak technical momentum."
       }
     },
     {
       "symbol": "SWSOLAR.NS",
       "label": "SWSOLAR",
-      "price": 146.42,
+      "price": 140.16,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9187.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9186.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9187.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9186.8) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-21.7% below 200-DMA \u20b9187.0, W-RSI 34). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 155.5,
-        "sma200": 186.98
+        "reason": "Structural breakdown (-25.0% below 200-DMA \u20b9186.8, W-RSI 35). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 154.8,
+        "sma200": 186.77
       },
-      "rsi2": 12.9,
-      "weekly_rsi": 34.2,
-      "z_score": -1.47,
-      "vs200": -21.7,
-      "adx": 12.8,
-      "rvol": 0.4,
-      "dist52": -43.9,
+      "rsi2": 2.9,
+      "weekly_rsi": 35.2,
+      "z_score": -1.68,
+      "vs200": -25.0,
+      "adx": 13.2,
+      "rvol": 0.51,
+      "dist52": -46.3,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 36.2,
         "de": 1.31,
-        "pe": 16.68,
+        "pe": 15.96,
         "rev_g": -12.6,
         "eg": null,
         "op_margin": 4.7,
@@ -1438,41 +1334,41 @@
       },
       "ai": {
         "score": 3,
-        "bull": "High ROE with zero debt, but technicals remain deeply depressed.",
-        "risk": "Thin margins, contracting revenues, and weak RSI point to ongoing struggles."
+        "bull": "High ROE with solid baseline return metrics despite top-line contraction.",
+        "risk": "High debt-to-equity of 1.31, plunging revenues, and negative momentum."
       }
     },
     {
       "symbol": "TATACOMM.NS",
       "label": "TATACOMM",
-      "price": 1689.4,
+      "price": 1645.9,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b91718.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b91719.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b91718.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b91719.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "WATCH",
-        "reason": "Testing 200-DMA support (-1.7% vs \u20b91718.1). Hold existing core; wait for a clean reclaim above \u20b91718.1 before adding.",
-        "support": 1740.2,
-        "sma200": 1718.07
+        "reason": "Testing 200-DMA support (-4.3% vs \u20b91719.0). Hold existing core; wait for a clean reclaim above \u20b91719.0 before adding.",
+        "support": 1737.85,
+        "sma200": 1719.01
       },
-      "rsi2": 17.0,
-      "weekly_rsi": 46.1,
-      "z_score": -0.19,
-      "vs200": -1.7,
-      "adx": 19.7,
-      "rvol": 0.4,
-      "dist52": -19.9,
+      "rsi2": 6.0,
+      "weekly_rsi": 44.8,
+      "z_score": -0.48,
+      "vs200": -4.3,
+      "adx": 19.4,
+      "rvol": 2.21,
+      "dist52": -22.0,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 33.8,
         "de": 3.71,
-        "pe": 43.7,
+        "pe": 42.57,
         "rev_g": 9.6,
         "eg": 86.0,
         "op_margin": 8.5,
@@ -1482,41 +1378,41 @@
       },
       "ai": {
         "score": 5,
-        "bull": "Robust earnings growth and high ROE with consolidation near 200DMA.",
-        "risk": "High debt-to-equity and expensive valuation temper bullish enthusiasm."
+        "bull": "Strong earnings growth and high ROE supported by solid demand.",
+        "risk": "High debt-to-equity ratio of 3.71 and weak technical indicators."
       }
     },
     {
       "symbol": "TMCV.NS",
       "label": "TMCV",
-      "price": 392.65,
+      "price": 382.2,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9423.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9422.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9423.0) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9422.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-7.2% below 200-DMA \u20b9423.0, W-RSI 41). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 420.06,
-        "sma200": 423.02
+        "reason": "Structural breakdown (-9.6% below 200-DMA \u20b9422.6, W-RSI 40). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 419.25,
+        "sma200": 422.56
       },
-      "rsi2": 8.8,
-      "weekly_rsi": 41.2,
-      "z_score": -1.15,
-      "vs200": -7.2,
-      "adx": 15.3,
-      "rvol": 0.61,
-      "dist52": -22.9,
+      "rsi2": 2.6,
+      "weekly_rsi": 40.3,
+      "z_score": -1.53,
+      "vs200": -9.6,
+      "adx": 17.0,
+      "rvol": 1.15,
+      "dist52": -24.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": null,
         "de": 0.25,
-        "pe": 22.55,
+        "pe": 22.29,
         "rev_g": 35.1,
         "eg": null,
         "op_margin": 8.6,
@@ -1526,35 +1422,35 @@
       },
       "ai": {
         "score": 4,
-        "bull": "Strong revenue growth and low debt, but technicals are lagging.",
-        "risk": "Indifferent technical momentum and unproven sustained profitability restrict upside."
+        "bull": "Robust top-line revenue growth and low leverage ratio.",
+        "risk": "Negative earnings and technical breakdown below the 200-day moving average."
       }
     },
     {
       "symbol": "TMPV.NS",
       "label": "TMPV",
-      "price": 247.3,
+      "price": 249.45,
       "signal": "HOLD",
-      "reason": "Below 200-DMA (\u20b9317.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+      "reason": "Below 200-DMA (\u20b9317.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Below 200-DMA (\u20b9317.6) \u2014 short-term swing longs paused to avoid catching a falling knife.",
+        "reason": "Below 200-DMA (\u20b9317.1) \u2014 short-term swing longs paused to avoid catching a falling knife.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "EXIT",
-        "reason": "Structural breakdown (-22.1% below 200-DMA \u20b9317.6, W-RSI 30). Long-term trend damaged \u2014 avoid adding and review core thesis.",
-        "support": 266.69,
-        "sma200": 317.61
+        "reason": "Structural breakdown (-21.3% below 200-DMA \u20b9317.1, W-RSI 34). Long-term trend damaged \u2014 avoid adding and review core thesis.",
+        "support": 265.94,
+        "sma200": 317.11
       },
-      "rsi2": 9.1,
-      "weekly_rsi": 29.9,
-      "z_score": -1.78,
-      "vs200": -22.1,
-      "adx": 16.9,
-      "rvol": 0.96,
-      "dist52": -39.4,
+      "rsi2": 57.4,
+      "weekly_rsi": 33.9,
+      "z_score": -1.7,
+      "vs200": -21.3,
+      "adx": 18.0,
+      "rvol": 1.11,
+      "dist52": -38.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
@@ -1570,43 +1466,87 @@
       },
       "ai": {
         "score": 2,
-        "bull": "Top-line expansion is visible, yet technicals and fundamentals remain weak.",
-        "risk": "Negative ROE, net losses, and heavy technical weakness signal high risk."
+        "bull": "Decent revenue growth in the consumer cyclical segment.",
+        "risk": "Negative net margins, unviable P/E, and persistent downward technical trend."
       }
     }
   ],
   "discovery": [
     {
+      "symbol": "BSE.NS",
+      "label": "BSE",
+      "price": 3966.0,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 3.3). Wait for a sharper dip below \u20b93896.2 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 3.3). Wait for a sharper dip below \u20b93896.2 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 3636.07,
+        "risk_pct": 8.3
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+10.1% vs 200-DMA), pulled back to support (50-DMA \u20b93857.8, Z +0.9\u03c3, W-RSI 57). Good staggered add.",
+        "support": 3857.84,
+        "sma200": 3603.06
+      },
+      "rsi2": 3.3,
+      "weekly_rsi": 56.7,
+      "z_score": 0.91,
+      "vs200": 10.1,
+      "adx": 39.6,
+      "rvol": 1.68,
+      "dist52": -10.8,
+      "stop": 3636.07,
+      "risk_pct": 8.3,
+      "fundamentals": {
+        "roe": 38.7,
+        "de": 0.0,
+        "pe": 53.01,
+        "rev_g": 35.9,
+        "eg": 44.8,
+        "op_margin": 78.5,
+        "net_margin": 49.8,
+        "sector": "Financial Services",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 9,
+        "bull": "Outstanding financial metrics with massive profit margins and high ROE.",
+        "risk": "Very high P/E valuation of 53 leaves little room for operational misses."
+      }
+    },
+    {
       "symbol": "ADANIPORTS.NS",
       "label": "ADANIPORTS",
-      "price": 1820.0,
+      "price": 1836.0,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 47, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 69, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 47, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 69, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+5.0% vs 200-DMA), pulled back to support (50-DMA \u20b91856.7, Z +0.6\u03c3, W-RSI 53). Good staggered add.",
-        "support": 1856.7,
-        "sma200": 1732.56
+        "reason": "Core accumulation zone: primary uptrend intact (+5.9% vs 200-DMA), pulled back to support (50-DMA \u20b91858.6, Z +0.7\u03c3, W-RSI 54). Good staggered add.",
+        "support": 1858.56,
+        "sma200": 1734.35
       },
-      "rsi2": 46.7,
-      "weekly_rsi": 53.2,
-      "z_score": 0.58,
-      "vs200": 5.0,
-      "adx": 22.6,
-      "rvol": 0.44,
-      "dist52": -8.0,
+      "rsi2": 69.4,
+      "weekly_rsi": 54.4,
+      "z_score": 0.68,
+      "vs200": 5.9,
+      "adx": 22.2,
+      "rvol": 0.47,
+      "dist52": -7.2,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 15.6,
         "de": 0.63,
-        "pe": 30.37,
+        "pe": 30.64,
         "rev_g": 23.7,
         "eg": 9.2,
         "op_margin": 44.0,
@@ -1616,41 +1556,41 @@
       },
       "ai": {
         "score": 8,
-        "bull": "Outstanding margins, steady revenue growth, and bullish trend above 200DMA.",
-        "risk": "Moderate debt-to-equity and slightly rich valuation require careful monitoring."
+        "bull": "Exceptional operating margins and stable growth with positive long-term technical trend.",
+        "risk": "Moderate debt levels and valuation premium require careful monitoring."
       }
     },
     {
       "symbol": "BHARTIARTL.NS",
       "label": "BHARTIARTL",
-      "price": 1954.0,
+      "price": 1957.0,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 44, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 54, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 44, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 54, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+2.7% vs 200-DMA), pulled back to support (50-DMA \u20b92027.9, Z +0.5\u03c3, W-RSI 50). Good staggered add.",
-        "support": 2027.9,
-        "sma200": 1902.88
+        "reason": "Core accumulation zone: primary uptrend intact (+2.8% vs 200-DMA), pulled back to support (50-DMA \u20b92030.0, Z +0.6\u03c3, W-RSI 50). Good staggered add.",
+        "support": 2029.96,
+        "sma200": 1903.31
       },
-      "rsi2": 43.6,
-      "weekly_rsi": 49.6,
-      "z_score": 0.53,
-      "vs200": 2.7,
-      "adx": 21.7,
-      "rvol": 0.69,
-      "dist52": -10.1,
+      "rsi2": 54.1,
+      "weekly_rsi": 49.7,
+      "z_score": 0.56,
+      "vs200": 2.8,
+      "adx": 21.4,
+      "rvol": 0.74,
+      "dist52": -9.9,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 21.4,
         "de": 1.0,
-        "pe": 38.47,
+        "pe": 38.53,
         "rev_g": 16.7,
         "eg": 26.0,
         "op_margin": 32.7,
@@ -1660,14 +1600,146 @@
       },
       "ai": {
         "score": 8,
-        "bull": "Strong compounding with robust margins and solid technical uptrend support.",
-        "risk": "Elevated debt levels and demanding P/E multiple pose potential headwinds."
+        "bull": "Robust revenue growth, high ROE, and excellent operating margins driving momentum.",
+        "risk": "Unit debt load and rich P/E valuation limit aggressive multiple expansion."
+      }
+    },
+    {
+      "symbol": "JSWSTEEL.NS",
+      "label": "JSWSTEEL",
+      "price": 1286.8,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 14.2). Wait for a sharper dip below \u20b91282.0 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 14.2). Wait for a sharper dip below \u20b91282.0 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1221.7,
+        "risk_pct": 5.1
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+1.7% vs 200-DMA), pulled back to support (50-DMA \u20b91306.5, Z +0.4\u03c3, W-RSI 51). Good staggered add.",
+        "support": 1306.47,
+        "sma200": 1265.51
+      },
+      "rsi2": 14.2,
+      "weekly_rsi": 51.1,
+      "z_score": 0.39,
+      "vs200": 1.7,
+      "adx": 7.9,
+      "rvol": 1.1,
+      "dist52": -6.1,
+      "stop": 1221.7,
+      "risk_pct": 5.1,
+      "fundamentals": {
+        "roe": 31.9,
+        "de": 0.62,
+        "pe": 11.01,
+        "rev_g": 20.7,
+        "eg": 225.2,
+        "op_margin": 14.5,
+        "net_margin": 14.3,
+        "sector": "Basic Materials",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 8,
+        "bull": "Massive earnings surge, high ROE, and attractive P/E valuation near 11.",
+        "risk": "Cyclical commodity risk and heavy capital expenditure debt obligations."
       }
     },
     {
       "symbol": "TCS.NS",
       "label": "TCS",
-      "price": 2470.7,
+      "price": 2432.4,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 9, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 9, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+3.6% vs 200-DMA), pulled back to support (50-DMA \u20b92513.7, Z +0.5\u03c3, W-RSI 50). Good staggered add.",
+        "support": 2513.73,
+        "sma200": 2348.21
+      },
+      "rsi2": 8.8,
+      "weekly_rsi": 49.7,
+      "z_score": 0.51,
+      "vs200": 3.6,
+      "adx": 16.3,
+      "rvol": 0.66,
+      "dist52": -27.4,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 45.6,
+        "de": 0.1,
+        "pe": 17.05,
+        "rev_g": 11.2,
+        "eg": 15.0,
+        "op_margin": 24.6,
+        "net_margin": 18.2,
+        "sector": "Technology",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 8,
+        "bull": "Industry-leading ROE, strong operating margins, and defensive IT positioning.",
+        "risk": "Subdued 52W performance and global tech spending headwinds."
+      }
+    },
+    {
+      "symbol": "TECHM.NS",
+      "label": "TECHM",
+      "price": 906.35,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "short_term": {
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 46, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+14.9% vs 200-DMA), pulled back to support (50-DMA \u20b9912.3, Z +1.4\u03c3, W-RSI 59). Good staggered add.",
+        "support": 912.29,
+        "sma200": 789.07
+      },
+      "rsi2": 46.1,
+      "weekly_rsi": 59.1,
+      "z_score": 1.43,
+      "vs200": 14.9,
+      "adx": 24.8,
+      "rvol": 1.68,
+      "dist52": -7.4,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 19.2,
+        "de": 0.07,
+        "pe": 29.13,
+        "rev_g": 15.6,
+        "eg": 32.5,
+        "op_margin": 14.1,
+        "net_margin": 9.0,
+        "sector": "Technology",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 8,
+        "bull": "Strong positive momentum above 200D with improving earnings growth and solid ROE.",
+        "risk": "Elevated P/E valuation relative to historical tech sector averages."
+      }
+    },
+    {
+      "symbol": "HCLTECH.NS",
+      "label": "HCLTECH",
+      "price": 1397.0,
       "signal": "HOLD",
       "reason": "Neutral short-term range (RSI-2 at 24, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
@@ -1678,67 +1750,23 @@
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+5.2% vs 200-DMA), pulled back to support (50-DMA \u20b92512.1, Z +0.7\u03c3, W-RSI 52). Good staggered add.",
-        "support": 2512.08,
-        "sma200": 2348.84
+        "reason": "Core accumulation zone: primary uptrend intact (+7.5% vs 200-DMA), pulled back to support (50-DMA \u20b91427.3, Z +0.8\u03c3, W-RSI 52). Good staggered add.",
+        "support": 1427.26,
+        "sma200": 1299.1
       },
-      "rsi2": 24.1,
-      "weekly_rsi": 51.6,
-      "z_score": 0.73,
-      "vs200": 5.2,
-      "adx": 17.2,
-      "rvol": 0.71,
-      "dist52": -26.2,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 45.6,
-        "de": 0.1,
-        "pe": 17.32,
-        "rev_g": 11.2,
-        "eg": 15.0,
-        "op_margin": 24.6,
-        "net_margin": 18.2,
-        "sector": "Technology",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 8,
-        "bull": "Exceptional ROE, low debt, and solid technical positioning above 200DMA.",
-        "risk": "Subdued near-term revenue growth keeps upside tempered against higher flyers."
-      }
-    },
-    {
-      "symbol": "HCLTECH.NS",
-      "label": "HCLTECH",
-      "price": 1399.9,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 28, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 28, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+7.8% vs 200-DMA), pulled back to support (50-DMA \u20b91426.5, Z +0.9\u03c3, W-RSI 53). Good staggered add.",
-        "support": 1426.52,
-        "sma200": 1298.9
-      },
-      "rsi2": 28.4,
-      "weekly_rsi": 52.6,
-      "z_score": 0.87,
-      "vs200": 7.8,
-      "adx": 16.4,
-      "rvol": 0.5,
-      "dist52": -21.4,
+      "rsi2": 23.7,
+      "weekly_rsi": 51.8,
+      "z_score": 0.84,
+      "vs200": 7.5,
+      "adx": 15.4,
+      "rvol": 0.64,
+      "dist52": -21.5,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 24.6,
         "de": 0.08,
-        "pe": 20.71,
+        "pe": 20.67,
         "rev_g": 2.2,
         "eg": 10.8,
         "op_margin": 17.5,
@@ -1748,41 +1776,41 @@
       },
       "ai": {
         "score": 7,
-        "bull": "Clean balance sheet, strong ROE, and positive momentum above 200DMA.",
-        "risk": "Modest top-line growth limits aggressive near-term expansion catalysts."
+        "bull": "Solid ROE, low debt, and steady earnings growth with positive 200D support.",
+        "risk": "Slower revenue growth rate and moderate IT sector valuation risks."
       }
     },
     {
       "symbol": "HINDUNILVR.NS",
       "label": "HINDUNILVR",
-      "price": 2149.8,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 50, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "price": 2103.6,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 13.7). Wait for a sharper dip below \u20b92107.1 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 50, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 13.7). Wait for a sharper dip below \u20b92107.1 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1987.16,
+        "risk_pct": 5.5
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+2.7% vs 200-DMA), pulled back to support (50-DMA \u20b92049.1, Z +0.4\u03c3, W-RSI 56). Good staggered add.",
-        "support": 2049.11,
-        "sma200": 2092.4
+        "reason": "Core accumulation zone: primary uptrend intact (+0.6% vs 200-DMA), pulled back to support (50-DMA \u20b92053.2, Z +0.1\u03c3, W-RSI 52). Good staggered add.",
+        "support": 2053.24,
+        "sma200": 2091.79
       },
-      "rsi2": 49.9,
-      "weekly_rsi": 56.3,
-      "z_score": 0.44,
-      "vs200": 2.7,
-      "adx": 23.3,
-      "rvol": 0.91,
-      "dist52": -13.3,
-      "stop": null,
-      "risk_pct": null,
+      "rsi2": 13.7,
+      "weekly_rsi": 52.3,
+      "z_score": 0.09,
+      "vs200": 0.6,
+      "adx": 22.2,
+      "rvol": 0.76,
+      "dist52": -15.2,
+      "stop": 1987.16,
+      "risk_pct": 5.5,
       "fundamentals": {
         "roe": 21.6,
         "de": 0.03,
-        "pe": 47.73,
+        "pe": 46.71,
         "rev_g": 12.2,
         "eg": 3.9,
         "op_margin": 20.8,
@@ -1792,85 +1820,41 @@
       },
       "ai": {
         "score": 7,
-        "bull": "Defensive safe haven with pristine margins and steady technical resilience.",
-        "risk": "High valuation multiples restrict aggressive capital appreciation potential."
-      }
-    },
-    {
-      "symbol": "TECHM.NS",
-      "label": "TECHM",
-      "price": 905.3,
-      "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 41, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-      "short_term": {
-        "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 41, above 200-DMA). No oversold dip to buy or bounce target to exit.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+14.9% vs 200-DMA), pulled back to support (50-DMA \u20b9910.7, Z +1.4\u03c3, W-RSI 58). Good staggered add.",
-        "support": 910.67,
-        "sma200": 787.87
-      },
-      "rsi2": 40.5,
-      "weekly_rsi": 57.7,
-      "z_score": 1.44,
-      "vs200": 14.9,
-      "adx": 26.4,
-      "rvol": 0.41,
-      "dist52": -7.5,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 19.2,
-        "de": 0.07,
-        "pe": 29.24,
-        "rev_g": 15.6,
-        "eg": 32.5,
-        "op_margin": 14.1,
-        "net_margin": 9.0,
-        "sector": "Technology",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 7,
-        "bull": "Strong earnings acceleration and firm technical momentum outpacing the 200DMA.",
-        "risk": "Stretched valuation needs sustained margin delivery to justify current prices."
+        "bull": "Defensive earnings stability, pristine net margins, and negligible debt load.",
+        "risk": "High valuation multiples and subdued momentum near the 200D average."
       }
     },
     {
       "symbol": "TRENT.NS",
       "label": "TRENT",
-      "price": 3264.0,
-      "signal": "EXIT",
-      "reason": "Short-term bounce complete: crossed above 5-DMA (\u20b93222.9) with RSI(2) at 93. Lock 3\u20137 day swing profits; ignore if holding for the long term.",
+      "price": 3309.5,
+      "signal": "HOLD",
+      "reason": "Neutral short-term range (RSI-2 at 97, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
-        "signal": "EXIT",
-        "reason": "Short-term bounce complete: crossed above 5-DMA (\u20b93222.9) with RSI(2) at 93. Lock 3\u20137 day swing profits; ignore if holding for the long term.",
+        "signal": "HOLD",
+        "reason": "Neutral short-term range (RSI-2 at 97, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+12.7% vs 200-DMA), pulled back to support (50-DMA \u20b93142.7, Z +1.4\u03c3, W-RSI 56). Good staggered add.",
-        "support": 3142.67,
-        "sma200": 2895.1
+        "reason": "Core accumulation zone: primary uptrend intact (+14.2% vs 200-DMA), pulled back to support (50-DMA \u20b93149.9, Z +1.6\u03c3, W-RSI 57). Good staggered add.",
+        "support": 3149.86,
+        "sma200": 2899.24
       },
-      "rsi2": 93.4,
-      "weekly_rsi": 55.6,
-      "z_score": 1.41,
-      "vs200": 12.7,
-      "adx": 22.2,
-      "rvol": 0.61,
-      "dist52": -24.8,
+      "rsi2": 97.4,
+      "weekly_rsi": 57.1,
+      "z_score": 1.57,
+      "vs200": 14.2,
+      "adx": 22.9,
+      "rvol": 1.27,
+      "dist52": -23.7,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
         "roe": 27.1,
         "de": 0.29,
-        "pe": 92.54,
+        "pe": 93.09,
         "rev_g": 21.9,
         "eg": 23.1,
         "op_margin": 12.0,
@@ -1879,157 +1863,177 @@
         "quality_ok": true
       },
       "ai": {
-        "score": 6,
-        "bull": "Strong growth and high ROE, supported by a healthy long-term trend.",
-        "risk": "Extremely rich valuation and short-term distribution signals demand patience."
+        "score": 7,
+        "bull": "Strong revenue and earnings growth with excellent compounding track record.",
+        "risk": "Extremely rich valuation P/E of 93 heightens drawdown susceptibility."
       }
     },
     {
-      "symbol": "CIPLA.NS",
-      "label": "CIPLA",
-      "price": 1513.0,
+      "symbol": "APOLLOHOSP.NS",
+      "label": "APOLLOHOSP",
+      "price": 9373.5,
       "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 19.7). Wait for a sharper dip below \u20b91435.1 or RSI(2) < 10 before taking a swing entry.",
+      "reason": "Cooling inside uptrend (RSI-2 at 6.5). Wait for a sharper dip below \u20b99172.9 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 19.7). Wait for a sharper dip below \u20b91435.1 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 1423.75,
-        "risk_pct": 5.9
+        "reason": "Cooling inside uptrend (RSI-2 at 6.5). Wait for a sharper dip below \u20b99172.9 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 8930.4,
+        "risk_pct": 4.7
       },
       "long_term": {
         "signal": "HOLD",
-        "reason": "Healthy core uptrend (+9.2% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b91434.6).",
-        "support": 1434.61,
-        "sma200": 1385.06
+        "reason": "Healthy core uptrend (+10.9% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b98870.5).",
+        "support": 8870.55,
+        "sma200": 8453.43
       },
-      "rsi2": 19.7,
-      "weekly_rsi": 63.0,
-      "z_score": 1.61,
-      "vs200": 9.2,
-      "adx": 48.6,
-      "rvol": 1.15,
-      "dist52": -5.1,
-      "stop": 1423.75,
-      "risk_pct": 5.9,
+      "rsi2": 6.5,
+      "weekly_rsi": 60.6,
+      "z_score": 1.51,
+      "vs200": 10.9,
+      "adx": 39.7,
+      "rvol": 0.67,
+      "dist52": -3.6,
+      "stop": 8930.4,
+      "risk_pct": 4.7,
       "fundamentals": {},
       "ai": {}
     },
     {
-      "symbol": "INDIGO.NS",
-      "label": "INDIGO",
-      "price": 5300.0,
+      "symbol": "CIPLA.NS",
+      "label": "CIPLA",
+      "price": 1513.5,
       "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 13.2). Wait for a sharper dip below \u20b95253.9 or RSI(2) < 10 before taking a swing entry.",
+      "reason": "Cooling inside uptrend (RSI-2 at 21.5). Wait for a sharper dip below \u20b91441.9 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 13.2). Wait for a sharper dip below \u20b95253.9 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 4959.2,
-        "risk_pct": 6.4
+        "reason": "Cooling inside uptrend (RSI-2 at 21.5). Wait for a sharper dip below \u20b91441.9 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1425.16,
+        "risk_pct": 5.8
+      },
+      "long_term": {
+        "signal": "HOLD",
+        "reason": "Healthy core uptrend (+9.2% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b91438.3).",
+        "support": 1438.32,
+        "sma200": 1386.02
+      },
+      "rsi2": 21.5,
+      "weekly_rsi": 64.5,
+      "z_score": 1.59,
+      "vs200": 9.2,
+      "adx": 47.6,
+      "rvol": 0.93,
+      "dist52": -5.1,
+      "stop": 1425.16,
+      "risk_pct": 5.8,
+      "fundamentals": {},
+      "ai": {}
+    },
+    {
+      "symbol": "DRREDDY.NS",
+      "label": "DRREDDY",
+      "price": 1324.9,
+      "signal": "WATCH",
+      "reason": "Cooling inside uptrend (RSI-2 at 19.5). Wait for a sharper dip below \u20b91301.6 or RSI(2) < 10 before taking a swing entry.",
+      "short_term": {
+        "signal": "WATCH",
+        "reason": "Cooling inside uptrend (RSI-2 at 19.5). Wait for a sharper dip below \u20b91301.6 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 1237.55,
+        "risk_pct": 6.6
       },
       "long_term": {
         "signal": "WATCH",
-        "reason": "Core accumulation zone: primary uptrend intact (+7.4% vs 200-DMA), pulled back to support (50-DMA \u20b95342.7, Z +0.8\u03c3, W-RSI 52). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
-        "support": 5342.73,
-        "sma200": 4934.65
+        "reason": "Core accumulation zone: primary uptrend intact (+4.2% vs 200-DMA), pulled back to support (50-DMA \u20b91359.7, Z +0.7\u03c3, W-RSI 53). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
+        "support": 1359.7,
+        "sma200": 1271.96
       },
-      "rsi2": 13.2,
-      "weekly_rsi": 51.8,
-      "z_score": 0.78,
-      "vs200": 7.4,
-      "adx": 18.7,
-      "rvol": 1.33,
-      "dist52": -9.0,
-      "stop": 4959.2,
-      "risk_pct": 6.4,
+      "rsi2": 19.5,
+      "weekly_rsi": 53.3,
+      "z_score": 0.67,
+      "vs200": 4.2,
+      "adx": 27.4,
+      "rvol": 0.56,
+      "dist52": -8.8,
+      "stop": 1237.55,
+      "risk_pct": 6.6,
       "fundamentals": {
-        "roe": -60.1,
-        "de": 17.39,
-        "pe": null,
-        "rev_g": 25.9,
-        "eg": null,
-        "op_margin": 7.6,
-        "net_margin": -4.4,
-        "sector": "Industrials",
+        "roe": 7.3,
+        "de": 0.19,
+        "pe": 39.44,
+        "rev_g": -1.5,
+        "eg": -35.7,
+        "op_margin": 9.1,
+        "net_margin": 8.5,
+        "sector": "Healthcare",
         "quality_ok": false
       },
       "ai": {}
     },
     {
-      "symbol": "TATACONSUM.NS",
-      "label": "TATACONSUM",
-      "price": 1095.8,
+      "symbol": "KOTAKBANK.NS",
+      "label": "KOTAKBANK",
+      "price": 506.3,
       "signal": "WATCH",
-      "reason": "Oversold swing dip in uptrend: RSI(2) at 7.5 and price broke below 20D lower band (\u20b91105.0). 3\u20137 day mean-reversion setup; ATR stop \u20b91021.4 (-6.8%).",
+      "reason": "Cooling inside uptrend (RSI-2 at 14.0). Wait for a sharper dip below \u20b9506.9 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Oversold swing dip in uptrend: RSI(2) at 7.5 and price broke below 20D lower band (\u20b91105.0). 3\u20137 day mean-reversion setup; ATR stop \u20b91021.4 (-6.8%). | Filtered by fundamentals (ROE/Debt)",
-        "stop": 1021.36,
-        "risk_pct": 6.8
+        "reason": "Cooling inside uptrend (RSI-2 at 14.0). Wait for a sharper dip below \u20b9506.9 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 478.56,
+        "risk_pct": 5.5
       },
       "long_term": {
-        "signal": "WATCH",
-        "reason": "Core accumulation zone: primary uptrend intact (+0.7% vs 200-DMA), pulled back to support (50-DMA \u20b91093.4, Z +0.1\u03c3, W-RSI 52). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
-        "support": 1093.42,
-        "sma200": 1087.92
+        "signal": "HOLD",
+        "reason": "Healthy core uptrend (+21.2% above 200-DMA, 50 > 200-DMA). Ride the trend \u2014 next staggered add zone near 50-DMA (\u20b9492.4).",
+        "support": 492.42,
+        "sma200": 417.57
       },
-      "rsi2": 7.5,
-      "weekly_rsi": 51.5,
-      "z_score": 0.12,
-      "vs200": 0.7,
-      "adx": 26.4,
-      "rvol": 3.91,
-      "dist52": -14.6,
-      "stop": 1021.36,
-      "risk_pct": 6.8,
-      "fundamentals": {
-        "roe": 7.6,
-        "de": 0.11,
-        "pe": 63.82,
-        "rev_g": 14.0,
-        "eg": 15.9,
-        "op_margin": 10.9,
-        "net_margin": 7.9,
-        "sector": "Consumer Defensive",
-        "quality_ok": false
-      },
+      "rsi2": 14.0,
+      "weekly_rsi": 70.1,
+      "z_score": 1.82,
+      "vs200": 21.2,
+      "adx": 43.9,
+      "rvol": 1.78,
+      "dist52": -5.7,
+      "stop": 478.56,
+      "risk_pct": 5.5,
+      "fundamentals": {},
       "ai": {}
     },
     {
-      "symbol": "ULTRACEMCO.NS",
-      "label": "ULTRACEMCO",
-      "price": 11715.0,
+      "symbol": "M&M.NS",
+      "label": "M&M",
+      "price": 3402.9,
       "signal": "WATCH",
-      "reason": "Cooling inside uptrend (RSI-2 at 15.9). Wait for a sharper dip below \u20b911623.1 or RSI(2) < 10 before taking a swing entry.",
+      "reason": "Cooling inside uptrend (RSI-2 at 10.3). Wait for a sharper dip below \u20b93348.9 or RSI(2) < 10 before taking a swing entry.",
       "short_term": {
         "signal": "WATCH",
-        "reason": "Cooling inside uptrend (RSI-2 at 15.9). Wait for a sharper dip below \u20b911623.1 or RSI(2) < 10 before taking a swing entry.",
-        "stop": 11105.49,
-        "risk_pct": 5.2
+        "reason": "Cooling inside uptrend (RSI-2 at 10.3). Wait for a sharper dip below \u20b93348.9 or RSI(2) < 10 before taking a swing entry.",
+        "stop": 3211.14,
+        "risk_pct": 5.6
       },
       "long_term": {
         "signal": "WATCH",
-        "reason": "Core accumulation zone: primary uptrend intact (+1.5% vs 200-DMA), pulled back to support (50-DMA \u20b911943.8, Z +0.3\u03c3, W-RSI 50). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
-        "support": 11943.84,
-        "sma200": 11546.97
+        "reason": "Core accumulation zone: primary uptrend intact (+7.1% vs 200-DMA), pulled back to support (50-DMA \u20b93286.9, Z +1.2\u03c3, W-RSI 56). Good staggered add. | Filtered by fundamentals (ROE/Debt)",
+        "support": 3286.9,
+        "sma200": 3176.65
       },
-      "rsi2": 15.9,
-      "weekly_rsi": 49.9,
-      "z_score": 0.31,
-      "vs200": 1.5,
-      "adx": 21.5,
-      "rvol": 0.74,
-      "dist52": -10.6,
-      "stop": 11105.49,
-      "risk_pct": 5.2,
+      "rsi2": 10.3,
+      "weekly_rsi": 55.8,
+      "z_score": 1.15,
+      "vs200": 7.1,
+      "adx": 31.4,
+      "rvol": 1.09,
+      "dist52": -11.4,
+      "stop": 3211.14,
+      "risk_pct": 5.6,
       "fundamentals": {
-        "roe": 11.5,
-        "de": 0.38,
-        "pe": 39.62,
-        "rev_g": 18.8,
-        "eg": 21.3,
-        "op_margin": 14.1,
-        "net_margin": 9.2,
-        "sector": "Basic Materials",
+        "roe": 20.1,
+        "de": 1.33,
+        "pe": 19.71,
+        "rev_g": 25.6,
+        "eg": 25.8,
+        "op_margin": 16.8,
+        "net_margin": 8.6,
+        "sector": "Consumer Cyclical",
         "quality_ok": false
       },
       "ai": {}
@@ -2047,7 +2051,7 @@
       "z_score": 1.69,
       "weekly_rsi": 63.6,
       "ret_1y": -2.4,
-      "alpha_1y": -0.3,
+      "alpha_1y": 1.0,
       "sortino": -0.64,
       "max_dd_1y": -20.9,
       "reason": "Fair zone (Z +1.7\u03c3, W-RSI 63.6, Sortino -0.64) \u2192 Continue regular SIP."
@@ -2063,7 +2067,7 @@
       "z_score": 1.44,
       "weekly_rsi": 62.8,
       "ret_1y": 9.3,
-      "alpha_1y": 11.4,
+      "alpha_1y": 12.7,
       "sortino": 0.28,
       "max_dd_1y": -12.2,
       "reason": "Fair zone (Z +1.4\u03c3, W-RSI 62.8, Sortino 0.28) \u2192 Continue regular SIP."
@@ -2079,7 +2083,7 @@
       "z_score": 1.27,
       "weekly_rsi": 57.4,
       "ret_1y": -4.8,
-      "alpha_1y": -2.7,
+      "alpha_1y": -1.4,
       "sortino": -1.06,
       "max_dd_1y": -19.2,
       "reason": "Staggered Top-Up Zone (5.3% off 52W High) \u2014 attractive valuation + pullback."
@@ -2095,7 +2099,7 @@
       "z_score": 1.29,
       "weekly_rsi": 58.8,
       "ret_1y": -0.2,
-      "alpha_1y": 1.9,
+      "alpha_1y": 3.2,
       "sortino": -0.62,
       "max_dd_1y": -15.3,
       "reason": "Fair zone (Z +1.3\u03c3, W-RSI 58.8, Sortino -0.62) \u2192 Continue regular SIP."
@@ -2111,7 +2115,7 @@
       "z_score": 1.27,
       "weekly_rsi": 58.4,
       "ret_1y": 1.7,
-      "alpha_1y": 3.8,
+      "alpha_1y": 5.1,
       "sortino": -0.61,
       "max_dd_1y": -10.2,
       "reason": "Fair zone (Z +1.3\u03c3, W-RSI 58.4, Sortino -0.61) \u2192 Continue regular SIP."
@@ -2127,7 +2131,7 @@
       "z_score": 0.93,
       "weekly_rsi": 58.4,
       "ret_1y": 0.7,
-      "alpha_1y": 2.8,
+      "alpha_1y": 4.1,
       "sortino": -1.83,
       "max_dd_1y": -2.2,
       "reason": "Fair zone (Z +0.9\u03c3, W-RSI 58.4, Sortino -1.83) \u2192 Continue regular SIP."
@@ -2143,7 +2147,7 @@
       "z_score": 0.68,
       "weekly_rsi": 54.3,
       "ret_1y": -2.2,
-      "alpha_1y": -0.1,
+      "alpha_1y": 1.2,
       "sortino": -0.72,
       "max_dd_1y": -17.7,
       "reason": "Fair zone (Z +0.7\u03c3, W-RSI 54.3, Sortino -0.72) \u2192 Continue regular SIP."
@@ -2159,10 +2163,10 @@
       "z_score": 0.02,
       "weekly_rsi": 51.7,
       "ret_1y": -11.8,
-      "alpha_1y": -9.7,
+      "alpha_1y": -8.4,
       "sortino": -1.12,
       "max_dd_1y": -34.8,
-      "reason": "Staggered Top-Up Zone (20.7% off 52W High) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-9.7% 1Y alpha)"
+      "reason": "Staggered Top-Up Zone (20.7% off 52W High) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-8.4% 1Y alpha)"
     },
     {
       "code": "120585",
@@ -2175,7 +2179,7 @@
       "z_score": 1.24,
       "weekly_rsi": 57.6,
       "ret_1y": -5.6,
-      "alpha_1y": -3.5,
+      "alpha_1y": -2.2,
       "sortino": -1.11,
       "max_dd_1y": -17.7,
       "reason": "Staggered Top-Up Zone (7.4% off 52W High) \u2014 attractive valuation + pullback."
@@ -2191,7 +2195,7 @@
       "z_score": 0.7,
       "weekly_rsi": 55.2,
       "ret_1y": -0.3,
-      "alpha_1y": 1.8,
+      "alpha_1y": 3.1,
       "sortino": -0.67,
       "max_dd_1y": -13.3,
       "reason": "Fair zone (Z +0.7\u03c3, W-RSI 55.2, Sortino -0.67) \u2192 Continue regular SIP."
@@ -2207,7 +2211,7 @@
       "z_score": 0.91,
       "weekly_rsi": 55.7,
       "ret_1y": 12.2,
-      "alpha_1y": 14.3,
+      "alpha_1y": 15.6,
       "sortino": 0.51,
       "max_dd_1y": -9.8,
       "reason": "Staggered Top-Up Zone (5.7% off 52W High) \u2014 attractive valuation + pullback."
@@ -2223,7 +2227,7 @@
       "z_score": 1.15,
       "weekly_rsi": 58.7,
       "ret_1y": 4.2,
-      "alpha_1y": 6.3,
+      "alpha_1y": 7.6,
       "sortino": -0.21,
       "max_dd_1y": -14.4,
       "reason": "Fair zone (Z +1.2\u03c3, W-RSI 58.7, Sortino -0.21) \u2192 Continue regular SIP."
@@ -2239,7 +2243,7 @@
       "z_score": 0.55,
       "weekly_rsi": 53.8,
       "ret_1y": 10.4,
-      "alpha_1y": 12.5,
+      "alpha_1y": 13.8,
       "sortino": 0.31,
       "max_dd_1y": -15.5,
       "reason": "Fair zone (Z +0.6\u03c3, W-RSI 53.8, Sortino 0.31) \u2192 Continue regular SIP."
@@ -2255,7 +2259,7 @@
       "z_score": 0.59,
       "weekly_rsi": 54.7,
       "ret_1y": 7.6,
-      "alpha_1y": 9.7,
+      "alpha_1y": 11.0,
       "sortino": 0.1,
       "max_dd_1y": -15.1,
       "reason": "Fair zone (Z +0.6\u03c3, W-RSI 54.7, Sortino 0.10) \u2192 Continue regular SIP."
@@ -2271,7 +2275,7 @@
       "z_score": -0.99,
       "weekly_rsi": 45.3,
       "ret_1y": -3.5,
-      "alpha_1y": -1.4,
+      "alpha_1y": -0.1,
       "sortino": -0.51,
       "max_dd_1y": -29.4,
       "reason": "Staggered Top-Up Zone (20.7% off 52W High) \u2014 attractive valuation + pullback."
@@ -2287,10 +2291,10 @@
       "z_score": 0.68,
       "weekly_rsi": 50.2,
       "ret_1y": -16.3,
-      "alpha_1y": -14.2,
+      "alpha_1y": -12.9,
       "sortino": -1.56,
       "max_dd_1y": -27.6,
-      "reason": "Staggered Top-Up Zone (18.9% off 52W High) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-14.2% 1Y alpha)"
+      "reason": "Staggered Top-Up Zone (18.9% off 52W High) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-12.9% 1Y alpha)"
     },
     {
       "code": "153011",
@@ -2303,10 +2307,10 @@
       "z_score": -2.1,
       "weekly_rsi": 34.1,
       "ret_1y": -6.3,
-      "alpha_1y": -4.2,
+      "alpha_1y": -2.9,
       "sortino": -0.54,
       "max_dd_1y": -32.0,
-      "reason": "\ud83d\udd25 High-Conviction Top-Up (Z -2.1\u03c3, W-RSI 34.1) \u2014 attractive valuation + pullback. | \u26a0\ufe0f Lagging Nifty (-4.2% 1Y alpha)"
+      "reason": "\ud83d\udd25 High-Conviction Top-Up (Z -2.1\u03c3, W-RSI 34.1) \u2014 attractive valuation + pullback."
     }
   ]
 }
