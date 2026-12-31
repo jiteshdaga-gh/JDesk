@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 09:05 PM IST",
+  "updated_ist": "31 Dec 2026, 11:21 PM IST",
   "nifty_regime": "BULLISH",
   "nifty_pe": 20.59,
   "historic_pe": 21.84,
@@ -44,7 +44,11 @@
         "sector": "Real Estate",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Low debt and decent margins, but weak momentum and price below 200D.",
+        "risk": "Poor growth and long-term exit signal indicate lack of strong buying interest."
+      }
     },
     {
       "symbol": "APARINDS.NS",
@@ -84,7 +88,11 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 7,
+        "bull": "Strong earnings growth and high ROE backed by solid industrial demand.",
+        "risk": "Valuation is stretched at 42x P/E with momentum cooling near 200D."
+      }
     },
     {
       "symbol": "BDL.NS",
@@ -124,7 +132,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 5,
+        "bull": "Strong revenue expansion showing robust order execution capability in defense.",
+        "risk": "Expensive P/E of 80x and falling earnings growth with a bearish long-term trend."
+      }
     },
     {
       "symbol": "BEL.NS",
@@ -164,7 +176,11 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 8,
+        "bull": "Exceptional ROE, high margins, and solid earnings growth with stable near-term structure.",
+        "risk": "High P/E valuation leaves little room for execution slips or defense spending delays."
+      }
     },
     {
       "symbol": "BHARATFORG.NS",
@@ -204,7 +220,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Decent revenue growth in industrials despite a challenging broader market setup.",
+        "risk": "Very high P/E of 128x, weak earnings growth, and elevated debt-to-equity ratio."
+      }
     },
     {
       "symbol": "BHEL.NS",
@@ -236,7 +256,7 @@
       "fundamentals": {
         "roe": 11.3,
         "de": 0.22,
-        "pe": 53.73,
+        "pe": 53.6,
         "rev_g": 27.2,
         "eg": 118.5,
         "op_margin": 8.4,
@@ -244,7 +264,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 6,
+        "bull": "Strong turnaround in earnings growth and trading above 200D moving average.",
+        "risk": "Moderate margins and high P/E multiple demand continuous large order inflows."
+      }
     },
     {
       "symbol": "BLUESTARCO.NS",
@@ -284,7 +308,11 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 6,
+        "bull": "Healthy earnings and revenue growth reflecting robust consumer and industrial demand.",
+        "risk": "Thin net margins and expensive valuation paired with a neutral technical trend."
+      }
     },
     {
       "symbol": "COCHINSHIP.NS",
@@ -324,7 +352,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Decent operating margins in shipbuilding with steady revenue growth trends.",
+        "risk": "Earnings dropped drastically and technicals show a clear long-term downtrend."
+      }
     },
     {
       "symbol": "EXIDEIND.NS",
@@ -356,7 +388,7 @@
       "fundamentals": {
         "roe": 7.3,
         "de": 0.12,
-        "pe": 33.19,
+        "pe": 33.13,
         "rev_g": 21.2,
         "eg": 66.8,
         "op_margin": 7.9,
@@ -364,7 +396,11 @@
         "sector": "Consumer Cyclical",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 7,
+        "bull": "Strong earnings turnaround and positive momentum staying above the 200-day average.",
+        "risk": "Low ROE and thin net margins pose risks if raw material costs spike."
+      }
     },
     {
       "symbol": "GOLDBEES.NS",
@@ -404,7 +440,11 @@
         "sector": "",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 3,
+        "bull": "Direct gold tracking asset offering a hedge during high macroeconomic uncertainty.",
+        "risk": "Trading below 200D with weak momentum and lack of fundamental yield generation."
+      }
     },
     {
       "symbol": "HAL.NS",
@@ -444,7 +484,11 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 8,
+        "bull": "High ROE, strong profit margins, and robust technical uptrend above 200D.",
+        "risk": "Valuation is demanding at nearly 38x P/E amid high expectations for defense."
+      }
     },
     {
       "symbol": "HDFCBANK.NS",
@@ -484,7 +528,11 @@
         "sector": "Financial Services",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 8,
+        "bull": "Massive revenue growth and solid high margins with positive medium-term technical strength.",
+        "risk": "Moderate ROE relative to historical standards and sensitive to credit cycle shifts."
+      }
     },
     {
       "symbol": "ICICIBANK.NS",
@@ -524,7 +572,11 @@
         "sector": "Financial Services",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 8,
+        "bull": "Consistent strong ROE, solid margins, and strong momentum above the 200D.",
+        "risk": "Rich valuation and overbought RSI conditions suggest potential short-term consolidation risk."
+      }
     },
     {
       "symbol": "IDEA.NS",
@@ -564,7 +616,11 @@
         "sector": "Communication Services",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 2,
+        "bull": "Low share price attracts speculative retail interest with slight revenue growth.",
+        "risk": "Negative operating margins, heavy debt burden, and persistent long-term exit signals."
+      }
     },
     {
       "symbol": "IDFCFIRSTB.NS",
@@ -596,7 +652,7 @@
       "fundamentals": {
         "roe": 6.3,
         "de": null,
-        "pe": 23.76,
+        "pe": 23.42,
         "rev_g": 32.5,
         "eg": 245.7,
         "op_margin": 13.7,
@@ -604,7 +660,11 @@
         "sector": "Financial Services",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 7,
+        "bull": "Rapid earnings expansion and strong revenue growth trading positively above 200D.",
+        "risk": "Low current ROE and intense banking sector competition pose ongoing margin pressures."
+      }
     },
     {
       "symbol": "ITC.NS",
@@ -636,7 +696,7 @@
       "fundamentals": {
         "roe": 26.8,
         "de": 0.01,
-        "pe": 19.83,
+        "pe": 19.62,
         "rev_g": 3.9,
         "eg": -18.8,
         "op_margin": 29.6,
@@ -644,7 +704,11 @@
         "sector": "Consumer Defensive",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 7,
+        "bull": "High ROE and strong margins support long-term trend despite earnings dip.",
+        "risk": "Earnings contraction and negative 52-week momentum pose near-term headwinds."
+      }
     },
     {
       "symbol": "ITCHOTELS.NS",
@@ -676,7 +740,7 @@
       "fundamentals": {
         "roe": 8.2,
         "de": 0.01,
-        "pe": 44.48,
+        "pe": 44.88,
         "rev_g": 25.6,
         "eg": 50.0,
         "op_margin": 25.6,
@@ -684,7 +748,11 @@
         "sector": "Consumer Cyclical",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 6,
+        "bull": "Robust revenue and earnings growth fuel bullish momentum above the 200-day MA.",
+        "risk": "Elevated P/E valuation relative to modest ROE demands caution."
+      }
     },
     {
       "symbol": "KEC.NS",
@@ -724,7 +792,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 2,
+        "bull": "Low valuation multiple offers speculative value if infrastructure demand rebounds sharply.",
+        "risk": "Severe revenue decline, weak margins, and bearish technicals signal deep distress."
+      }
     },
     {
       "symbol": "LT.NS",
@@ -764,7 +836,11 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 6,
+        "bull": "Solid earnings growth and stable technical structure maintain steady long-term appeal.",
+        "risk": "Moderate margins and high debt-to-equity ratio limit aggressive valuation expansion."
+      }
     },
     {
       "symbol": "MUTHOOTFIN.NS",
@@ -804,7 +880,11 @@
         "sector": "Financial Services",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 5,
+        "bull": "Exceptional profitability, stellar ROE, and strong growth clash with weak technicals.",
+        "risk": "High leverage and negative 52-week price momentum create downside pressure."
+      }
     },
     {
       "symbol": "NATIONALUM.NS",
@@ -836,7 +916,7 @@
       "fundamentals": {
         "roe": 32.0,
         "de": 0.0,
-        "pe": 7.17,
+        "pe": 7.28,
         "rev_g": 26.3,
         "eg": 28.2,
         "op_margin": 43.5,
@@ -844,7 +924,11 @@
         "sector": "Basic Materials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Cheap P/E with high ROE and strong margins offers fundamental appeal.",
+        "risk": "Declining technical indicators and sharp 52-week correction reflect cyclical vulnerability."
+      }
     },
     {
       "symbol": "NETWEB.NS",
@@ -884,7 +968,11 @@
         "sector": "Technology",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 5,
+        "bull": "Massive revenue surge and strong ROE showcase explosive tech sector growth.",
+        "risk": "Rich valuation and weak near-term momentum increase downside vulnerability."
+      }
     },
     {
       "symbol": "OIL.NS",
@@ -916,7 +1004,7 @@
       "fundamentals": {
         "roe": 15.8,
         "de": 0.59,
-        "pe": 7.54,
+        "pe": 7.61,
         "rev_g": 37.4,
         "eg": 61.6,
         "op_margin": 32.4,
@@ -924,7 +1012,11 @@
         "sector": "Energy",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Attractive P/E valuation backed by strong earnings growth and healthy margins.",
+        "risk": "Trading below 200-day average with weak momentum signals ongoing sector headwinds."
+      }
     },
     {
       "symbol": "ONGC.NS",
@@ -964,7 +1056,11 @@
         "sector": "Energy",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Extremely low P/E ratio and solid earnings growth provide deep value appeal.",
+        "risk": "Lagging technical trend and negative 52-week performance cap immediate gains."
+      }
     },
     {
       "symbol": "PATELENG.NS",
@@ -1004,7 +1100,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 3,
+        "bull": "Low valuation and positive earnings growth offer speculative turnaround potential.",
+        "risk": "Low ROE, thin margins, and persistent technical weakness restrict upside."
+      }
     },
     {
       "symbol": "PINELABS.NS",
@@ -1044,7 +1144,11 @@
         "sector": "Technology",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 3,
+        "bull": "Rapid earnings expansion highlights improving operational efficiency in tech.",
+        "risk": "Extremely high P/E valuation with weak ROE and negative momentum."
+      }
     },
     {
       "symbol": "POLYCAB.NS",
@@ -1076,7 +1180,7 @@
       "fundamentals": {
         "roe": 26.8,
         "de": 0.02,
-        "pe": 34.63,
+        "pe": 35.23,
         "rev_g": 52.8,
         "eg": 42.5,
         "op_margin": 12.6,
@@ -1084,7 +1188,11 @@
         "sector": "Industrials",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 4,
+        "bull": "Strong revenue growth and high ROE reflect robust industrial market demand.",
+        "risk": "Trading below 200-day MA with steep 52-week correction increases downside risk."
+      }
     },
     {
       "symbol": "RELIANCE.NS",
@@ -1116,7 +1224,7 @@
       "fundamentals": {
         "roe": 8.8,
         "de": 0.44,
-        "pe": 20.32,
+        "pe": 20.29,
         "rev_g": 29.8,
         "eg": 40.7,
         "op_margin": 11.2,
@@ -1124,7 +1232,11 @@
         "sector": "Energy",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 5,
+        "bull": "Strong revenue and earnings growth support core conglomerate business stability.",
+        "risk": "Low ROE and negative 52-week momentum temper near-term bullish conviction."
+      }
     },
     {
       "symbol": "RVNL.NS",
@@ -1156,7 +1268,7 @@
       "fundamentals": {
         "roe": 9.3,
         "de": 0.43,
-        "pe": 39.79,
+        "pe": 39.43,
         "rev_g": -8.2,
         "eg": 9.1,
         "op_margin": 4.5,
@@ -1164,7 +1276,11 @@
         "sector": "Industrials",
         "quality_ok": false
       },
-      "ai": {}
+      "ai": {
+        "score": 2,
+        "bull": "Strong historical execution leaves potential for future infrastructure project wins.",
+        "risk": "Shrinking revenues, high P/E valuation, and severe technical breakdown."
+      }
     },
     {
       "symbol": "SBIN.NS",
@@ -1204,7 +1320,11 @@
         "sector": "Financial Services",
         "quality_ok": true
       },
-      "ai": {}
+      "ai": {
+        "score": 8,
+        "bull": "Healthy ROE, strong margins, and positive technical trend reinforce bullish outlook.",
+        "risk": "Vulnerable to broader banking sector volatility and macroeconomic credit shifts."
+      }
     },
     {
       "symbol": "SPARC.NS",
@@ -1245,9 +1365,9 @@
         "quality_ok": true
       },
       "ai": {
-        "score": 4,
-        "bull": "Phenomenal revenue growth and zero debt mask severe long-term downtrend and exit signals.",
-        "risk": "Weak momentum, negative long-term trend, and unstable earnings growth cloud the high margins."
+        "score": 5,
+        "bull": "Phenomenal growth and stellar margins offset by weak long-term technical trend.",
+        "risk": "Severe long-term downtrend and negative price momentum despite zero debt."
       }
     },
     {
@@ -1290,8 +1410,8 @@
       },
       "ai": {
         "score": 6,
-        "bull": "Stable healthcare leader above 200D MA with solid operating margins and low leverage.",
-        "risk": "Earnings contraction and expensive valuation cap upside despite neutral technical momentum."
+        "bull": "Healthy margins and stable medium-term trend despite earnings contraction.",
+        "risk": "Stretched valuation P/E of 46.7 with declining earnings growth."
       }
     },
     {
@@ -1333,9 +1453,9 @@
         "quality_ok": true
       },
       "ai": {
-        "score": 3,
-        "bull": "Strong past revenue growth and low debt, but technicals show aggressive breakdown.",
-        "risk": "Falling earnings growth and severe sub-200D discount reflect deep structural weakness."
+        "score": 4,
+        "bull": "Decent revenue growth and high ROE, but technicals remain weak.",
+        "risk": "Falling earnings growth and heavy lag below the 200-day moving average."
       }
     },
     {
@@ -1378,8 +1498,8 @@
       },
       "ai": {
         "score": 3,
-        "bull": "High historical ROE in technology, yet technicals signal persistent long-term exit pressure.",
-        "risk": "Slumping revenues, thin margins, and high debt-to-equity increase downside risks."
+        "bull": "High ROE and low P/E, yet fundamentally challenged by declining revenue.",
+        "risk": "High debt-to-equity ratio of 1.31 and fragile lower margins."
       }
     },
     {
@@ -1422,8 +1542,8 @@
       },
       "ai": {
         "score": 5,
-        "bull": "Robust earnings surge and solid ROE support consolidation near the 200D average.",
-        "risk": "High leverage, low net margins, and weak short-term momentum create caution."
+        "bull": "Strong earnings growth and high ROE with neutral technical setup.",
+        "risk": "High debt load of 3.71 D/E and thin net margins."
       }
     },
     {
@@ -1456,7 +1576,7 @@
       "fundamentals": {
         "roe": null,
         "de": 0.25,
-        "pe": 22.31,
+        "pe": 22.65,
         "rev_g": 35.1,
         "eg": null,
         "op_margin": 8.6,
@@ -1466,8 +1586,8 @@
       },
       "ai": {
         "score": 4,
-        "bull": "Robust top-line expansion and manageable debt highlight potential amidst a consolidating trend.",
-        "risk": "Unfavorable long-term exit signals and missing profitability metrics pose clear risks."
+        "bull": "Robust top-line revenue growth with moderate leverage and stable margins.",
+        "risk": "Missing return on equity data and ongoing technical weakness."
       }
     },
     {
@@ -1510,8 +1630,8 @@
       },
       "ai": {
         "score": 2,
-        "bull": "Decent revenue expansion is overshadowed by persistent negative earnings and weak technicals.",
-        "risk": "Negative ROE, net losses, and heavy underperformance below the 200-day moving average."
+        "bull": "Positive revenue expansion offers a turnaround glimmer amidst poor technicals.",
+        "risk": "Negative ROE and net losses combined with severe downtrend."
       }
     }
   ],
@@ -1556,8 +1676,8 @@
       },
       "ai": {
         "score": 8,
-        "bull": "Exceptional operating margins, solid earnings growth, and strong long-term technical uptrend.",
-        "risk": "Moderate debt-to-equity and premium valuation multiples require steady volume expansion."
+        "bull": "Exceptional operating margins and solid long-term uptrend above 200-day average.",
+        "risk": "Elevated valuation and moderate leverage require careful monitoring."
       }
     },
     {
@@ -1600,8 +1720,8 @@
       },
       "ai": {
         "score": 8,
-        "bull": "Exceptional ROE, surging revenues, and strong earnings growth back a bullish long-term trend.",
-        "risk": "Rich valuation and moderate leverage could stall momentum near resistance levels."
+        "bull": "Outstanding ROE, aggressive earnings growth, and strong long-term technical momentum.",
+        "risk": "Premium valuation multiple and cyclical auto sector risks."
       }
     },
     {
@@ -1644,52 +1764,96 @@
       },
       "ai": {
         "score": 8,
-        "bull": "Strong cash-generative telecom business with impressive margins and healthy long-term buying momentum.",
-        "risk": "High capital intensity and elevated debt-to-equity ratio remain ongoing sector concerns."
+        "bull": "Strong revenue and earnings momentum backed by healthy telecom margins.",
+        "risk": "Capital-intensive business model reflected in a 1.0 D/E ratio."
       }
     },
     {
-      "symbol": "TRENT.NS",
-      "label": "TRENT",
-      "price": 3378.0,
+      "symbol": "JSWSTEEL.NS",
+      "label": "JSWSTEEL",
+      "price": 1307.1,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 99, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 58, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 99, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 58, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+16.3% vs 200-DMA), pulled back to support (50-DMA \u20b93158.2, Z +1.8\u03c3, W-RSI 57). Good staggered add.",
-        "support": 3158.25,
-        "sma200": 2903.83
+        "reason": "Core accumulation zone: primary uptrend intact (+3.2% vs 200-DMA), pulled back to support (50-DMA \u20b91308.3, Z +0.8\u03c3, W-RSI 53). Good staggered add.",
+        "support": 1308.28,
+        "sma200": 1266.08
       },
-      "rsi2": 99.1,
-      "weekly_rsi": 57.2,
-      "z_score": 1.81,
-      "vs200": 16.3,
-      "adx": 23.8,
-      "rvol": 0.74,
-      "dist52": -22.1,
+      "rsi2": 58.3,
+      "weekly_rsi": 53.0,
+      "z_score": 0.75,
+      "vs200": 3.2,
+      "adx": 7.6,
+      "rvol": 0.9,
+      "dist52": -4.6,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
-        "roe": 27.1,
-        "de": 0.29,
-        "pe": 95.78,
-        "rev_g": 21.9,
-        "eg": 23.1,
-        "op_margin": 12.0,
-        "net_margin": 8.6,
-        "sector": "Consumer Cyclical",
+        "roe": 31.9,
+        "de": 0.62,
+        "pe": 11.19,
+        "rev_g": 20.7,
+        "eg": 225.2,
+        "op_margin": 14.5,
+        "net_margin": 14.3,
+        "sector": "Basic Materials",
         "quality_ok": true
       },
       "ai": {
         "score": 8,
-        "bull": "Stellar long-term momentum, high ROE, and robust earnings growth drive retail dominance.",
-        "risk": "Extremely rich valuation multiple leaves zero margin for operational disappointment."
+        "bull": "Explosive earnings growth, high ROE, and attractive valuation P/E of 11.2.",
+        "risk": "Cyclical commodity exposure and moderate leverage risks."
+      }
+    },
+    {
+      "symbol": "TCS.NS",
+      "label": "TCS",
+      "price": 2518.9,
+      "signal": "EXIT",
+      "reason": "Short-term bounce complete: crossed above 5-DMA (\u20b92477.9) with RSI(2) at 76. Lock 3\u20137 day swing profits; ignore if holding for the long term.",
+      "short_term": {
+        "signal": "EXIT",
+        "reason": "Short-term bounce complete: crossed above 5-DMA (\u20b92477.9) with RSI(2) at 76. Lock 3\u20137 day swing profits; ignore if holding for the long term.",
+        "stop": null,
+        "risk_pct": null
+      },
+      "long_term": {
+        "signal": "BUY",
+        "reason": "Core accumulation zone: primary uptrend intact (+7.3% vs 200-DMA), pulled back to support (50-DMA \u20b92514.8, Z +1.0\u03c3, W-RSI 54). Good staggered add.",
+        "support": 2514.81,
+        "sma200": 2348.17
+      },
+      "rsi2": 76.4,
+      "weekly_rsi": 53.6,
+      "z_score": 1.03,
+      "vs200": 7.3,
+      "adx": 15.4,
+      "rvol": 0.66,
+      "dist52": -24.8,
+      "stop": null,
+      "risk_pct": null,
+      "fundamentals": {
+        "roe": 45.6,
+        "de": 0.1,
+        "pe": 17.66,
+        "rev_g": 11.2,
+        "eg": 15.0,
+        "op_margin": 24.6,
+        "net_margin": 18.2,
+        "sector": "Technology",
+        "quality_ok": true
+      },
+      "ai": {
+        "score": 8,
+        "bull": "Exceptional ROE of 45.6% and robust operating profitability support long-term trend.",
+        "risk": "Short-term technical weakness and premium valuation overhead."
       }
     },
     {
@@ -1732,8 +1896,8 @@
       },
       "ai": {
         "score": 7,
-        "bull": "Healthy ROE, zero debt, and positive 200D positioning validate long-term accumulation.",
-        "risk": "Sluggish revenue growth and short-term exit signals suggest potential near-term consolidation."
+        "bull": "Solid long-term buy trend with strong ROE and low debt.",
+        "risk": "Short-term technical exit signal despite reasonable valuation."
       }
     },
     {
@@ -1776,96 +1940,52 @@
       },
       "ai": {
         "score": 7,
-        "bull": "Defensive consumer giant with pristine balance sheet and stable long-term bullish trend.",
-        "risk": "Demanding valuation P/E and modest recent earnings growth limit rapid capital appreciation."
+        "bull": "Defensive cash flows, high net margins, and stable long-term support.",
+        "risk": "Rich P/E valuation above 47 limits near-term upside potential."
       }
     },
     {
-      "symbol": "JSWSTEEL.NS",
-      "label": "JSWSTEEL",
-      "price": 1307.1,
+      "symbol": "TRENT.NS",
+      "label": "TRENT",
+      "price": 3378.0,
       "signal": "HOLD",
-      "reason": "Neutral short-term range (RSI-2 at 58, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+      "reason": "Neutral short-term range (RSI-2 at 99, above 200-DMA). No oversold dip to buy or bounce target to exit.",
       "short_term": {
         "signal": "HOLD",
-        "reason": "Neutral short-term range (RSI-2 at 58, above 200-DMA). No oversold dip to buy or bounce target to exit.",
+        "reason": "Neutral short-term range (RSI-2 at 99, above 200-DMA). No oversold dip to buy or bounce target to exit.",
         "stop": null,
         "risk_pct": null
       },
       "long_term": {
         "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+3.2% vs 200-DMA), pulled back to support (50-DMA \u20b91308.3, Z +0.8\u03c3, W-RSI 53). Good staggered add.",
-        "support": 1308.28,
-        "sma200": 1266.08
+        "reason": "Core accumulation zone: primary uptrend intact (+16.3% vs 200-DMA), pulled back to support (50-DMA \u20b93158.2, Z +1.8\u03c3, W-RSI 57). Good staggered add.",
+        "support": 3158.25,
+        "sma200": 2903.83
       },
-      "rsi2": 58.3,
-      "weekly_rsi": 53.0,
-      "z_score": 0.75,
-      "vs200": 3.2,
-      "adx": 7.6,
-      "rvol": 0.9,
-      "dist52": -4.6,
+      "rsi2": 99.1,
+      "weekly_rsi": 57.2,
+      "z_score": 1.81,
+      "vs200": 16.3,
+      "adx": 23.8,
+      "rvol": 0.74,
+      "dist52": -22.1,
       "stop": null,
       "risk_pct": null,
       "fundamentals": {
-        "roe": 31.9,
-        "de": 0.62,
-        "pe": 11.24,
-        "rev_g": 20.7,
-        "eg": 225.2,
-        "op_margin": 14.5,
-        "net_margin": 14.3,
-        "sector": "Basic Materials",
+        "roe": 27.1,
+        "de": 0.29,
+        "pe": 95.02,
+        "rev_g": 21.9,
+        "eg": 23.1,
+        "op_margin": 12.0,
+        "net_margin": 8.6,
+        "sector": "Consumer Cyclical",
         "quality_ok": true
       },
       "ai": {
         "score": 7,
-        "bull": "Massive earnings turnaround, high ROE, and attractive valuation support long-term accumulation.",
-        "risk": "Cyclical commodity pressures and moderate debt levels could trigger short-term volatility."
-      }
-    },
-    {
-      "symbol": "TCS.NS",
-      "label": "TCS",
-      "price": 2518.9,
-      "signal": "EXIT",
-      "reason": "Short-term bounce complete: crossed above 5-DMA (\u20b92477.9) with RSI(2) at 76. Lock 3\u20137 day swing profits; ignore if holding for the long term.",
-      "short_term": {
-        "signal": "EXIT",
-        "reason": "Short-term bounce complete: crossed above 5-DMA (\u20b92477.9) with RSI(2) at 76. Lock 3\u20137 day swing profits; ignore if holding for the long term.",
-        "stop": null,
-        "risk_pct": null
-      },
-      "long_term": {
-        "signal": "BUY",
-        "reason": "Core accumulation zone: primary uptrend intact (+7.3% vs 200-DMA), pulled back to support (50-DMA \u20b92514.8, Z +1.0\u03c3, W-RSI 54). Good staggered add.",
-        "support": 2514.81,
-        "sma200": 2348.17
-      },
-      "rsi2": 76.4,
-      "weekly_rsi": 53.6,
-      "z_score": 1.03,
-      "vs200": 7.3,
-      "adx": 15.4,
-      "rvol": 0.66,
-      "dist52": -24.8,
-      "stop": null,
-      "risk_pct": null,
-      "fundamentals": {
-        "roe": 45.6,
-        "de": 0.1,
-        "pe": 17.66,
-        "rev_g": 11.2,
-        "eg": 15.0,
-        "op_margin": 24.6,
-        "net_margin": 18.2,
-        "sector": "Technology",
-        "quality_ok": true
-      },
-      "ai": {
-        "score": 7,
-        "bull": "Industry-leading ROE, robust margins, and positive 200D positioning validate long-term investment.",
-        "risk": "Short-term exit signals and moderate revenue growth indicate potential near-term consolidation."
+        "bull": "Strong relative strength and consistent revenue growth driving strong momentum.",
+        "risk": "Extremely rich valuation P/E of 95 leaves no room for error."
       }
     },
     {
